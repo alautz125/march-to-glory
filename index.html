@@ -837,6 +837,94 @@ small.warn, .opt small.warn { color: var(--color-ink-2); }
 .alum summary .grow { min-width: 0; } .alum summary small { display: block; font-size: var(--text-sm); color: var(--color-muted); line-height: 1.4; }
 .alum[open] { display: grid; gap: var(--space-xs); }
 
+
+/* ---------- recruit rankings ---------- */
+.pill.rk1 { color: var(--color-band); background: var(--color-slot); border-color: var(--color-slot); font-weight: 600; }
+.pill.rk2 { color: var(--color-ink); border-color: var(--color-slot); }
+.pill.rk3 { color: var(--color-ink-2); }
+.rkline { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-xs); color: var(--color-ink-2); }
+
+/* ---------- team badges in school colors ---------- */
+.mono.tc { background: linear-gradient(color-mix(in oklab, #fff 14%, transparent), color-mix(in oklab, #000 12%, transparent)), var(--tc); color: var(--tt); border: 1.5px solid var(--tr); box-shadow: var(--shadow-part-s); font-weight: 600; letter-spacing: 0.01em; }
+.band .mono.tc { color: var(--tt); border-color: var(--tr); }
+
+/* ---------- coach points ---------- */
+.cp { display: grid; gap: var(--space-xs); }
+.cp-r { display: flex; align-items: center; gap: var(--space-sm); padding-block: var(--space-2xs); border-bottom: var(--rule-hair) solid var(--color-rule-2); }
+.cp-r:last-child { border-bottom: 0; }
+.cp-r small { display: block; font-size: var(--text-xs); line-height: 1.35; }
+.cp-why { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); font-size: var(--text-sm); color: var(--color-ink-2); }
+
+/* ---------- coaching carousel ---------- */
+.car { display: grid; gap: var(--space-md); grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 900px) { .car { grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); } }
+.car-list { display: grid; gap: var(--space-xs); align-content: start; }
+.car-list h3 { margin: var(--space-xs) 0 0; }
+.car-i { display: flex; align-items: center; gap: var(--space-sm); width: 100%; min-height: 56px; padding: var(--space-xs) var(--space-sm); text-align: left; font: inherit; color: var(--color-ink); cursor: pointer;
+ border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-part); background: var(--color-paper); box-shadow: var(--shadow-part-s); }
+.car-i .grow { min-width: 0; } .car-i b { display: block; font-weight: 500; } .car-i small { display: flex; align-items: center; gap: var(--space-2xs); color: var(--color-muted); font-size: var(--text-xs); }
+.car-i:hover { border-color: var(--color-ink-2); }
+.car-i:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.car-i[aria-pressed="true"] { border-color: var(--color-accent); box-shadow: inset 3px 0 0 var(--color-accent), var(--shadow-part-s); }
+.car-i.offer { background: color-mix(in oklab, var(--color-win) 7%, var(--color-paper)); }
+.car-int { display: grid; justify-items: end; gap: var(--space-3xs); flex: none; }
+.car-on { width: 10px; height: 10px; border-radius: 50%; background: var(--color-accent); }
+.car-d { display: grid; gap: var(--space-sm); scroll-margin-top: 72px; }
+.car-h { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-md); }
+.car-h .grow { min-width: 0; flex: 1 1 200px; } .car-h h2 { margin: 0; }
+.car-rt { display: flex; gap: var(--space-xs); }
+.car-rt div { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; border: 1.5px solid var(--color-rule); background: var(--color-paper-2); }
+.car-rt b { font: 400 var(--text-lg)/1 var(--font-display); } .car-rt small { font-size: 9px; letter-spacing: 0.08em; color: var(--color-muted); }
+.car-tabs { flex-wrap: wrap; }
+.car-cols { display: grid; gap: var(--space-md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.car-sec { display: grid; gap: var(--space-xs); align-content: start; min-width: 0; }
+.car-sec h3 { margin: var(--space-xs) 0 0; }
+.car-x { display: flex; align-items: center; gap: var(--space-sm); width: 100%; padding: var(--space-sm); text-align: left; font: inherit; color: var(--color-ink); cursor: pointer; border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-part); background: var(--color-paper); }
+.car-x small { display: block; color: var(--color-muted); font-size: var(--text-xs); }
+.car-x:disabled { opacity: 0.55; cursor: not-allowed; }
+.car-box { flex: none; width: 22px; height: 22px; border: 1.5px solid var(--color-ink-2); border-radius: 4px; display: grid; place-items: center; }
+.car-x[aria-pressed="true"] .car-box { background: var(--color-accent); border-color: var(--color-accent); }
+.car-x[aria-pressed="true"] .car-box::after { content: ""; width: 10px; height: 5px; border: 2px solid var(--color-paper); border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); }
+.car-cands { display: grid; }
+.car-c { display: grid; grid-template-columns: 1.4em minmax(0, 1fr) auto; gap: var(--space-3xs) var(--space-sm); align-items: baseline; padding: var(--space-2xs) 0; border-bottom: var(--rule-hair) solid var(--color-rule-2); }
+.car-c > span:last-child { grid-column: 2 / -1; color: var(--color-muted); }
+.car-c.me { color: var(--color-accent); font-weight: 600; }
+.car-pl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs); }
+.car-pl div { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--space-xs); align-items: baseline; }
+.car-pl b { grid-row: span 2; font: 400 var(--text-xl)/1 var(--font-display); }
+.car-pl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .car-pl small { font-size: var(--text-xs); }
+.car-grades { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--space-xs); }
+.car-grades div { display: flex; justify-content: space-between; align-items: center; padding: var(--space-xs) var(--space-sm); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-part); }
+.grade { font: 400 var(--text-lg)/1 var(--font-display); }
+.grade.gA { color: var(--color-win); } .grade.gD, .grade.gF { color: var(--color-loss); }
+
+/* ---------- live game: compact scoreboard and options on one screen ---------- */
+.sbh { display: grid; gap: var(--space-xs); align-items: stretch; padding-block: var(--space-sm); }
+.sbm { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto minmax(0, 1fr); align-items: center; gap: var(--space-sm); }
+.sbm-t { display: flex; align-items: center; gap: var(--space-xs); min-width: 0; }
+.sbm-t.r { justify-content: flex-end; }
+.sbm-t .nm { font: 500 var(--text-md)/1.1 var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sbm-s { font: 400 clamp(2rem, 9vw, 2.8rem)/1 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums lining-nums; color: var(--color-ink); }
+.sbm-c { display: grid; justify-items: center; gap: var(--space-3xs); min-width: 4.5rem; text-align: center; }
+.sbm-c .clock { font: 600 var(--text-sm)/1.2 var(--font-body); color: var(--color-ink); }
+.sbm-c .wp { font-size: var(--text-xs); color: var(--color-muted); white-space: nowrap; }
+.sbm-c .wp b { color: var(--color-ink); font-size: var(--text-sm); }
+.sbh .wpline { height: 4px; border-radius: 2px; background: var(--color-rule); overflow: hidden; }
+.sbh .wpline i { display: block; height: 100%; background: var(--color-accent); }
+@media (max-width: 420px) { .sbm-t .mono { display: none; } }
+.dec { gap: var(--space-xs); }
+.dec .ttl { margin: 0; }
+.cmp-s { gap: var(--space-xs); }
+.opt.cmp { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-sm); padding: var(--space-xs) var(--space-sm); }
+.opt.cmp .cmp-t { display: grid; gap: var(--space-3xs); min-width: 0; }
+.opt.cmp b { font-size: var(--text-sm); }
+.opt.cmp small { font-size: var(--text-xs); line-height: 1.35; }
+.opt.cmp .fx { display: grid; justify-items: end; text-align: right; white-space: nowrap; }
+.opt.cmp .fx b { font: 400 var(--text-lg)/1 var(--font-display); color: var(--color-ink); }
+.opt.cmp .fx small { font-size: 10px; color: var(--color-muted); }
+.car-k .kpi b { font-size: var(--text-xl); }
+.car-k .kpi span { font-size: var(--text-xs); }
+@media (min-width: 900px) { .car-d { position: sticky; top: 72px; max-height: calc(100dvh - 210px); overflow-y: auto; overscroll-behavior: contain; } }
 </style>
 </head>
 <body>
@@ -930,6 +1018,47 @@ function confMedia(code) { const t = confTier(code), dem = G && G.confs && G.con
 
 function addNews(txt, tag) { G.news.unshift({y: G.year, w: G.wk, t: String(txt).replace(/([A-Za-z])\.\.(?=\s|$)/g, "$1."), g: tag || ""}); if (G.news.length > 120) G.news.length = 120; }
 function toast(msg) { const el = $("#toast"); if (!el) return; el.textContent = msg; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2600); const lv = $("#live"); if (lv) lv.textContent = msg; }
+
+/* ============ Team colors: each school's own colors for its badge (initials only, no logos) ============ */
+// [background, lettering, ring]: the ring is optional and defaults to a darker background
+const TEAM_COL = (() => {
+ const S = `Boston College|8A100B BC9B6A;California|003262 FDB515;Clemson|F56600 FFFFFF 522D80;Duke|003087 FFFFFF;Florida St.|782F40 CEB888;Georgia Tech|003057 B3A369;Louisville|AD0000 FFFFFF 000000;Miami FL|005030 FFFFFF F47321;N.C. State|CC0000 FFFFFF;North Carolina|7BAFD4 13294B;Notre Dame|0C2340 C99700;Pittsburgh|003594 FFB81C;SMU|0033A0 FFFFFF C8102E;Stanford|8C1515 FFFFFF;Syracuse|F76900 FFFFFF 002D72;Virginia|232D4B FFFFFF F84C1E;Virginia Tech|630031 FFFFFF CF4420;Wake Forest|000000 9E7E38;
+Illinois|13294B FFFFFF E84A27;Indiana|990000 EEEDEB;Iowa|000000 FFCD00;Maryland|E03A3E FFFFFF FFD520;Michigan|00274C FFCB05;Michigan St.|18453B FFFFFF;Minnesota|7A0019 FFCC33;Nebraska|E41C38 FFFFFF;Northwestern|4E2A84 FFFFFF;Ohio St.|BB0000 FFFFFF 666666;Oregon|154733 FEE123;Penn St.|041E42 FFFFFF;Purdue|000000 CFB991;Rutgers|CC0033 FFFFFF;UCLA|2D68C4 F2A900;USC|990000 FFC72C;Washington|4B2E83 B7A57A;Wisconsin|C5050C FFFFFF;
+Alabama|9E1B32 FFFFFF;Arkansas|9D2235 FFFFFF;Auburn|0C2340 E87722;Florida|0021A5 FFFFFF FA4616;Georgia|BA0C2F FFFFFF 000000;Kentucky|0033A0 FFFFFF;LSU|461D7C FDD023;Mississippi|CE1126 FFFFFF 14213D;Mississippi St.|660000 FFFFFF;Missouri|000000 F1B82D;Oklahoma|841617 FDF9D8;South Carolina|73000A FFFFFF;Tennessee|FF8200 FFFFFF;Texas|BF5700 FFFFFF;Texas A&M|500000 FFFFFF;Vanderbilt|000000 CFAE70;
+Arizona|003366 FFFFFF CC0033;Arizona St.|8C1D40 FFC627;BYU|002E5D FFFFFF;Baylor|154734 FFB81C;Cincinnati|E00122 FFFFFF 000000;Colorado|000000 CFB87C;Houston|C8102E FFFFFF;Iowa St.|C8102E F1BE48;Kansas|0051BA FFFFFF E8000D;Kansas St.|512888 FFFFFF;Oklahoma St.|FF7300 000000;TCU|4D1979 FFFFFF;Texas Tech|CC0000 FFFFFF 000000;UCF|000000 BA9B37;Utah|CC0000 FFFFFF;West Virginia|002855 EAAA00;
+Butler|13294B FFFFFF;Connecticut|000E2F FFFFFF;Creighton|005CA9 FFFFFF;DePaul|005EB8 FFFFFF E4002B;Georgetown|041E42 FFFFFF 8D817B;Marquette|003366 FFCC00;Providence|000000 FFFFFF;Seton Hall|004488 FFFFFF;St. John's|BA0C2F FFFFFF;Villanova|00205B FFFFFF 13B5EA;Xavier|0C2340 FFFFFF 9EA2A2;
+Davidson|AC1A2F FFFFFF;Dayton|004B8D FFFFFF CE1141;Duquesne|041E42 FFFFFF BA0C2F;Fordham|860038 FFFFFF;George Mason|006633 FFCC33;George Washington|033C5A AA9868;La Salle|003056 FFC72C;Loyola Chicago|861F41 FDB913;Massachusetts|881C1C FFFFFF;Rhode Island|75B2DD 002147;Richmond|000066 FFFFFF 990000;Saint Joseph's|9E1B32 FFFFFF;Saint Louis|003DA5 FFFFFF;St. Bonaventure|54261A FFFFFF;VCU|000000 F8B800;
+Appalachian St.|000000 FFCC00;Arkansas St.|CC092F FFFFFF;Coastal Carolina|006F71 FFFFFF A27752;Georgia Southern|011E41 FFFFFF 87714D;Georgia St.|0039A6 FFFFFF CC0000;James Madison|450084 CBB677;Louisiana|CE181E FFFFFF;Louisiana Monroe|840029 BD955A;Louisiana Tech|002F8B FFFFFF E31B23;Marshall|00B140 FFFFFF;Old Dominion|003057 FFFFFF 7C878E;South Alabama|00205B FFFFFF BF0D3E;Southern Miss|000000 FFAB00;Troy|8A2432 FFFFFF;
+Campbell|F58025 000000;Charleston|800000 FFFFFF;Drexel|07294D FFC600;Elon|73000A B59A57;Hampton|0067AC FFFFFF;Hofstra|003591 FED102;Monmouth|041E42 FFFFFF;North Carolina A&T|004684 FDB927;Northeastern|C8102E FFFFFF 000000;Stony Brook|990000 FFFFFF 16243E;Towson|000000 FFBB00;UNC Wilmington|006666 FFFFFF FFD400;William & Mary|115740 B9975B;
+Canisius|0E2756 FFC72C;Fairfield|C8102E FFFFFF;Iona|6F2C3F FFB81C;Manhattan|00703C FFFFFF;Marist|C8102E FFFFFF;Merrimack|003768 F2A900;Mount St. Mary's|005596 FFFFFF;Niagara|582C83 FFFFFF;Quinnipiac|0C2340 FFB81C;Rider|981E32 FFFFFF;Sacred Heart|CE1141 FFFFFF;Saint Peter's|0057B8 FFFFFF;Siena|006B54 FFC72C;
+Charlotte|046A38 FFFFFF B9975B;East Carolina|592A8A FDC82F;Florida Atlantic|003366 FFFFFF CC0000;Memphis|003087 FFFFFF 898D8D;North Texas|00853E FFFFFF;Rice|00205B FFFFFF 7C7E7F;South Florida|006747 CFC493;Temple|9D2235 FFFFFF;Tulane|006747 FFFFFF 418FDE;Tulsa|002D72 FFFFFF C5B783;UAB|1E6B52 FFC72C;UTSA|0C2340 F15A22;Wichita St.|000000 FFCD00;
+Alabama A&M|660000 FFFFFF;Alabama St.|000000 C99700;Alcorn St.|46166B E9A713;Arkansas Pine Bluff|000000 E5A400;Bethune Cookman|6F263D F2A900;Florida A&M|F47B20 FFFFFF 00843D;Grambling St.|000000 FDB913;Jackson St.|002147 FFFFFF;Mississippi Valley St.|00703C FFFFFF;Prairie View A&M|4F2D7F FDB913;Southern|2E6DB4 FFC72C;Texas Southern|6D2C41 FFFFFF;
+Cal Baptist|002554 A27D2D;Cal Poly|154734 C69214;Cal St. Bakersfield|003594 FFC72C;Cal St. Fullerton|00274C FF7900;Cal St. Northridge|CE1126 FFFFFF;Long Beach St.|000000 FFC72C;Sacramento St.|043927 C4B581;UC Irvine|0064A4 FFD200;UC Riverside|003DA5 FFB81C;UC San Diego|182B49 C69214;UC Santa Barbara|003660 FEBC11;Utah Valley|275D38 FFFFFF;
+Cleveland St.|006A4D FFFFFF;Detroit Mercy|A6192E FFFFFF 002D72;Green Bay|00483A FFFFFF;IU Indy|990000 EEEDEB;Milwaukee|000000 FFBD00;Northern Illinois|C8102E FFFFFF 000000;Northern Kentucky|000000 FFC72C;Oakland|000000 B59A57;Purdue Fort Wayne|000000 CFB991;Robert Morris|14234B FFFFFF A6192E;Wright St.|046A38 CBA052;Youngstown St.|C8102E FFFFFF;
+East Texas A&M|002F6C FFC72C;Houston Christian|00539B FFFFFF F68B1F;Incarnate Word|CB333B FFFFFF 000000;Lamar|E31837 FFFFFF;McNeese St.|00529B FFD200;New Orleans|003399 FFFFFF;Nicholls St.|C8102E FFFFFF;Northwestern St.|4F2D7F F58025;Southeastern Louisiana|006341 FFC72C;Stephen F. Austin|3F2A56 FFFFFF;Texas A&M Corpus Chris|0067C5 FFFFFF 007F3E;UT Rio Grande Valley|F05023 FFFFFF;
+Akron|041E42 A89968;Ball St.|BA0C2F FFFFFF;Bowling Green|4F2C1D FE5000;Buffalo|005BBB FFFFFF;Central Michigan|6A0032 FFC82E;Eastern Michigan|046A38 FFFFFF;Kent St.|002664 EAAB00;Miami OH|C3142D FFFFFF;Ohio|00694E FFFFFF;Toledo|15397F FFDA00;Western Michigan|6C4023 B5A167;
+Belmont|002469 FFFFFF C8102E;Bradley|A50000 FFFFFF;Drake|004477 FFFFFF;Evansville|4F2D7F F58025;Illinois Chicago|001E62 FFFFFF D50032;Illinois St.|CE1126 FFFFFF;Indiana St.|00669A FFFFFF;Murray St.|002148 ECAC00;Northern Iowa|4B116F FFCC00;Southern Illinois|720000 FFFFFF;Valparaiso|613318 FFCC00;
+Chattanooga|00386B E0AA0F;East Tennessee St.|041E42 FFC72C;Furman|582C83 FFFFFF;Mercer|F76800 000000;Samford|002649 FFFFFF C8102E;Tennessee Tech|4F2984 FFDD00;The Citadel|3975B7 FFFFFF;UNC Greensboro|0F2044 FFB71B;VMI|AE122A FFD100;Western Carolina|592C88 C1A875;Wofford|000000 C5A767;
+Eastern Washington|A10022 FFFFFF;Idaho|000000 B3A369;Idaho St.|F47920 000000;Montana|70003F FFFFFF;Montana St.|003875 B9975B;Northern Arizona|003466 FFD200;Northern Colorado|013C65 F6B000;Portland St.|154734 FFFFFF;Southern Utah|C8102E FFFFFF;Utah Tech|BA1C21 FFFFFF 003058;Weber St.|492365 FFFFFF;
+Air Force|003594 FFFFFF B2B4B2;Grand Canyon|522398 FFFFFF;Hawaii|024731 FFFFFF;Nevada|003366 FFFFFF 807F84;New Mexico|BA0C2F FFFFFF A7A8AA;San Jose St.|0055A2 E5A823;UC Davis|022851 FFBF00;UNLV|CF0A2C FFFFFF 666666;UTEP|FF8200 041E42;Wyoming|492F24 FFC425;
+American|00205B FFFFFF C4122F;Army|000000 D3BC8D;Boston University|CC0000 FFFFFF;Bucknell|003865 E87722;Colgate|821019 FFFFFF;Holy Cross|602D89 FFFFFF;Lafayette|98002E FFFFFF;Lehigh|653600 FFFFFF;Loyola MD|006A4D FFFFFF;Navy|00205B C5B783;
+Delaware|00539F FFD200;FIU|081E3F B6862C;Jacksonville St.|CC0000 FFFFFF;Kennesaw St.|0B1315 FDBB30;Liberty|002D62 FFFFFF C41230;Middle Tennessee|0066CC FFFFFF;Missouri St.|5E0009 FFFFFF;New Mexico St.|8C0B42 FFFFFF;Sam Houston St.|F15A22 FFFFFF;Western Kentucky|C60C30 FFFFFF;
+Denver|8B2332 FFFFFF 8B6F4E;Loyola Marymount|AB0C2F FFFFFF 00345B;Pacific|F47920 000000;Pepperdine|00205B FFFFFF E35205;Portland|1E1656 FFFFFF;Saint Mary's|06315B FFFFFF D80024;San Diego|002E5D 84BCE8;San Francisco|00543C FDBB30;Santa Clara|862633 FFFFFF;Seattle|AA0000 FFFFFF;
+Abilene Christian|4F2683 FFFFFF;Austin Peay|C41E3A FFFFFF;Central Arkansas|4F2D7F FFFFFF;Eastern Kentucky|861F41 FFFFFF;Little Rock|6F2C3F FFFFFF;North Alabama|46166B DB9A1F;Tarleton St.|4F2D7F FFFFFF;UT Arlington|0064B1 FFFFFF F58025;West Georgia|0033A1 FFFFFF CC0000;
+Albany|46166B EEB211;Binghamton|005A43 FFFFFF;Bryant|000000 B49759;Maine|003263 FFFFFF B0D7FF;NJIT|D22630 FFFFFF 071D49;New Hampshire|041E42 FFFFFF;UMBC|000000 FDB515;UMass Lowell|0067B1 FFFFFF C8102E;Vermont|154734 FFD100;
+Boise St.|0033A0 FFFFFF D64309;Colorado St.|1E4D2B C8C372;Fresno St.|DB0032 FFFFFF 13284C;Gonzaga|041E42 FFFFFF C8102E;Oregon St.|DC4405 000000;San Diego St.|A6192E FFFFFF 000000;Texas St.|501214 8D734A;Utah St.|0F2439 FFFFFF;Washington St.|981E32 FFFFFF;
+Central Connecticut|1B49A2 FFFFFF;Chicago St.|006B3F FFFFFF;Fairleigh Dickinson|002D62 FFFFFF 8A2432;LIU|00285E FFC72C;Le Moyne|046A38 FFD100;Mercyhurst|00483A FFFFFF;New Haven|002D72 FFC72C;Stonehill|2F1A45 FFFFFF;Wagner|00483A FFFFFF;
+Charleston Southern|002855 A89968;Gardner Webb|BB0000 FFFFFF 000000;High Point|330072 FFFFFF;Longwood|041E42 FFFFFF 8D9093;Presbyterian|9D2235 FFFFFF 0060A9;Radford|C2011B FFFFFF;UNC Asheville|003DA5 FFFFFF;USC Upstate|00703C FFFFFF;Winthrop|872434 FDB827;
+Eastern Illinois|004B83 FFFFFF;Lindenwood|000000 B5A36A;Morehead St.|005EB8 FFCF00;SIU Edwardsville|CC0000 FFFFFF;Southeast Missouri St.|C8102E FFFFFF;Southern Indiana|002D72 FFFFFF CC0000;Tennessee Martin|0E1C48 F79728;Tennessee St.|00539F FFFFFF;Western Illinois|663399 FFCC00;
+Bellarmine|A6192E FFFFFF;Florida Gulf Coast|00285E FFFFFF 00885A;Jacksonville|00523E FFFFFF;Lipscomb|3B2C7F F2A900;North Florida|00246B FFFFFF;Queens|002D72 FFC72C;Stetson|006747 FFFFFF;West Florida|004C97 FFFFFF 00843D;
+Brown|4E3629 FFFFFF ED1C24;Columbia|B9D9EB 1D4F91;Cornell|B31B1B FFFFFF;Dartmouth|00693E FFFFFF;Harvard|A51C30 FFFFFF;Penn|011F5B FFFFFF 990000;Princeton|E77500 000000;Yale|00356B FFFFFF;
+Coppin St.|2E3192 FDB913;Delaware St.|C8102E FFFFFF 00B5E2;Howard|003A63 FFFFFF E51937;Maryland Eastern Shore|882345 FFFFFF;Morgan St.|002D72 F47920;Norfolk St.|007A53 F0B323;North Carolina Central|880029 FFFFFF;South Carolina St.|841C3F FFFFFF 002E6D;
+Nebraska Omaha|D71920 FFFFFF 000000;North Dakota|009A44 FFFFFF;North Dakota St.|0A5640 FFC72A;Oral Roberts|002C5C C5B358;South Dakota|CD1241 FFFFFF;South Dakota St.|0033A0 FFD100;St. Thomas|510C76 FFFFFF;UMKC|004B87 FFC72C`;
+ const m = {}; for (const e of S.split(";")) { const [n, c] = e.trim().split("|"); if (!n || !c) continue; m[n] = c.trim().split(/\s+/).map(h => "#" + h); }
+ return m;
+})();
+// a school without listed colors gets a steady color from its name
+function teamCol(n) { return TEAM_COL[n] || [`oklch(42% 0.11 ${hue(n || "x")})`, "#FFFFFF"]; }
 
 /* ============ Players, ratings, team aggregates and calibration ============ */
 // Attribute order in p.r: 0 ins (finishing / 2PT), 1 out (3PT), 2 ft, 3 drv (draw fouls), 4 pas, 5 hnd,
@@ -1102,9 +1231,11 @@ function planWeights(team, plan) { const ps = team.ros.map(id => G.P[id]).filter
 
 // ---------- team ratings (season-level, vs average opponent) ----------
 function chemAdj(F, chem) { const c = ((chem || 60) - 60) * 0.022; F.p2 += c; F.p3 += c * 0.7; F.p2d -= c; F.p3d -= c * 0.5; }
+// your coaching on each end: each skill point over 50 is worth about 0.06 points per 100 possessions
+function coachAdj(F, team) { if (!G.me || team.id !== G.me.tid || !G.me.sk) return; const o = (sk("off") - 50) * 0.04, d = (sk("def") - 50) * 0.04; if (o) { F.p2 += o; F.p3 += o * 0.7; } if (d) { F.p2d -= d; F.p3d -= d * 0.7; } }
 function teamFactors(team, plan, strat) {
  plan = plan || teamPlan(team); const {ps, w} = planWeights(team, plan);
- const g = aggregate(ps, w); const F = factors(g, team.c, G.A);
+ const g = aggregate(ps, w); const F = factors(g, team.c, G.A); coachAdj(F, team);
  F.tempo = team.tempo;
  { const st = (plan.start || []).map(id => G.P[id]).filter(Boolean); if (st.length === 5) posPenalty(F, (plan.slots ? lineupCostAt(plan.slots) : lineupCost(st)) * 0.85); } // the starters carry most of the minutes
  applyStrat(F, strat || stratOf(team), g, team);
@@ -1349,7 +1480,7 @@ function cpick(c, rng) { const x = rng() * c[c.length - 1]; for (let i = 0; i < 
 function sideFactors(gs, sd) {
  const ps = sd.on.map(i => sd.ps[i]), eff = sideEff(sd, gs), w = [1, 1, 1, 1, 1], uw = sd.on.map(i => sd.uw[i]), t3 = sd.on.map(i => sd.t3a[i]);
  const g = aggregate(ps, w, eff, uw, t3), F = factors(g, sd.team.c, G.A);
- F.tempo = sd.team.tempo; applyStrat(F, sd.strat, g, sd.team); chemAdj(F, sd.team.chem);
+ F.tempo = sd.team.tempo; applyStrat(F, sd.strat, g, sd.team); chemAdj(F, sd.team.chem); coachAdj(F, sd.team);
  const a = sd.adj; if (a.p2) F.p2 += a.p2; if (a.p3) F.p3 += a.p3; if (a.r3) F.r3 += a.r3; if (a.orb) F.orb += a.orb; if (a.tor) F.tor += a.tor; if (a.ftr) F.ftr += a.ftr; if (a.p2d) F.p2d += a.p2d; if (a.p3d) F.p3d += a.p3d; if (a.tord) F.tord += a.tord; if (a.r3d) F.r3d += a.r3d; if (a.t) F.tempo += a.t; if (a.drb) F.drb += a.drb; if (a.ftrd) F.ftrd += a.ftrd;
  if (sd.cpuBoost) { F.p2 += sd.cpuBoost * .5; F.p2d -= sd.cpuBoost * .5; }
  sd.fit = sd.slots && ps.length === 5 && ps.every(p => sd.slots.includes(p.id)) ? lineupCostAt(sd.slots) : lineupCost(ps); posPenalty(F, sd.fit); // your starting five play the spots you gave them
@@ -1856,20 +1987,34 @@ function computeRatings() {
  // resume: wins above bubble and quadrant records
  const bub = em[order[Math.min(44, n - 1)]];
  for (let i = 0; i < n; i++) {
-  const t = G.teams[i]; let wab = 0; const q = [0, 0, 0, 0, 0, 0, 0, 0];
+  const t = G.teams[i]; let wab = 0;
   for (const x of gl[i]) {
    const won = x.of > x.df, opp = G.teams[x.o].rt;
    const m = (bub - opp.em) * 0.68 + 3.3 * x.loc; const pb = 1 - normCdf(-m / 10.6);
    wab += (won ? 1 : 0) - pb;
-   const rk = opp.rk, qd = x.loc > 0 ? (rk <= 30 ? 0 : rk <= 75 ? 1 : rk <= 160 ? 2 : 3) : x.loc === 0 ? (rk <= 50 ? 0 : rk <= 100 ? 1 : rk <= 200 ? 2 : 3) : (rk <= 75 ? 0 : rk <= 135 ? 1 : rk <= 240 ? 2 : 3);
-   q[qd * 2 + (won ? 0 : 1)]++;
   }
-  t.rt.wab = wab; t.rt.q = q;
+  t.rt.wab = wab;
  }
  G.teams.slice().sort((a, b) => b.rt.wab - a.rt.wab).forEach((t, k) => t.rt.wr = k + 1);
+ // NET, the committee's ranking: adjusted net efficiency (the margin above) blended with a results index (wins above
+ // bubble). Quadrants are cut by the opponent's NET rank and where the game was played.
+ const zs = a => { const m = avgOf(a), s = Math.sqrt(avgOf(a.map(x => (x - m) ** 2))) || 1; return a.map(x => (x - m) / s); };
+ const ze = zs(G.teams.map(t => t.rt.em)), zw = zs(G.teams.map(t => t.rt.wab)), nets = G.teams.map((t, i) => 0.62 * ze[i] + 0.38 * zw[i]);
+ nets.map((v, i) => i).sort((a, b) => nets[b] - nets[a]).forEach((id, k) => { G.teams[id].rt.net = k + 1; });
+ for (let i = 0; i < n; i++) {
+  const q = [0, 0, 0, 0, 0, 0, 0, 0];
+  for (const x of gl[i]) {
+   const won = x.of > x.df, rk = G.teams[x.o].rt.net, qd = x.loc > 0 ? (rk <= 30 ? 0 : rk <= 75 ? 1 : rk <= 160 ? 2 : 3) : x.loc === 0 ? (rk <= 50 ? 0 : rk <= 100 ? 1 : rk <= 200 ? 2 : 3) : (rk <= 75 ? 0 : rk <= 135 ? 1 : rk <= 240 ? 2 : 3);
+   q[qd * 2 + (won ? 0 : 1)]++;
+  }
+  G.teams[i].rt.q = q;
+ }
 }
+// the NET comes out after week 5 of the season (early December), like the real one
+function netLive() { return G.phase !== "preseason" && (G.phase !== "season" || G.wk >= 5); }
+function netRank(t) { return netLive() && t && t.rt && t.rt.net ? t.rt.net : 0; }
 // Committee-style resume: a blend of the predictive rating's rank and the wins-above-bubble rank, nudged by quadrant results
-function resumeScore(t) { const r = t.rt, q = r.q; return -(0.45 * r.rk + 0.55 * (r.wr || r.rk)) + q[0] * 0.6 - q[5] * 1.2 - q[7] * 2.5; }
+function resumeScore(t) { const r = t.rt, q = r.q; return -(0.45 * (r.net || r.rk) + 0.55 * (r.wr || r.rk)) + q[0] * 0.6 - q[5] * 1.2 - q[7] * 2.5; }
 function confStandings(code) {
  return G.confs[code].m.map(T).sort((a, b) => (b.cw - b.cl) - (a.cw - a.cl) || (b.cw / Math.max(1, b.cw + b.cl)) - (a.cw / Math.max(1, a.cw + a.cl)) || b.rt.em - a.rt.em);
 }
@@ -2068,6 +2213,16 @@ function makeProspect(stars, rng) {
  p.v = marketValue(p);
  return p;
 }
+// The services' rankings: stars first, then how good they think he'll be (with their own small errors). Fixed for
+// the cycle: national rank and rank at his position.
+function rankClass() {
+ if (!G.rc) return; const ps = G.rc.list.map(id => G.P[id]).filter(Boolean), rng = mulberry32((G.rc.y * 7907) | 0);
+ const sc = new Map(ps.map(p => [p, p.stars * 100 + prospectLevel(p) + gauss(rng) * 2.5]));
+ ps.sort((a, b) => sc.get(b) - sc.get(a)); const per = [0, 0, 0, 0, 0];
+ ps.forEach((p, i) => { p.rk = i + 1; p.prk = ++per[p.pos]; });
+}
+function rankTag(p) { return !p.rk ? "" : p.rk <= 50 ? '<span class="pill rk1">Top 50</span>' : p.rk <= 100 ? '<span class="pill rk2">Top 100</span>' : p.rk <= 200 ? '<span class="pill rk3">Top 200</span>' : ""; }
+function rankLine(p) { return p.rk ? `#${p.rk} nationally, #${p.prk} ${POS[p.pos]}` : ""; }
 function classCap(t) { // scholarship spots a CPU team will fill from the high-school class
  const ret = t.ros.map(id => G.P[id]).filter(p => p.el > 1).length;
  return clamp(Math.round(15 - ret * 0.92), 2, 7);
@@ -2084,6 +2239,7 @@ function genClass(startRw) {
  }
  G.rc = {y: G.year + 1, list: list.map(p => p.id), rw: startRw || 0, done: 0};
  list.forEach(p => G.P[p.id] = p);
+ rankClass();
  G.rec = G.rec || {};
  G.rec.board = (G.rec.board || []).filter(id => G.P[id] && G.P[id].yr === 0);
  for (const t of G.teams) t.ccap = classCap(t), t.ncm = 0;
@@ -2139,11 +2295,12 @@ function recruitWeek(dead, boost) {
  for (const id of rc.list) {
   const p = G.P[id]; if (!p || p.sg) continue;
   const onB = G.rec && G.rec.board.includes(id) && G.me;
-  if (!dead) { for (const k in p.int) { const t = T(+k); p.int[k] = Math.min(70, p.int[k] + (0.8 + 2.2 * R()) * (0.6 + t.coach.r / 140) * (onB ? 0.5 : 1) * boost); } if (onB) battleWeek(p); }
+  const mineC = p.cm >= 0 && isMe(p.cm); // committed to you: he's done looking, and the other schools move on
+  if (!dead && !mineC) { for (const k in p.int) { const t = T(+k); p.int[k] = Math.min(70, p.int[k] + (0.8 + 2.2 * R()) * (0.6 + t.coach.r / 140) * (onB ? 0.5 : 1) * boost); } if (onB) battleWeek(p); }
   if (p.cm < 0 && rc.rw >= p.dw) {
    const od = commitOdds(p), ids = Object.keys(od).map(Number); if (!ids.length) continue;
    const pickT = wpick(ids, ids.map(i => od[i])); commit(p, pickT);
-  } else if (p.cm >= 0 && R() < 0.035) { // soft verbal: may flip if someone is clearly ahead
+  } else if (p.cm >= 0 && !mineC && R() < 0.035) { // soft verbal elsewhere: may flip if someone is clearly ahead
    const cur = recruitScore(p, p.cm), od = Object.keys(p.int).map(Number).concat(p.off > 0 ? [G.me.tid] : []);
    let best = -1, bs = cur + 8; for (const tid of od) { if (tid === p.cm || T(tid).ncm >= T(tid).ccap || (isMe(tid) && !myRoom(p))) continue; const s = recruitScore(p, tid); if (s > bs) { bs = s; best = tid; } }
    if (best >= 0) commit(p, best);
@@ -2176,7 +2333,7 @@ function signingDay(final) {
  for (const id of rc.list) {
   const p = G.P[id]; if (!p || p.sg) continue;
   if (p.cm < 0 && final) { const od = commitOdds(p), ids = Object.keys(od).map(Number); if (ids.length) commit(p, wpick(ids, ids.map(i => od[i]))); if (p.cm >= 0 && !isMe(p.cm) && (p.off > 0 || (G.rec && G.rec.board.includes(p.id)))) G.springLost.push([p.id, p.cm]); }
-  else if (p.cm >= 0 && p.stars >= 3 && R() < (final && isMe(p.cm) && p.stars >= 4 ? 0.6 : 0.4)) { const alt = flipCandidate(p); if (alt >= 0) { const from = p.cm; commit(p, alt); if (isMe(from) || isMe(alt) || p.stars >= 4) G.flips.push([p.id, from, alt]); if (isMe(from) || isMe(alt)) addNews(`Signing-day flip: ${p.stars}-star ${pName(p)} flipped from ${T(from).n} to ${T(alt).n}.`, isMe(alt) ? "rec" : "bad"); } }
+  else if (p.cm >= 0 && !isMe(p.cm) && p.stars >= 3 && R() < 0.4) { const alt = flipCandidate(p); if (alt >= 0) { const from = p.cm; commit(p, alt); if (isMe(from) || isMe(alt) || p.stars >= 4) G.flips.push([p.id, from, alt]); if (isMe(from) || isMe(alt)) addNews(`Signing-day flip: ${p.stars}-star ${pName(p)} flipped from ${T(from).n} to ${T(alt).n}.`, isMe(alt) ? "rec" : "bad"); } }
   if (p.cm >= 0) { p.sg = 1; if (isMe(p.cm)) mine.push(p); }
  }
  if (mine.length) addNews(`${final ? "Spring" : "Early"} signing day: ${mine.length} signee${mine.length > 1 ? "s" : ""}: ${mine.map(p => p.stars + "-star " + pShort(p)).join(", ")}.`, "rec");
@@ -2216,7 +2373,7 @@ function battleWeek(p) { // the top rival schools on a prospect you're chasing m
 }
 function rpPerWeek() {
  const st = G.staff ? G.staff.rec.r : 55, bud = G.fin ? G.fin.recb || 0.5 : 0.5;
- return Math.round((26 + st * 0.38 + bud * 18) * (arch().rp || 1) * dif().rp * (1 - recCut()) * (1 + (sk("rec") - 50) / 300));
+ return Math.round((26 + st * 0.38 + bud * 18) * (arch().rp || 1) * dif().rp * (1 - recCut()) * (1 + (sk("rec") - 50) / 200));
 }
 function ovCost() { return [0, 32000, 18000, 11000, 7000][confTier(T(G.me.tid).conf)]; }
 function doRecruit(id, act) {
@@ -2234,6 +2391,21 @@ function doRecruit(id, act) {
  p.ue += a.e * dim * (act === "ov" ? (0.6 + T(G.me.tid).fac / 120) : 1);
  if (!R2.board.includes(id)) R2.board.push(id);
  return "";
+}
+function autoRecruit() {
+ const R2 = G.rec, c = RACT.call.c, done = {}; if (!G.rc || R2.rp < c) return {n: 0, by: done};
+ const cands = [...new Set(R2.board.concat(G.rc.list.filter(id => { const p = G.P[id]; return p && p.off > 0; })))].map(id => G.P[id]).filter(p => p && !p.sg && p.cm < 0 && p.off > 0 && myRoom(p));
+ if (!cands.length) return {n: 0, by: done};
+ const val = p => [0, 0, 1, 2.2, 4.5, 8][p.stars] * (fillsNeed(p) ? 1.25 : 1) * (G.rc.rw >= p.dw - 2 ? 1.25 : 1) * (p.dw === 99 ? 0.85 : 1);
+ const odds = (p, ue) => { const o = p.ue; p.ue = ue; const v = commitOdds(p)[G.me.tid] || 0; p.ue = o; return v; };
+ let n = 0;
+ while (R2.rp >= c && n < 200) {
+  let best = null, bg = 1e-4;
+  for (const p of cands) { const add = RACT.call.e / (1 + p.ue / 45), g = val(p) * (odds(p, p.ue + add) - odds(p, p.ue)); if (g > bg) { bg = g; best = p; } }
+  if (!best || doRecruit(best.id, "call")) break;
+  done[best.id] = (done[best.id] || 0) + 1; n++;
+ }
+ return {n, by: done};
 }
 function myClassCount() { return G.rc ? G.rc.list.filter(id => G.P[id] && G.P[id].cm === G.me.tid).length : 0; }
 // From the portal until signing day the roster has already turned over: departures are gone, class years have
@@ -2275,7 +2447,7 @@ function opsLines(f, t) { // spending by category for the operating budget
  const B = t.ops;
  const staff = sum(Object.values(G.staff).map(s => s.sal)), opsCut = 1 - clamp((staffR("ops") - 50) / 600, -0.04, 0.07);
  return {staff, rec: B * [0.07, 0.13, 0.2, 0.28][f.rec] + (f.spentRec || 0), travel: B * (f.charter ? 0.27 : 0.15), med: B * [0.03, 0.06, 0.09][f.med], mkt: B * [0.02, 0.05, 0.08][f.mkt], misc: B * 0.2 * opsCut + (f.evOps || 0),
-  proj: f.project ? f.project.pay : 0};
+  proj: 0};
 }
 function opsTotal(f, t) { return sum(Object.values(opsLines(f, t))); }
 function staffCandidate(role, tier, q) {
@@ -2332,7 +2504,7 @@ function seasonEnd() {
  treeSeason();
  const ss = {y: G.year, tid: me.id, team: me.n, conf: me.conf, w: me.w, l: me.l, cw: me.cw, cl: me.cl, rk: me.rt.rk, em: +me.rt.em.toFixed(1), post, seed: N.seed[me.id] || 0, ct: me.hist[me.hist.length - 1].ct, ap: pollRank(me.id), sec: G.me.sec, nit: G.nit && G.nit.champ === me.id ? 1 : 0, coy: G.awards.coy === me.id ? 1 : 0, goal: G.goal ? G.goal.lbl : "", met: rep.met};
  ss.cr = me.hist[me.hist.length - 1].cr;
- G.me.seasons.push(ss); checkChallenge(); coachGrowth(ss); staffSeason(ss);
+ G.me.seasons.push(ss); coachGrowth(ss); staffSeason(ss);
  G.me.w += me.w; G.me.l += me.l;
  checkBadges(ss); mediaSettle(); checkMilestones();
  hallUpdate();
@@ -2357,8 +2529,32 @@ function goalMet(t, post) {
  if (k === 1) return pos <= 3 || post >= 2; return t.cw >= t.cl || post >= 2;
 }
 // ---------- coaching carousel ----------
+// Every opening has a short list: head coaches at smaller programs coming off big years, and top assistants. You're on
+// a list when your reputation reaches the job; where you rank sets how interested they are. Schools at the top of
+// your list may call on their own; expressing interest (up to three) moves you up theirs. Openings fill when you've
+// heard back: the best candidate gets the job, and a head coach who leaves opens his own seat.
+const CAR_ARCH = Object.keys(ARCH);
+function carCands(t) {
+ const need = jobNeed(t), out = [];
+ const risers = G.teams.filter(x => !isMe(x.id) && x.id !== t.id && x.pres < t.pres - 4 && x.coach && !x.newCoach && (x.hist[x.hist.length - 1] || {}).post >= 3).sort(() => R() - 0.5).slice(0, 2);
+ for (const x of risers) out.push({n: x.coach.n, arch: CAR_ARCH[hue(x.coach.n) % CAR_ARCH.length], role: "HC", from: x.id, r: x.coach.r, sc: need + 1 + gauss() * 5});
+ const big = G.teams.filter(x => x.id !== t.id && x.pres >= t.pres - 8);
+ while (out.length < 5) { const from = big.length ? pick(big) : pick(G.teams), n = genName().join(" "); out.push({n, arch: CAR_ARCH[hue(n) % CAR_ARCH.length], role: R() < 0.4 ? "Assoc. HC" : "Asst.", from: from.id, r: ri(55, 82), sc: need - 2 + gauss() * 6}); }
+ return out.sort((a, b) => b.sc - a.sc);
+}
+function myCandScore(t) {
+ const fired = G.review && G.review.verdict === "fired", s = G.me.seasons[G.me.seasons.length - 1];
+ return G.me.rep + (lastTitle() === G.year ? 10 : 0) + (s && s.post >= 4 ? 3 : 0) - (fired ? 6 : 0) - Math.min(6, buyoutOwed() / 1e6) - (showCause() ? 10 : 0);
+}
+// where you stand on an opening's list (1 = their top choice), 0 when you're not on it
+function carRank(o) {
+ if (o.off) return 1;
+ const me = myCandScore(T(o.tid)) + (G.car && G.car.exp.includes(o.tid) ? 8 : 0);
+ if (me < jobNeed(T(o.tid)) - 12) return 0;
+ return 1 + o.cands.filter(c => c.sc > me).length;
+}
 function carousel() {
- const open = [];
+ const open = [], why = {}, prev = {};
  for (const t of G.teams) {
   if (isMe(t.id)) continue;
   t.newCoach = 0;
@@ -2367,30 +2563,48 @@ function carousel() {
   t.coach.yrs++;
   const fireP = t.coach.yrs <= 2 ? 0.03 : clamp(0.04 + t.coach.hot * 0.13, 0, 0.6);
   const poached = h && h.post >= 5 && confTier(t.conf) >= 2 && R() < 0.35; // successful mid-major coach moves up
-  if (R() < fireP || poached) {
-   t.coach = newCoachFor(t); t.newCoach = 1; open.push(t.id);
-  }
+  if (R() < fireP || poached) { prev[t.id] = t.coach.n; why[t.id] = poached ? "hired away" : t.coach.yrs >= 18 && R() < 0.5 ? "retired" : "fired"; t.coach = newCoachFor(t); t.newCoach = 1; open.push(t.id); }
  }
- const jobs = [];
  const rep = G.me.rep, fired = G.review && G.review.verdict === "fired";
- for (const id of open) {
-  const t = T(id), need = t.pres * 0.8 + [0, 12, 4, 0, -4][confTier(t.conf)];
-  const p = (fired ? (need <= rep + 4 ? 0.55 : 0) : (need <= rep + 2 && need >= T(G.me.tid).pres * 0.75 - 4 ? 0.55 : 0)) * (showCause() ? 0.3 : 1);
-  if (R() < p) jobs.push(id);
- }
+ G.car = {open: [], exp: [], lim: 3, heard: 0, y: G.year};
+ const addOpen = (id, w, pv) => { const o = {tid: id, why: w, prev: pv, cands: carCands(T(id))}; G.car.open.push(o); return o; };
+ for (const id of open) addOpen(id, why[id], prev[id]);
+ const jobs = [];
+ for (const o of G.car.open) if (carRank(o) === 1 && R() < (fired ? 0.75 : 0.5)) { o.off = 1; jobs.push(o.tid); }
  // a national title, or a big name, brings elite programs to the door even when their coach wasn't fired
  const title = lastTitle() === G.year;
  if (!fired && (title || rep >= 85)) {
   const elite = G.teams.filter(t => !isMe(t.id) && !open.includes(t.id) && t.pres >= T(G.me.tid).pres + 4 && jobNeed(t) <= rep + (title ? 12 : 4)).sort((a, b) => b.pres - a.pres).slice(0, 8);
-  let n = 0; for (const t of elite) { if (n >= (title ? 2 : 1)) break; if (R() < (title ? 0.35 : 0.15)) { const old = t.coach.n; t.coach = newCoachFor(t); t.newCoach = 1; open.push(t.id); jobs.push(t.id); n++; addNews(`${old} is stepping down at ${t.n}, and they want to talk to you.`, "big"); } }
+  let n = 0; for (const t of elite) { if (n >= (title ? 2 : 1)) break; if (R() < (title ? 0.35 : 0.15)) { const old = t.coach.n; t.coach = newCoachFor(t); t.newCoach = 1; open.push(t.id); addOpen(t.id, "stepped down", old).off = 1; jobs.push(t.id); n++; addNews(`${old} is stepping down at ${t.n}, and they want to talk to you.`, "big"); } }
  }
  if (fired && jobs.length < 2) { // someone always calls a coach with a track record
-  const lower = G.teams.filter(t => !isMe(t.id) && confTier(t.conf) >= 3 && t.pres * 0.8 <= rep + 6).sort(() => R() - 0.5).slice(0, 3 - jobs.length);
-  lower.forEach(t => { if (!jobs.includes(t.id)) jobs.push(t.id); });
+  const lower = G.teams.filter(t => !isMe(t.id) && !open.includes(t.id) && confTier(t.conf) >= 3 && t.pres * 0.8 <= rep + 6).sort(() => R() - 0.5).slice(0, 3 - jobs.length);
+  lower.forEach(t => { const old = t.coach.n; t.coach = newCoachFor(t); t.newCoach = 1; open.push(t.id); addOpen(t.id, "fired", old).off = 1; jobs.push(t.id); });
  }
  G.jobs = jobs.sort((a, b) => T(b).pres - T(a).pres).slice(0, 3).map(id => ({tid: id, sal: coachSalaryFor(T(id)), yrs: 5}));
+ for (const o of G.car.open) if (o.off && !G.jobs.some(j => j.tid === o.tid)) o.off = 0;
  poachStaff(open); G.counter = makeCounter();
  if (open.length) addNews(`Coaching carousel: ${open.length} programs changed head coaches.`, "");
+}
+// you've heard back: schools where you expressed interest and now top the list make offers
+function carHear() {
+ const C = G.car; if (!C || C.heard) return [];
+ const got = [];
+ for (const tid of C.exp) { const o = C.open.find(x => x.tid === tid); if (!o || o.off) continue; if (carRank(o) === 1 && R() < 0.85) { o.off = 1; G.jobs.push({tid, sal: coachSalaryFor(T(tid)), yrs: 5}); got.push(T(tid).n); } else o.pass = 1; }
+ C.heard = 1;
+ addNews(got.length ? `${nmList(got)} ${got.length > 1 ? "want" : "wants"} you. Offers are in.` : "The schools you called went another way.", got.length ? "big" : "");
+ return got;
+}
+// the openings you didn't take go to the top of each list; a head coach who moves opens his own job
+function carFill() {
+ const C = G.car; if (!C || C.filled) return;
+ for (const o of C.open) {
+  const t = T(o.tid); if (isMe(t.id)) { o.hired = G.me.name; continue; }
+  const c = o.cands[0]; if (!c) continue;
+  t.coach.n = c.n; t.coach.r = clamp(c.r, 25, 95); o.hired = c.n;
+  if (c.role === "HC" && c.from >= 0 && !isMe(c.from)) { const f = T(c.from); if (f.coach && f.coach.n === c.n) { f.coach = newCoachFor(f); f.newCoach = 1; } }
+ }
+ C.filled = 1;
 }
 function takeJob(tid, sal, j) {
  resolvePoach(); const bo = buyoutOwed();
@@ -2400,7 +2614,6 @@ function takeJob(tid, sal, j) {
  t.coach = {n: G.me.name, r: G.me.rep, yrs: 0, hot: 0, s: inh};
  G.me.tid = tid; G.me.sal = sal; G.me.cy = 5; G.me.sec = 68; G.me.yrs = 0; G.me.stops = (G.me.stops || 1) + 1;
  G.me.startRk = t.rt ? t.rt.rk : 150; badge("job"); G.me.poolBonus = j && j.asks && j.asks.pool === "yes" ? 1.2 : 1; G.counter = null;
- if (j && j.asks && j.asks.fac === "yes") t.fac = clamp(t.fac + 8, 5, 99);
  if (bo) addNews(`${t.n} paid your ${money(bo)} buyout at ${old.n}.`, "");
  t.newCoach = 1; G.rot = {auto: true}; G.strat = {...inh}; G.inh = {...inh}; G.learn = 0;
  initFinances(); initLeadership(); if (G.rc) G.rc.list.forEach(id => { const p = G.P[id]; if (p && p.cm === old.id && !p.sg) { p.cm = -1; old.ncm--; } p.ue = 0; p.off = 0; });
@@ -2411,38 +2624,41 @@ function takeJob(tid, sal, j) {
 function programScore(t) { const h = t.hist.slice(-3); const rk = h.length ? avgOf(h.map(x => x.rk)) : 180; return (1 - rk / 365) * 55 + t.pres * 0.3 + t.fans * 0.1 + Math.log10(Math.max(1e5, t.donors)) * 2; }
 const CONF_CAP = {1: 18, 2: 16, 3: 14, 4: 14};
 function realignment() {
+ G.cmoves = []; // every conference move this offseason, for the conference changes page
  const moves = [], invites = [], ci = [], cm = collapseStep(ci).concat(reunionStep(ci));
  const tiers = code => G.confs[code].t, raided = code => G.clps && G.clps.code === code && ["peel", "crumble", "gone"].includes(G.clps.st);
  // CPU: the strongest program in a lower tier occasionally moves up
  const waves = R() < 0.45 ? 1 + (R() < 0.3 ? 1 : 0) : 0;
  for (let w = 0; w < waves; w++) {
-  const up = Object.keys(G.confs).filter(c => G.confs[c].m.length < CONF_CAP[tiers(c)] && tiers(c) <= 3 && !raided(c)).sort(() => R() - 0.5)[0]; if (!up) break;
-  const cands = G.teams.filter(t => !isMe(t.id) && tiers(t.conf) === tiers(up) + 1 && G.confs[t.conf].m.length > 8 && !raided(t.conf)).sort((a, b) => programScore(b) - programScore(a)).slice(0, 4);
+  // the Ivy League doesn't take or lose members; a school or a league moves at most once a year
+  const up = Object.keys(G.confs).filter(c => c !== "Ivy" && G.confs[c].m.length < CONF_CAP[tiers(c)] && tiers(c) <= 3 && !raided(c) && !moves.some(m => m[2] === c || m[1] === c)).sort(() => R() - 0.5)[0]; if (!up) break;
+  const cands = G.teams.filter(t => !isMe(t.id) && t.conf !== "Ivy" && tiers(t.conf) === tiers(up) + 1 && G.confs[t.conf].m.length > 8 && !raided(t.conf) && !moves.some(m => m[0] === t.id || m[2] === t.conf)).sort((a, b) => programScore(b) - programScore(a)).slice(0, 4);
   const t = cands[Math.floor(R() * cands.length)]; if (!t) continue;
   moves.push([t.id, t.conf, up]);
  }
  // user invitations
  const me = T(G.me.tid), ps = programScore(me) + (G.me.lobby || 0);
  for (const code in G.confs) {
-  const c = G.confs[code]; if (raided(code) || ci.some(v => v.code === code) || c.t >= tiers(me.conf) || c.t < tiers(me.conf) - 1 || c.m.length >= CONF_CAP[c.t]) continue;
+  const c = G.confs[code]; if (code === "Ivy" || raided(code) || ci.some(v => v.code === code) || c.t >= tiers(me.conf) || c.t < tiers(me.conf) - 1 || c.m.length >= CONF_CAP[c.t]) continue;
   const med = avgOf(c.m.map(id => programScore(T(id)))); const gap = ps - med;
   const p = clamp(0.25 + gap / 25, 0, 0.75);
   if (gap > -9 && R() < p) invites.push({code, gap, fee: Math.round(confMedia(me.conf) * 1.4 / 1e4) * 1e4, media: confMedia(code)});
  }
  G.me.lobby = 0;
- for (const [id, from, to] of moves) moveConf(id, to);
+ for (const [id, from, to] of moves) moveConf(id, to, false, "promo");
  const cu = []; for (const v of ci) { const o = cu.find(x => x.code === v.code); if (o) o.must = o.must || v.must; else cu.push(v); } // one card per league
  if (cu.some(v => v.must)) cu.sort((a, b) => (b.must || 0) - (a.must || 0));
  G.realign = {moves: cm.concat(moves), invites: cu.concat(invites.slice(0, 2)), must: cu.some(v => v.must) ? 1 : 0};
  if (moves.length) addNews(`Realignment: ${moves.map(([id, f, to]) => `${T(id).n} leaves the ${confName(f)} for the ${confName(to)}`).join("; ")}.`, "big");
 }
-function moveConf(id, to, noBackfill) {
+function moveConf(id, to, noBackfill, why) {
  const t = T(id), from = t.conf; G.confs[from].m = G.confs[from].m.filter(x => x !== id); G.confs[to].m.push(id); t.conf = to;
+ (G.cmoves || (G.cmoves = [])).push({id, from, to, why: why || "", ft: G.confs[from].t, tt: G.confs[to].t, y: G.year});
  programMoney(t); t.donors *= 1.1;
  if (!G.confs[from].m.length && G.clps && G.clps.code === from && G.clps.st === "gone") { delete G.confs[from]; return; }
  if (!noBackfill && G.confs[from].m.length < 7) { // backfill a shrinking conference from below
-  const tierF = G.confs[from].t; const pool = G.teams.filter(x => !isMe(x.id) && G.confs[x.conf].t === tierF + 1 && G.confs[x.conf].m.length > 9).sort((a, b) => programScore(b) - programScore(a));
-  if (pool[0]) { const nb = pool[0]; G.confs[nb.conf].m = G.confs[nb.conf].m.filter(x => x !== nb.id); G.confs[from].m.push(nb.id); nb.conf = from; programMoney(nb); }
+  const tierF = G.confs[from].t; const pool = from === "Ivy" ? [] : G.teams.filter(x => !isMe(x.id) && x.conf !== "Ivy" && G.confs[x.conf].t === tierF + 1 && G.confs[x.conf].m.length > 9 && !(G.cmoves || []).some(m => m.id === x.id && m.y === G.year)).sort((a, b) => programScore(b) - programScore(a));
+  if (pool[0]) { const nb = pool[0], nf = nb.conf; G.confs[nf].m = G.confs[nf].m.filter(x => x !== nb.id); G.confs[from].m.push(nb.id); nb.conf = from; programMoney(nb); G.cmoves.push({id: nb.id, from: nf, to: from, why: "backfill", ft: G.confs[nf].t, tt: G.confs[from].t, y: G.year}); }
  }
 }
 // ---------- departures: graduation, NBA draft, transfer requests ----------
@@ -2466,8 +2682,16 @@ function transferOdds(p, t, opt) {
  if (p.broke) P += 0.25;
  P += goalTransfer(p, t);
  if (p.yr >= 4) P *= 0.8;
+ if (!p.broke) P *= teamHold(t);
  return clamp(P, 0.01, 0.9);
 }
+// Winning and a good locker room keep players: an elite team with good chemistry loses about half as many to the
+// portal as an average one; a losing team with a bad locker room loses more.
+function teamRec(t) { const gp = t.w + t.l; return gp ? t.w / gp : 0.5; }
+function teamHold(t) { return clamp(1 - 1.1 * (teamRec(t) - 0.5) - ((t.chem || 60) - 60) / 70 + (t.newCoach ? 0.25 : 0), 0.4, 1.45); }
+// the most players a team loses to the portal in one offseason: 3 for an elite team with good chemistry, more for
+// losing teams, unhappy locker rooms and new coaches. Broken promises go on top of it.
+function portalCap(t) { return clamp(Math.round(5.6 - (teamRec(t) - 0.5) * 7 - ((t.chem || 60) - 60) / 12 + (t.newCoach ? 3 : 0)), 3, 8); }
 function startDepartures() {
  const me = T(G.me.tid); G.dep = {grads: [], draft: [], risk: []};
  for (const t of G.teams) for (const id of t.ros) {
@@ -2477,25 +2701,44 @@ function startDepartures() {
   if (isMe(t.id)) { if (lo > 0.06) G.dep.draft.push({id, base: lo}); }
   else if (R() < lo) p.leaving = 2;
  }
+ G.dep.choice = {}; G.dep.dchoice = {}; // transfer stage: id -> {raise, promise}; draft stage: id -> {raise}
+ if (G.dep.draft.length) { G.phase = "draftdec"; return; }
+ startTransferTalk();
+}
+// stage one: players testing the NBA draft decide, with your pitch to return
+function resolveDraftDecisions() {
+ const nb = [], back = [];
+ for (const d of G.dep.draft) { const p = G.P[d.id], c = G.dep.dchoice[d.id] || {}; if (R() < leaveOdds(p, c.raise)) { p.leaving = 2; nb.push(pName(p)); } else { if (c.raise) { p.pay += c.raise; c.paid = 1; } back.push(pName(p)); } d.res = p.leaving === 2 ? "gone" : "back"; }
+ if (nb.length) addNews(`NBA draft: ${nb.join(", ")} declared and will not return.`, "big");
+ if (back.length) addNews(`${back.join(", ")} ${back.length > 1 ? "are" : "is"} coming back next season.`, "");
+ startTransferTalk();
+}
+// stage two: everyone still on the roster thinks about the portal
+function startTransferTalk() {
+ const me = T(G.me.tid); G.dep.risk = [];
  for (const id of me.ros) { const p = G.P[id]; if (p.leaving) continue; const r = transferOdds(p, me); if (r > 0.12) G.dep.risk.push({id, base: r}); }
- G.dep.choice = {}; // id -> {raise, promise}
+ G.dep.risk.sort((a, b) => b.base - a.base);
  G.phase = "departures";
 }
 function resolveDepartures() {
- const me = T(G.me.tid), nb = []; G.lastOut = 0;
- for (const d of G.dep.draft) { const p = G.P[d.id], c = G.dep.choice[d.id] || {}; if (R() < leaveOdds(p, c.raise)) { p.leaving = 2; nb.push(pName(p)); } else if (c.raise) p.pay += c.raise; }
- if (nb.length) addNews(`NBA draft: ${nb.join(", ")} declared and will not return.`, "big");
+ const me = T(G.me.tid); G.lastOut = 0;
  // everyone leaves now; transfers decided for all teams
  G.portal = {round: 1, pool: [], mine: [], offers: {}, log: [], res: []};
  const promised = []; // a "bigger role" promise is for next season: it's set after class years turn over (which clears last season's)
  for (const t of G.teams) {
   for (const id of t.ros.slice()) {
-   const p = G.P[id]; if (p.leaving) { removeFromTeam(p, t); p.dsch = t.id; p.tid = -9; continue; }
+   const p = G.P[id]; if (p.leaving) continue;
    const c = isMe(t.id) ? (G.dep.choice[id] || {}) : {};
-   if (c.raise) { p.pay += c.raise; G.dep.choice[id].paid = 1; }
+   if (c.raise && !c.paid) { p.pay += c.raise; G.dep.choice[id].paid = 1; }
    if (c.promise) promised.push(p);
-   if (R() < transferOdds(p, t, c)) { removeFromTeam(p, t); p.prev = t.id; p.tid = -2; G.portal.pool.push(id); delete p.ex; giveProfile(p, true); if (isMe(t.id)) { G.portal.log.push(`${pName(p)} entered the transfer portal.`); G.lastOut = (G.lastOut || 0) + 1; } }
   }
+  // who wants out, held to what a team like this loses in a year: the likeliest go first
+  const want = [];
+  for (const id of t.ros) { const p = G.P[id]; if (p.leaving) continue; const c = isMe(t.id) ? (G.dep.choice[id] || {}) : {}, o = transferOdds(p, t, {promise: c.promise}); if (R() < o) want.push([p, o]); } // any raise is already in his pay
+  const cap = portalCap(t) + want.filter(([p]) => p.broke).length;
+  want.sort((a, b) => (b[0].broke ? 1 : 0) - (a[0].broke ? 1 : 0) || b[1] - a[1]);
+  for (const [p] of want.slice(0, cap)) { removeFromTeam(p, t); p.prev = t.id; p.tid = -2; G.portal.pool.push(p.id); delete p.ex; giveProfile(p, true); if (isMe(t.id)) { G.portal.log.push(`${pName(p)} entered the transfer portal.`); G.lastOut = (G.lastOut || 0) + 1; } }
+  for (const id of t.ros.slice()) { const p = G.P[id]; if (p.leaving) { removeFromTeam(p, t); p.dsch = t.id; p.tid = -9; } }
  }
  // drafted / graduated players leave the game world; everyone else moves up a class year
  collectDraftPool(); collectAlumni();
@@ -2598,7 +2841,7 @@ function develop() {
   const before = ovr(p);
   const base = [0.5, 3.0, 2.4, 1.9, 1.0, 0.3][p.yr - 1] || 0.3, room = 0.55 + 0.45 * clamp((p.pot - before) / 12, 0, 1.4);
   const staff = p.tid === me ? (0.86 + (G.staff ? G.staff.dev.r : 55) / 260) * (arch().dev || 1) : 0.92 + t.coach.r / 420;
-  const mine = p.tid === me ? (1 + (sk("dev") - 50) / 400) * (1 + (staffR("ga") - 50) / 1200) : 1;
+  const mine = p.tid === me ? (1 + (sk("dev") - 50) / 250) * (1 + (staffR("ga") - 50) / 1200) : 1;
   const delta = base * room * (0.7 + p.we / 165) * staff * mine * traitDev(p) * (0.93 + Math.min(32, played) / 160) + gauss() * 2.8 + (R() < 0.08 ? 5 : 0) - (R() < 0.06 ? 5 : 0);
   const per = delta / 1.22;
   for (let i = 0; i < 12; i++) p.r[i] = clamp(Math.round(p.r[i] + per * (0.6 + 0.8 * R())), 20, 99);
@@ -2929,9 +3172,9 @@ function promiseScopes() {
  const ros = me.ros.map(id => G.P[id]).filter(Boolean);
  if (inS || P === "review") ros.filter(p => p.prm).forEach(p => add(now, p, p.prm, "roster"));
  if (P === "departures" && G.dep) ros.forEach(p => { const c = G.dep.choice[p.id]; if (c && c.promise && !p.leaving) add(next, p, 1, "return"); });
- if (!inS && !["review", "jobs", "realign", "departures"].includes(P)) ros.filter(p => p.prm).forEach(p => add(next, p, p.prm, p.incT ? "portal" : p.inc ? "recruit" : "return"));
+ if (!inS && !["review", "jobs", "realign", "draftdec", "departures"].includes(P)) ros.filter(p => p.prm).forEach(p => add(next, p, p.prm, p.incT ? "portal" : p.inc ? "recruit" : "return"));
  if (P === "portal" && G.portal) for (const id in G.portal.prom || {}) { const p = G.P[id]; if (p && G.portal.prom[id] && G.portal.offers[id] && p.tid === -2) add(next, p, 2, "portal"); }
- if (G.rc && (inS || ["review", "jobs", "realign", "departures", "portal", "signing"].includes(P))) G.rc.list.map(id => G.P[id]).filter(p => p && p.ppt && p.cm === me.id && p.tid < 0).forEach(p => add(next, p, 3, "recruit"));
+ if (G.rc && (inS || ["review", "jobs", "realign", "draftdec", "departures", "portal", "signing"].includes(P))) G.rc.list.map(id => G.P[id]).filter(p => p && p.ppt && p.cm === me.id && p.tid < 0).forEach(p => add(next, p, 3, "recruit"));
  return {now, next};
 }
 // stars without a promise still expect their minutes: they count against what you can give away
@@ -3088,7 +3331,7 @@ function adReview(t, post) {
 function buyoutOwed() { return Math.round(G.me.sal * Math.max(0, G.me.cy) * 0.5 / 1e4) * 1e4; }
 function jobNeed(t) { return t.pres * 0.8 + [0, 12, 4, 0, -4][confTier(t.conf)]; }
 function jobWant(j) { return clamp(0.55 + (G.me.rep - jobNeed(T(j.tid))) / 35 - buyoutOwed() / Math.max(1, j.sal * 8), 0.15, 0.92); }
-const NEG = {sal: {lbl: "Ask for 15% more salary", k: 0.95}, pool: {lbl: "Ask for a bigger NIL pool (+20% for the contract)", k: 0.85}, fac: {lbl: "Ask for a facilities upgrade", k: 0.75}};
+const NEG = {sal: {lbl: "Ask for 15% more salary", k: 0.95}, pool: {lbl: "Ask for a bigger NIL pool (+20% for the contract)", k: 0.85}};
 function negOdds(j, k) { return jobWant(j) * NEG[k].k; }
 function negotiate(j, k) {
  j.asks = j.asks || {}; if (j.asks[k] || j.pulled) return;
@@ -3450,7 +3693,7 @@ function clpsWave(C, ids, moves, invites) {
  for (const id of ids) {
   const t = T(id), to = clpsDest(t); if (!to) continue;
   if (isMe(id)) { invites.push({code: to, gap: 0, fee: 0, media: confMedia(to), clps: 1}); continue; } // your call
-  moveConf(id, to, true); C.lost.push([id, to, G.year]); moves.push([id, C.code, to]);
+  moveConf(id, to, true, "raid"); C.lost.push([id, to, G.year]); moves.push([id, C.code, to]);
  }
  if (moves.length) addNews(`${nmList(moves.map(([id, , to]) => `${T(id).n} (to the ${confName(to, G.year)})`))} ${moves.length > 1 ? "are" : "is"} leaving the ${confName(C.code, G.year)}.${C.lost.length >= 3 ? " The league is coming apart." : " Others are expected to follow."}`, "big");
 }
@@ -3464,7 +3707,7 @@ function clpsDissolve(C, moves, invites) {
    continue;
   }
   const to = absorbDest(t, code) || tier2Dest(t, code); if (!to) continue;
-  moveConf(id, to, true); C.lost.push([id, to, G.year]); moves.push([id, code, to]);
+  moveConf(id, to, true, "breakup"); C.lost.push([id, to, G.year]); moves.push([id, code, to]);
  }
  C.st = "gone"; C.endY = G.year;
  const by = {}; for (const [id, f, to] of moves) if (f === code) (by[to] = by[to] || []).push(T(id).n);
@@ -3474,7 +3717,7 @@ function clpsDissolve(C, moves, invites) {
 function clpsSteady(C) {
  const c = G.confs[C.code]; C.st = "held"; C.endY = G.year;
  const pool = G.teams.filter(t => !isMe(t.id) && G.confs[t.conf] && G.confs[t.conf].t === 2 && G.confs[t.conf].m.length > 9).sort((a, b) => programScore(b) - programScore(a) + (proximity(b.st, T(c.m[0]).st) - proximity(a.st, T(c.m[0]).st)) * 4);
- const add = []; while (c.m.length < 12 && pool.length) { const t = pool.shift(); add.push(t.n); moveConf(t.id, C.code, true); }
+ const add = []; while (c.m.length < 12 && pool.length) { const t = pool.shift(); add.push(t.n); moveConf(t.id, C.code, true, "backfill"); }
  addNews(`The raids are over and the ${confName(C.code, G.year)} steadies${add.length ? `, adding ${nmList(add)}` : ""}.`, "big");
 }
 // once you've decided (or the page is closed) a dissolving league with you still in it sends you to your best offer
@@ -3513,7 +3756,7 @@ function reunionStep(invites) {
  for (const t of away()) {
   if (R() > reunionOdds(t)) continue;
   if (isMe(t.id)) { invites.push({code: "BE", gap: 0, fee: 0, media: confMedia("BE"), clps: 1, reun: 1}); mine = 1; continue; }
-  const from = t.conf; moveConf(t.id, "BE", true); moves.push([t.id, from, "BE"]);
+  const from = t.conf; moveConf(t.id, "BE", true, "reunion"); moves.push([t.id, from, "BE"]);
  }
  U.st = moves.length || mine ? "done" : "off"; U.y = G.year; U.n = moves.length;
  addNews(moves.length ? `The old Big East is back. ${nmList(moves.map(m => T(m[0]).n))} ${moves.length > 1 ? "are" : "is"} coming home${mine ? ", and the league wants you back too" : ""}.` : mine ? "The Big East wants you back. Nobody else is ready to move yet." : "The Big East reunion talks fell apart.", "big");
@@ -3524,7 +3767,7 @@ function reunionStatus() {
  return U.st === "talks" ? "Former members are talking about bringing back the old Big East." : U.st === "done" ? `The old Big East reunited in ${seasonLbl(U.y)}${U.n ? `: ${U.n} former member${U.n > 1 ? "s" : ""} came back` : ""}.` : "Talks about reuniting the old Big East fell apart.";
 }
 
-/* ============ Rivalries, practice, scouting and season statistics ============ */
+/* ============ Rivalries, weekly skill work, scouting and season statistics ============ */
 // ---------- rivalries ----------
 const RIVAL_PAIRS = [["Duke", "North Carolina"], ["Kansas", "Kansas St."], ["Kentucky", "Louisville"], ["Indiana", "Purdue"], ["Michigan", "Michigan St."], ["Arizona", "Arizona St."], ["UCLA", "USC"], ["Cincinnati", "Xavier"], ["Villanova", "Saint Joseph's"], ["Syracuse", "Georgetown"], ["Gonzaga", "Saint Mary's"], ["Iowa", "Iowa St."], ["Texas", "Texas A&M"], ["Alabama", "Auburn"], ["Oklahoma", "Oklahoma St."], ["Utah", "BYU"], ["Kansas", "Missouri"], ["Virginia", "Virginia Tech"], ["Clemson", "South Carolina"], ["Georgia", "Georgia Tech"], ["Florida", "Florida St."], ["Ohio St.", "Michigan"], ["Dayton", "Xavier"], ["Providence", "Rhode Island"], ["Penn", "Princeton"], ["Harvard", "Yale"], ["New Mexico", "New Mexico St."], ["UNLV", "Nevada"], ["San Diego St.", "UNLV"], ["Montana", "Montana St."], ["North Dakota", "North Dakota St."], ["South Dakota", "South Dakota St."], ["Oregon", "Oregon St."], ["Washington", "Washington St."], ["Colorado", "Colorado St."], ["Stanford", "California"], ["Pittsburgh", "West Virginia"], ["Creighton", "Nebraska"], ["Belmont", "Lipscomb"], ["Western Kentucky", "Middle Tennessee"], ["VCU", "Richmond"], ["Army", "Navy"], ["Tennessee", "Vanderbilt"], ["Mississippi", "Mississippi St."], ["Kentucky", "Indiana"], ["Louisville", "Cincinnati"], ["Connecticut", "Syracuse"], ["Marquette", "Wisconsin"], ["Temple", "La Salle"], ["Boise St.", "Utah St."], ["Houston", "Rice"], ["Memphis", "Tennessee"], ["Duke", "N.C. State"], ["North Carolina", "N.C. State"], ["Drake", "Northern Iowa"], ["Bradley", "Illinois St."], ["Murray St.", "Austin Peay"], ["Old Dominion", "Norfolk St."], ["Saint Louis", "Missouri"], ["Miami FL", "Florida"], ["Utah St.", "Utah"], ["Long Beach St.", "Cal St. Fullerton"], ["UC Irvine", "UC Santa Barbara"], ["Charleston", "The Citadel"], ["Furman", "Wofford"], ["Davidson", "Charlotte"], ["Seton Hall", "Rutgers"], ["St. John's", "Seton Hall"], ["Maryland", "Georgetown"], ["Toledo", "Bowling Green"], ["Ohio", "Miami OH"], ["Akron", "Kent St."], ["Southern Illinois", "Illinois St."], ["Fresno St.", "San Diego St."], ["Idaho", "Idaho St."], ["Eastern Washington", "Gonzaga"], ["Portland", "Portland St."], ["Jackson St.", "Alcorn St."], ["Grambling St.", "Southern"], ["Norfolk St.", "Hampton"], ["North Carolina A&T", "North Carolina Central"], ["Howard", "Morgan St."], ["Lehigh", "Lafayette"], ["Columbia", "Cornell"], ["Vermont", "UMass Lowell"], ["Siena", "Albany"], ["Iona", "Manhattan"], ["Fairfield", "Sacred Heart"], ["Robert Morris", "Duquesne"], ["Pittsburgh", "Duquesne"], ["Florida Atlantic", "FIU"], ["UCF", "South Florida"], ["Tulane", "LSU"], ["Louisiana", "Louisiana Monroe"], ["Texas Tech", "Texas"], ["Baylor", "TCU"], ["SMU", "TCU"], ["UTEP", "New Mexico St."], ["Wyoming", "Colorado St."], ["Memphis", "Houston"], ["Arkansas", "Missouri"]];
 const TROPHY_A = ["Old", "Brass", "Golden", "Iron", "Silver", "Copper", "Bronze", "Oaken", "Painted", "Battered"], TROPHY_N = ["Kettle", "Lantern", "Bell", "Bucket", "Boot", "Rail", "Anvil", "Paddle", "Compass", "Spike", "Horn", "Crown", "Ladle", "Oar", "Skillet", "Whistle"];
@@ -3587,10 +3830,11 @@ const PRAC = [
  {k: "rest", lbl: "Rest and recovery", d: "Fresh legs, fewer injuries, happier players. No skill gains.", a: null},
 ];
 const INTENS = [{lbl: "Light", g: 0.5, inj: 0.75, fat: -1, mor: 0.5}, {lbl: "Normal", g: 1, inj: 1, fat: 0, mor: 0}, {lbl: "Hard", g: 1.6, inj: 1.35, fat: 1.5, mor: -1}];
-function prac() { if (!G.prac) G.prac = {f: "bal", i: 1}; return G.prac; }
+// practice is no longer a choice: every week is balanced skill work at a normal pace
+function prac() { return {f: "bal", i: 1}; }
 function practiceWeek() {
  const P = prac(), f = PRAC.find(x => x.k === P.f) || PRAC[0], I = INTENS[P.i], t = T(G.me.tid);
- const staff = 0.85 + (G.staff ? G.staff.dev.r : 55) / 260;
+ const staff = (0.85 + (G.staff ? G.staff.dev.r : 55) / 260) * (1 + (sk("dev") - 50) / 250);
  if (f.a) for (const id of t.ros) {
   const p = G.P[id]; if (p.inj > 1) continue;
   p.pp = (p.pp || 0) + I.g * 0.22 * staff * (0.6 + p.we / 150) * ([0, 1.2, 1.15, 1, 0.85, 0.8][p.yr] || 1);
@@ -3770,13 +4014,15 @@ function goalTransfer(p, t) {
 }
 
 // ---------- the head coach's own growth ----------
-const SKILLS = {rec: "Recruiting", dev: "Player development", tac: "Game management", mot: "Motivation"};
+const SKILLS = {off: "Offense", def: "Defense", rec: "Recruiting", dev: "Player development", tac: "Game management", mot: "Motivation"};
+// the four you build with coach points; game management and motivation grow with experience
+const CP_SK = ["off", "def", "rec", "dev"];
 function initSkills() {
- const a = G.me.arch, s = {rec: 50, dev: 50, tac: 50, mot: 50};
+ const a = G.me.arch, s = {off: 50, def: 50, rec: 50, dev: 50, tac: 50, mot: 50};
  const focus = {recruiter: "rec", developer: "dev", tactician: "tac", motivator: "mot", analyst: "tac"}[a]; if (focus) s[focus] = 62;
  G.me.sk = s; G.me.skH = [];
 }
-function sk(k) { return G.me && G.me.sk ? G.me.sk[k] : 50; }
+function sk(k) { return G.me && G.me.sk && G.me.sk[k] !== undefined ? G.me.sk[k] : 50; }
 // after each season: winning moves every skill a little, a jump from last year moves it more, and the season's story picks the skill
 function coachGrowth(ss) {
  if (!G.me.sk) initSkills();
@@ -3784,11 +4030,40 @@ function coachGrowth(ss) {
  const yoy = prev && prev.tid === ss.tid ? (ss.w - prev.w) / Math.max(1, prev.w + prev.l) : 0;
  const base = (wp - 0.5) * 6 + clamp(yoy, -0.4, 0.5) * 8 + (ss.post >= 2 ? 0.8 : 0) + (ss.post >= 4 ? 0.8 : 0) + (ss.post === 8 ? 1.5 : 0);
  const cr = classRanks().findIndex(x => x.tid === ss.tid) + 1, dl = G.devlog ? avgOf(G.devlog.map(x => x[2] - x[1])) : 0;
- const ch = {rec: base * 0.6 + (cr && cr <= 25 ? 1.2 : cr && cr > 120 ? -0.6 : 0), dev: base * 0.6 + (dl >= 3 ? 1 : 0), tac: base * 0.8 + (ss.w >= (G.goal ? G.goal.expW : 18) ? 0.8 : -0.4), mot: base * 0.6 + (T(ss.tid).chem >= 64 ? 0.8 : 0)};
+ const ch = {tac: base * 0.8 + (ss.w >= (G.goal ? G.goal.expW : 18) ? 0.8 : -0.4), mot: base * 0.6 + (T(ss.tid).chem >= 64 ? 0.8 : 0)}; // the other four are bought with coach points
  const before = {...G.me.sk};
  for (const k in ch) G.me.sk[k] = clamp(Math.round(G.me.sk[k] + ch[k] + gauss() * 0.8 - (G.me.sk[k] - 50) * 0.02), 25, 99);
  G.me.skH = (G.me.skH || []).concat([{y: ss.y, before, after: {...G.me.sk}, wp: +wp.toFixed(3), yoy: +yoy.toFixed(3)}]).slice(-20);
+ awardCoachPoints(ss);
 }
+// ---------- coach points: earned by the season, spent on offense, defense, recruiting and development ----------
+// A base of 2, plus the record, plus how it stacked up against what was expected (wins against the AD's number, the
+// goal met or missed), plus every round of March. A losing season still earns one.
+function coachPointLines(ss) {
+ const wp = ss.w / Math.max(1, ss.w + ss.l), exp = G.goal ? G.goal.expW : 18, L = [["Every season", 2]];
+ const rec = Math.round((wp - 0.5) * 8); if (rec) L.push([`${ss.w}-${ss.l} record`, rec]);
+ const vs = clamp(Math.round((ss.w - exp) / 3), -2, 3); if (vs) L.push([`${ss.w} wins against ${exp} expected`, vs]);
+ if (ss.met) L.push(["Met the AD's goal", 2]);
+ const m = (ss.post >= 2 ? 1 : 0) + (ss.post >= 4 ? 1 : 0) + (ss.post >= 6 ? 1 : 0) + (ss.post === 8 ? 1 : 0); if (m) L.push([ss.post === 8 ? "National title run" : ss.post >= 6 ? "Final Four run" : ss.post >= 4 ? "Sweet 16 run" : "NCAA tournament bid", m]);
+ return L;
+}
+function awardCoachPoints(ss) {
+ const L = coachPointLines(ss), n = clamp(sum(L.map(x => x[1])), 1, 12);
+ G.me.cp = (G.me.cp || 0) + n; G.me.cpLast = {y: ss.y, n, L};
+ addNews(`You earned ${n} coach point${n > 1 ? "s" : ""} for the season. Spend them on offense, defense, recruiting or development.`, "");
+}
+// a point buys 2 skill points up to 80, then 1 (99 tops)
+function cpGain(k) { const v = sk(k); return v >= 99 ? 0 : v >= 80 ? 1 : Math.min(2, 99 - v); }
+function spendCoachPoint(k) {
+ if (!CP_SK.includes(k) || !(G.me.cp > 0) || !cpGain(k)) return false;
+ G.me.sk[k] = sk(k) + cpGain(k); G.me.cp--; return true;
+}
+const CP_EFF = {
+ off: () => `${sgn((sk("off") - 50) * 0.06, 1)} points per 100 possessions on offense`,
+ def: () => `${sk("def") >= 50 ? "−" : "+"}${f1(Math.abs((sk("def") - 50) * 0.06))} points per 100 possessions allowed`,
+ rec: () => `${sgn((sk("rec") - 50) / 2, 0)}% recruiting points every week`,
+ dev: () => `${sgn((sk("dev") - 50) / 2.5, 0)}% player growth in the summer and through the season`,
+};
 
 // ---------- the staff ladder ----------
 // Associate head coach, three assistants, director of operations, video coordinator, graduate assistant. Everyone grows
@@ -3976,7 +4251,7 @@ function pjVerdict(d) { return d >= 3 ? ["Beat it", "w"] : d <= -3 ? ["Fell shor
 /* ============ Career setup, the calendar, weekly processing, tournaments, offseason steps ============ */
 function newCareer(o) {
  initWorld({mode: o.mode === "career" ? "current" : o.mode, year: o.year, seed: o.seed, diff: o.diff, realistic: o.realistic});
- G.mode = o.mode; G.diff = o.diff || "normal"; if (o.chal) G.chal = {...o.chal};
+ G.mode = o.mode; G.diff = o.diff || "normal";
  const t = T(o.tid);
  G.me = {name: o.name || "Coach", arch: o.arch || "tactician", tid: t.id, rep: o.mode === "career" ? 30 : clamp(Math.round(t.pres * 0.72 + 16), 22, 88), sec: 64, sal: coachSalaryFor(t), cy: 5, yrs: 0, w: 0, l: 0, seasons: [], stops: 1, start: G.year};
  const inh = t.coach.s ? {...t.coach.s} : defStrat();
@@ -4189,12 +4464,12 @@ function quickResult(g) {
  if (isMe(g.h) || isMe(g.a)) { g.box = []; afterMyGame(g, null); }
 }
 // ---------- offseason steps ----------
-function toJobs() { acceptExtension(); carousel(); G.pursued = null; G.phase = (G.jobs.length || G.poach.length || (G.review && G.review.verdict === "fired") || hasMarket()) ? "jobs" : "realign_pre"; if (G.phase === "realign_pre") toRealign(); }
-function toRealign() { resolvePoach(); realignment(); G.phase = G.realign.invites.length ? "realign" : "dep_pre"; if (G.phase === "dep_pre") startDepartures(); }
+function toJobs() { acceptExtension(); carousel(); G.pursued = null; G.phase = "jobs"; UI.carSel = null; UI.carAll = false; } // the carousel is its own stage every year
+function toRealign() { carFill(); resolvePoach(); realignment(); G.phase = "realign"; }
 function realignDone() { clpsLanding(); startDepartures(); }
 function acceptInvite(code) {
  const me = T(G.me.tid), from = me.conf, inv = G.realign.invites.find(x => x.code === code);
- G.fin.exitFee = inv.fee; moveConf(me.id, code, !!inv.clps); if (inv.clps && !inv.reun && G.clps) G.clps.lost.push([me.id, code, G.year]);
+ G.fin.exitFee = inv.fee; moveConf(me.id, code, !!inv.clps, inv.reun ? "reunion" : inv.must ? "breakup" : inv.clps ? "raid" : "invite"); if (inv.clps && !inv.reun && G.clps) G.clps.lost.push([me.id, code, G.year]);
  addNews(`${me.n} accepts an invitation to the ${confName(code)}, leaving the ${confName(from)}.${inv.fee ? ` Exit fee: ${money(inv.fee)}.` : ""}`, "big");
  if (G.confs[code].t < (G.confs[from] ? G.confs[from].t : 9) || !inv.clps) badge(G.confs[code].t === 1 ? "power_move" : "move_up");
  G.me.sec = clamp(G.me.sec + 4, 0, 100);
@@ -4262,7 +4537,6 @@ const BADGES = {
  turnaround: ["Turnaround artist", "Make the NCAA tournament within three seasons of taking over a program ranked outside the top 150."],
  tree: ["Coaching tree", "Have three former assistants working as head coaches at once."], lottery: ["Lottery pick", "Coach a player taken in the top 14 of the NBA draft."],
  rival: ["Bragging rights", "Sweep your rivals in a season (two or more rivalry games)."], word: ["A man of his word", "Keep every promise in a season (at least two)."],
- chal: ["History rewritten", "Complete a historical challenge."],
 };
 function badge(k) { if (!G.badges[k]) { G.badges[k] = G.year; toast("Badge earned: " + BADGES[k][0]); const g = loadJ("mg_badges", {}); if (!g[k]) { g[k] = Date.now(); saveJ("mg_badges", g); } } }
 function checkBadges(ss) {
@@ -4306,15 +4580,18 @@ const TABS = [["home", "Home"], ["team", "Team"], ["games", "Games"], ["rec", "R
 function svg(k) { return `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`; }
 function hue(s) { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % 360; }
 function abbr(n) {
- const fix = {"North Carolina": "UNC", "N.C. State": "NCST", "Connecticut": "UCONN", "Saint Mary's": "SMC", "St. John's": "SJU", "Miami FL": "MIA", "Miami OH": "M-OH", "Mississippi": "MISS", "Southern California": "USC"};
+ const fix = {"North Carolina": "UNC", "N.C. State": "NCST", "Connecticut": "UCONN", "Saint Mary's": "SMC", "St. John's": "SJU", "Miami FL": "MIA", "Miami OH": "M-OH", "Mississippi": "MISS", "Southern California": "USC", "IU Indy": "IUI"};
  if (fix[n]) return fix[n]; const w = n.replace(/[.'&]/g, "").split(/\s+/);
  if (w.length === 1) return n.slice(0, 4).toUpperCase(); if (w[w.length - 1] === "St") return (w.slice(0, -1).map(x => x[0]).join("") + "ST").toUpperCase();
  return w.map(x => x[0]).join("").toUpperCase().slice(0, 4);
 }
 function monoSize(txt, sz) { const s = sz || 34; return Math.max(8, Math.round(s * (txt.length >= 5 ? 0.21 : txt.length === 4 ? 0.27 : 0.34))); }
-// a team's mark: its abbreviation stamped on a machined cap
-function capOf(a, sz) { return `<span class="mono" style="${sz ? `width:${sz}px;height:${sz}px;` : ""}font-size:${monoSize(a, sz)}px">${a}</span>`; }
-function mono(id, sz) { return capOf(abbr(T(id).n), sz); }
+// a team's badge: its initials in the school's colors (no logos); without a school, the plain machined cap
+function capOf(a, sz, n) {
+ const c = n ? teamCol(n) : null, col = c ? `--tc:${c[0]};--tt:${c[1]};--tr:${c[2] || `color-mix(in oklab, ${c[0]} 70%, #000)`};` : "";
+ return `<span class="mono${c ? " tc" : ""}" style="${col}${sz ? `width:${sz}px;height:${sz}px;` : ""}font-size:${monoSize(a, sz)}px"${n ? ` title="${esc(n)}"` : ""}>${a}</span>`;
+}
+function mono(id, sz) { const t = T(id); return t ? capOf(abbr(t.n), sz, t.n) : capOf("?", sz); }
 function stars(n) { return `<span class="stars" role="img" aria-label="${n} stars">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</span>`; }
 function prestStars(p) { return stars(clamp(Math.round(p / 20 + 0.5), 1, 5)); }
 function btn(act, label, o) { o = o || {}; return `<button class="btn ${o.c || ""}" data-act="${act}"${o.k !== undefined ? ` data-k="${esc(o.k)}"` : ""}${o.k2 !== undefined ? ` data-k2="${esc(o.k2)}"` : ""}${o.dis ? " disabled" : ""}${o.pressed !== undefined ? ` aria-pressed="${o.pressed}"` : ""}${o.title ? ` title="${esc(o.title)}"` : ""}>${label}</button>`; }
@@ -4353,12 +4630,12 @@ function renderFrame() {
  const t = T(G.me.tid), rk = pollRank(t.id);
  top.innerHTML = `<h1 class="brand sm">March to Glory</h1>
   <div class="topteam">${mono(t.id, 36)}<div class="tt"><div class="tt-name">${esc(t.n)}</div><div class="tt-sub">${esc(confName(t.conf, G.year))}, ${seasonLbl(G.year)}</div></div></div>
-  <div class="toprec"><div class="led">${t.w}-${t.l}</div><div class="tt-sub">${rk ? "AP No. " + rk : t.rt ? "Rated " + t.rt.rk : ""}</div></div>
+  <div class="toprec"><div class="led">${t.w}-${t.l}</div><div class="tt-sub">${rk ? "AP No. " + rk : netRank(t) ? "NET " + netRank(t) : t.rt ? "Rated " + t.rt.rk : ""}</div></div>
   <div class="secm" title="Job security ${G.me.sec} of 100"><div class="lbl">Job</div>${meter(G.me.sec, secCls(G.me.sec))}</div>
   <button class="iconbtn" data-act="menu" aria-label="Menu">${svg("menu")}</button>`;
  // progress across the year
  const order = ["preseason", "nc", "conf", "ctourn", "selection", "ncaa", "off"];
- const cur = G.phase === "season" ? (G.wk < 6 ? "nc" : "conf") : ["review", "jobs", "realign", "departures", "portal", "signing", "draft", "develop", "budget", "schedule", "summer", "over"].includes(G.phase) ? "off" : G.phase;
+ const cur = G.phase === "season" ? (G.wk < 6 ? "nc" : "conf") : ["review", "jobs", "realign", "draftdec", "departures", "portal", "signing", "draft", "develop", "budget", "schedule", "summer", "over"].includes(G.phase) ? "off" : G.phase;
  const ci = order.indexOf(cur);
  ph.innerHTML = `<div class="pl"><span>${esc(phaseLabel())}</span><span>${G.phase === "season" ? weekDate(Math.min(G.wk, NWEEKS - 1)) : ""}</span></div>
   <div class="steps" aria-hidden="true">${order.map((o, i) => `<i class="${i < ci ? "done" : i === ci ? "now" : ""}"></i>`).join("")}</div>`;
@@ -4374,7 +4651,7 @@ function phaseLabel() {
  if (P === "ctourn") return `Conference tournaments, day ${G.ct.day + 1}`;
  if (P === "selection") return "Selection Sunday";
  if (P === "ncaa") return `NCAA tournament: ${NCAA_ROUNDS[G.ncaa.round] || ""}`;
- return ({review: "Season review", jobs: "Coaching carousel", draft: "NBA draft night", realign: "Realignment", departures: "Departures", portal: `Transfer portal, window ${Math.min(3, G.portal ? G.portal.round : 1)} of 3`, signing: "Spring signing day", develop: "Summer workouts", budget: "Budget", schedule: "Non-conference scheduling", summer: "Summer recruiting", over: "Career over"})[P] || P;
+ return ({review: "Season review", jobs: "Coaching carousel", draft: "NBA draft night", realign: "Conference changes", draftdec: "NBA draft decisions", departures: "Transfer decisions", portal: `Transfer portal, window ${Math.min(3, G.portal ? G.portal.round : 1)} of 3`, signing: "Spring signing day", develop: "Summer workouts", budget: "Budget", schedule: "Non-conference scheduling", summer: "Summer recruiting", over: "Career over"})[P] || P;
 }
 function ctaFor() {
  const P = G.phase;
@@ -4385,9 +4662,10 @@ function ctaFor() {
  if (P === "selection") return {l: "Start the NCAA tournament", act: "ncaastart"};
  if (P === "ncaa") return {l: `${myGameThisRound() || nitAlive() ? "Play" : "Sim"} the ${NCAA_ROUNDS[G.ncaa.round]}`, act: "ncaaround", sec: myAlive() || nitAlive() ? null : {l: "Sim to the end", act: "ncaaall"}};
  if (P === "review") return {l: "Continue to the offseason", act: "toJobs"};
- if (P === "jobs") return G.review.verdict === "fired" ? null : {l: G.jobs.length ? `Stay at ${T(G.me.tid).n}` : "Continue", act: "stay"};
+ if (P === "jobs") { if (G.review.verdict === "fired") return null; const st = {l: G.jobs.length ? `Stay at ${T(G.me.tid).n}` : "Continue", act: "stay"}; return G.car && G.car.exp.length && !G.car.heard ? {l: "Hear back from schools", act: "carHear", sec: st} : st; }
  if (P === "draft") return {l: "Continue to summer workouts", act: "draftDone"};
- if (P === "realign") return {l: "Continue", act: "realignDone"};
+ if (P === "realign") return {l: "Continue to player decisions", act: "realignDone"};
+ if (P === "draftdec") return {l: "Hear their decisions", act: "draftDecDone"};
  if (P === "departures") return {l: "Open the transfer portal", act: "depDone"};
  if (P === "portal") return {l: G.portal.round >= 3 ? "Close the final portal window" : `Close portal window ${G.portal.round}`, act: "portalRound"};
  if (P === "signing") return G.signedLog ? {l: "Continue to summer workouts", act: "toDevelop", dis: T(G.me.tid).ros.length > rosterLimit(G.year + 1)} : {l: "Hold spring signing day", act: "signing"};
@@ -4687,14 +4965,13 @@ function bidOdds(t) {
  return clamp(1 - (1 - at) * (1 - auto), 0.005, 0.995);
 }
 function rHome() {
- const P = G.phase, off = {review: rReview, jobs: rJobs, draft: rDraft, realign: rRealign, departures: rDepartures, portal: rPortal, signing: rSigning, develop: rDevelop, budget: rBudgetPhase, schedule: rSchedule, summer: rSummer, over: rOver}[P];
+ const P = G.phase, off = {review: rReview, jobs: rJobs, draft: rDraft, realign: rRealign, draftdec: rDraftDec, departures: rDepartures, portal: rPortal, signing: rSigning, develop: rDevelop, budget: rBudgetPhase, schedule: rSchedule, summer: rSummer, over: rOver}[P];
  if (off) return off();
  if (DASH_PH.includes(P)) return rDashboard();
  const t = T(G.me.tid), out = [];
  out.push(tipBox("home1", "Each week you can play or sim your games, spend recruiting points, and answer what comes up around the program. The lit button at the bottom always moves the calendar forward."));
  if (G.lastEv) { out.push(`<div class="banner ${G.lastEv.ok ? "ok" : "no"}"><span>${esc(G.lastEv.t)}: “${esc(G.lastEv.l)}” ${G.lastEv.ok ? "worked" : "backfired"}. ${esc(cap1(G.lastEv.txt))}.</span></div>`); }
  if (G.ev) out.push(eventCard());
- if (G.chal && !G.chal.res) out.push(chalCard());
  if (G.case) out.push(caseCard());
  if (banned(G.me.tid) && ["season", "preseason", "ctourn"].includes(P)) out.push('<div class="banner no">Your program is banned from the postseason this year. Every game counts for next season.</div>');
  if (P === "selection") out.push(selectionCard());
@@ -4803,7 +5080,7 @@ function rReview() {
   <div class="list">${R2.lines.map(([l, d]) => `<div class="li"><span class="grow small">${esc(l)}</span><b class="num ${d >= 0 ? "good" : "bad"}">${sgn(Math.round(d), 0)}</b></div>`).join("")}</div>
   <div class="between"><span>Job security</span><b class="num">${R2.before} → <span class="${secTxt(R2.after)}">${R2.after}</span></b></div>${meter(R2.after, secCls(R2.after))}
   <div class="banner ${verdict[0]}">${verdict[1]}</div><div class="small muted">Coaching reputation ${R2.rd >= 0 ? "rose" : "fell"} to ${G.me.rep}. Recruits and other athletic directors notice.</div></section>
-  ${G.chal && G.chal.resY === G.year ? chalCard() : ""}${extensionCard()}${reviewExtras()}${mediaReviewCard()}${G.bkh && G.bkh.y === G.year && G.bkh.pts.length >= 2 ? `<section class="card"><h2 class="ttl">Your bracketology ride</h2>${bkChart()}</section>` : ""}${pjReview()}${backupCard()}
+  ${coachPointsCard(true)}${extensionCard()}${reviewExtras()}${mediaReviewCard()}${G.bkh && G.bkh.y === G.year && G.bkh.pts.length >= 2 ? `<section class="card"><h2 class="ttl">Your bracketology ride</h2>${bkChart()}</section>` : ""}${pjReview()}${backupCard()}
   <div class="rowx">${btn("share", "Share this season", {k: "season", c: "sm"})}</div>
   <section class="card"><h2 class="ttl">National awards</h2>
    ${poy ? `<div class="small">Player of the Year: <b>${esc(pName(poy))}</b>, ${esc(T(poy.tid).n)}: ${f1(poy.s[3] / poy.s[0])} ppg, ${f1((poy.s[10] + poy.s[11]) / poy.s[0])} rpg</div>` : ""}
@@ -4817,35 +5094,62 @@ function rReview() {
    <div class="small muted">Tickets ${money(L.rev.gate)}, donors ${money(L.rev.donors)}, conference media ${money(L.rev.media)}, NCAA units ${money(L.rev.ncaa)}, apparel ${money(L.rev.apparel)}${L.rev.guar ? ", guarantees " + money(L.rev.guar) : ""}</div></section>
   ${Object.keys(G.badges).filter(k => G.badges[k] === s.y).length ? `<section class="card"><h2 class="ttl">Badges earned</h2><div class="rowx">${Object.keys(G.badges).filter(k => G.badges[k] === s.y).map(k => `<span class="pill g">${esc(BADGES[k][0])}</span>`).join("")}</div></section>` : ""}`;
 }
+// the conference changes page: every move this offseason, the big stories, and any invitations for you
+const CM_GRP = [["breakup", "Breakups", "A league dissolved; the power conferences took in its members."], ["raid", "Raids", "Power conferences poached members of a league."], ["reunion", "Reunion", "Former members going home."], ["promo", "Promotions", "Programs moving up a level."], ["backfill", "Backfills", "Leagues refilling after losing members."], ["invite", "Your move", ""]];
 function rRealign() {
- const R2 = G.realign, me = T(G.me.tid);
- return `<section class="card"><h2 class="h-disp">Invitations</h2><p class="sub">Conference realignment</p>
-  ${R2.moves.length ? `<div class="small">${R2.moves.map(([id, f, to]) => `${esc(T(id).n)}: ${esc(confName(f))} → ${esc(confName(to))}`).join("<br>")}</div>` : ""}</section>
+ const R2 = G.realign, me = T(G.me.tid), M = (G.cmoves || []).filter(m => m.y === G.year);
+ const row = m => { const t = T(m.id), up = m.tt < m.ft, dn = m.tt > m.ft;
+  return `<div class="li${isMe(m.id) ? " ours" : ""}">${mono(m.id, 30)}<div class="grow"><b>${esc(t.n)}</b><small>${esc(confName(m.from, G.year))} → ${esc(confName(m.to, G.year))}</small></div>${up ? `<span class="pill w">Up to tier ${m.tt}</span>` : dn ? `<span class="pill">Tier ${m.tt}</span>` : ""}</div>`; };
+ const groups = CM_GRP.map(([k, l, d]) => { const L = M.filter(m => (m.why || "promo") === k); return L.length ? `<section class="card"><h2 class="ttl">${l}</h2>${d ? `<p class="small muted">${d}</p>` : ""}<div class="list">${L.map(row).join("")}</div></section>` : ""; }).join("");
+ const stories = [clpsStatus(), reunionStatus()].filter(Boolean).map(s => `<div class="banner info">${esc(s)}</div>`).join("");
+ const tierN = [0, 1, 2, 3, 4].map(t => Object.values(G.confs).filter(c => c.t === t).length), c = G.confs[me.conf];
+ const joins = M.filter(m => m.to === me.conf && !isMe(m.id)).map(m => T(m.id).n), leaves = M.filter(m => m.from === me.conf && !isMe(m.id)).map(m => T(m.id).n);
+ return `<section class="card"><h2 class="h-disp">${M.length ? `${M.length} school${M.length > 1 ? "s" : ""} on the move` : "A quiet offseason"}</h2><p class="sub">Conference changes, ${seasonLbl(G.year + 1)}</p>
+  <div class="kpis">${kpi(M.length, "Moves")}${kpi(M.filter(m => m.tt < m.ft).length, "Promotions")}${kpi(Object.keys(G.confs).length, "Conferences")}${kpi(tierN[1], "Power conferences")}</div>
+  ${M.length ? "" : '<p class="small muted">No program changed conferences this year.</p>'}</section>
+  ${stories}
   ${R2.must && G.confs[me.conf] && G.clps && G.clps.code === me.conf ? `<div class="banner no">The ${esc(confName(me.conf, G.year))} is dissolving, and ${esc(me.n)} needs a new home. Pick one below; if you continue without choosing, you take the first offer.</div>` : ""}
   ${R2.invites.map(v => { const c = G.confs[v.code]; if (!c) return ""; const done = G.realign.dec && G.realign.dec[v.code];
    return `<section class="card ${done ? "flat" : "hot"}"><h3>The ${esc(confName(v.code))} ${v.reun ? "wants" : v.clps ? "wants" : "invites"} ${esc(me.n)}${v.reun ? " back" : ""}</h3>
     <div class="kpis">${kpi(c.m.length + 1, "Members")}${kpi("Tier " + c.t, "Level")}${kpi(money(v.media), "Media / school")}${kpi(v.fee ? money(v.fee) : "None", "Exit fee")}</div>
     <p class="small muted">${v.reun ? "The old Big East is coming back together, and it wants you home. " : v.clps ? `The ${esc(confName(me.conf))} is ${v.must ? "breaking up" : "losing its biggest names"}. ` : ""}You'd trade the ${esc(confName(me.conf))} (${money(confMedia(me.conf))} per school) for ${c.t < confTier(me.conf) ? "tougher league games, bigger recruiting reach and " : ""}a share of the new league's NCAA units (${money(unitShare(v.code))} a year now).${v.fee ? " The exit fee comes out of next year's operating budget." : ""}</p>
-    ${done ? `<div class="banner ${done === "yes" ? "ok" : "info"}">${done === "yes" ? "Accepted. You move next season." : "Declined."}</div>` : `<div class="rowx">${btn("invite", "Accept", {k: v.code})}${v.must ? "" : btn("decline", "Decline", {k: v.code})}</div>`}</section>`; }).join("")}`;
+    ${done ? `<div class="banner ${done === "yes" ? "ok" : "info"}">${done === "yes" ? "Accepted. You move next season." : "Declined."}</div>` : `<div class="rowx">${btn("invite", "Accept", {k: v.code})}${v.must ? "" : btn("decline", "Decline", {k: v.code})}</div>`}</section>`; }).join("")}
+  ${groups}
+  ${c ? `<section class="card"><h2 class="ttl">Your league next season: ${esc(confName(me.conf, G.year + 1))}</h2><div class="kpis" style="--cn:3">${kpi(c.m.length, "Members")}${kpi("Tier " + c.t, "Level")}${kpi(money(confMedia(me.conf)), "Media / school")}</div>
+   <p class="small">${joins.length ? `Joining: ${esc(nmList(joins))}. ` : ""}${leaves.length ? `Leaving: ${esc(nmList(leaves))}. ` : ""}${!joins.length && !leaves.length ? "No changes in your conference." : ""}</p></section>` : ""}`;
 }
+// stage one: who stays and who goes to the NBA
+function rDraftDec() {
+ const D2 = G.dep, me = T(G.me.tid), dc = D2.dchoice || {};
+ const row = (p, txt) => `<div class="li click" data-act="player" data-k="${p.id}">${posTag(p)}<div class="grow"><b>${esc(pName(p))}</b><small>${txt}</small></div>${rt(ovr(p))}</div>`;
+ const draft = D2.draft.map(d => { const p = G.P[d.id], c = dc[d.id] || {}, raise = Math.round(Math.max(60000, marketValue(p) * 0.6) / 1000) * 1000, now = leaveOdds(p, c.raise);
+  return `<div class="card flat"><div class="between"><b>${esc(pName(p))}</b><span class="pill a">${pct(now)} leaves</span></div><div class="small muted">${POS[p.pos]}, ${yrLbl(p)}, OVR ${ovr(p)} / POT ${potLabel(p, 1)}, ${f1(seasonMpg(p))} min a game, NBA draft stock ${Math.round(draftScore(p))}</div>
+   <div class="seg">${btn("dpick", "Support his decision", {k: d.id, k2: 0, pressed: !c.raise, c: "sm"})}${btn("dpick", `Pitch a return: +${money(raise)} NIL (${pct(leaveOdds(p, raise))})`, {k: d.id, k2: raise, pressed: !!c.raise, c: "sm"})}</div></div>`; }).join("");
+ return `${tipBox("draftdec", "First the NBA decisions, then the portal. Players with draft buzz decide now; a pitch to return costs NIL money from next season's pool. Once they've decided, the rest of the roster thinks about transferring.")}
+  <section class="card"><h2 class="h-disp">NBA draft decisions</h2><p class="sub">Stage 1 of 2: who's testing the draft</p>
+   <div class="kpis">${kpi(D2.draft.length, "Testing the draft")}${kpi(D2.grads.length, "Out of eligibility")}${kpi(money(me.pool - nextPayroll()), "NIL pool left")}</div></section>
+  <section class="card"><h2 class="ttl">Testing the NBA draft</h2>${draft}</section>
+  <section class="card"><h2 class="ttl">Out of eligibility</h2><div class="list">${D2.grads.length ? D2.grads.map(id => row(G.P[id], `${yrLbl(G.P[id])}, career done`)).join("") : '<div class="li small muted">No one.</div>'}</div></section>`;
+}
+// stage two: the transfer portal
 function rDepartures() {
  const D2 = G.dep, me = T(G.me.tid);
  const row = (p, txt) => `<div class="li click" data-act="player" data-k="${p.id}">${posTag(p)}<div class="grow"><b>${esc(pName(p))}</b><small>${txt}</small></div>${rt(ovr(p))}</div>`;
- const draft = D2.draft.map(d => { const p = G.P[d.id], c = D2.choice[d.id] || {}, raise = Math.round(Math.max(60000, marketValue(p) * 0.6) / 1000) * 1000, now = leaveOdds(p, c.raise);
-  return `<div class="card flat"><div class="between"><b>${esc(pName(p))}</b><span class="pill a">${pct(now)} leaves</span></div><div class="small muted">${POS[p.pos]}, ${yrLbl(p)}, OVR ${ovr(p)} / POT ${potLabel(p, 1)}, NBA draft stock ${Math.round(draftScore(p))}</div>
-   <div class="seg">${btn("dpick", "Support his decision", {k: d.id, k2: 0, pressed: !c.raise, c: "sm"})}${btn("dpick", `Pitch a return: +${money(raise)} NIL (${pct(leaveOdds(p, raise))})`, {k: d.id, k2: raise, pressed: !!c.raise, c: "sm"})}</div></div>`; }).join("");
+ const gone = D2.draft.filter(d => d.res === "gone").map(d => G.P[d.id]).filter(Boolean), back = D2.draft.filter(d => d.res === "back").map(d => G.P[d.id]).filter(Boolean);
  const risk = D2.risk.map(d => { const p = G.P[d.id], c = D2.choice[d.id] || {}, V = marketValue(p), raise = Math.max(0, Math.round((V * 0.95 - (p.pay || 0)) / 1000) * 1000), now = transferOdds(p, me, c);
   return `<div class="card flat"><div class="between"><b>${esc(pName(p))}</b><span class="pill ${now > 0.4 ? "l" : "a"}">${pct(now)} may transfer</span></div>
    <div class="small muted">${POS[p.pos]}, ${yrLbl(p)}, OVR ${ovr(p)}, ${p.s && p.s[0] ? f1(p.s[2] / p.s[0]) + " min/g" : "DNP"}, paid ${money(p.pay || 0)} (worth ~${money(V)}), morale ${Math.round(p.mor)}</div>
    <div class="seg">${raise > 0 ? btn("rpick", `Raise to ${money(V * 0.95)} (${pct(transferOdds(p, me, {raise, promise: c.promise}))})`, {k: d.id, k2: "raise", pressed: !!c.raise, c: "sm"}) : ""}${btn("rpick", `Promise a bigger role (${pct(transferOdds(p, me, {raise: c.raise, promise: 1}))})`, {k: d.id, k2: "promise", pressed: !!c.promise, c: "sm"})}</div>${c.promise ? "" : issueHtml(promiseCheck("next", p, 1), 1)}</div>`; }).join("");
- const poolLeft = me.pool - nextPayroll();
- return `${tipBox("dep", "Seniors and graduate students are out of eligibility. Players thinking about the NBA or the portal decide when you open the portal. Raises come out of next season's NIL pool.")}
-  <section class="card"><h2 class="ttl">Next season's NIL pool</h2><div class="kpis">${kpi(money(me.pool), "Pool")}${kpi(money(nextPayroll()), "Committed")}${kpi(money(poolLeft), "Left")}${kpi(nextYearRoster() + "/" + rosterLimit(G.year + 1), "Roster spots")}</div></section>
-  <section class="card"><h2 class="ttl">Out of eligibility</h2><div class="list">${D2.grads.length ? D2.grads.map(id => row(G.P[id], `${yrLbl(G.P[id])}, career done`)).join("") : '<div class="li small muted">No one.</div>'}</div></section>
-  <section class="card"><h2 class="ttl">Testing the NBA draft</h2>${draft || '<p class="small muted">Nobody on your roster has real draft buzz.</p>'}</section>
-  <section class="card"><h2 class="ttl">Transfer portal risks</h2>${risk || '<p class="small muted">Everyone seems happy.</p>'}</section>${promiseBook()}`;
+ const poolLeft = me.pool - nextPayroll(), cap = portalCap(me), hold = teamHold(me);
+ return `${tipBox("dep", "The NBA decisions are in. Now the rest of the roster decides about the portal. Winning and a good locker room keep players; raises come out of next season's NIL pool.")}
+  <section class="card"><h2 class="h-disp">Transfer decisions</h2><p class="sub">Stage 2 of 2: the transfer portal</p>
+   <div class="kpis">${kpi(money(me.pool), "NIL pool")}${kpi(money(poolLeft), "Left")}${kpi(nextYearRoster() + "/" + rosterLimit(G.year + 1), "Roster spots")}${kpi("Up to " + cap, "Likely portal losses")}</div>
+   <p class="small muted">${hold <= 0.75 ? `Your ${recStr(me)} season and the locker room (chemistry ${Math.round(me.chem || 60)}) make players want to stay.` : hold >= 1.15 ? `A ${recStr(me)} season and the mood in the locker room (chemistry ${Math.round(me.chem || 60)}) have players looking around.` : `A ${recStr(me)} season, chemistry ${Math.round(me.chem || 60)}: about the usual number of players will look around.`} Broken promises can push the number higher.</p></section>
+  ${gone.length || back.length ? `<section class="card"><h2 class="ttl">NBA decisions</h2><div class="list">${gone.map(p => row(p, "Declared for the NBA draft")).join("")}${back.map(p => row(p, "Coming back")).join("")}</div></section>` : ""}
+  <section class="card"><h2 class="ttl">Transfer portal risks</h2>${risk || '<p class="small muted">Everyone seems happy.</p>'}</section>${promiseBook()}
+  <section class="card"><h2 class="ttl">Out of eligibility</h2><div class="list">${D2.grads.length ? D2.grads.map(id => row(G.P[id], `${yrLbl(G.P[id])}, career done`)).join("") : '<div class="li small muted">No one.</div>'}</div></section>`;
 }
-function nextPayroll() { const me = T(G.me.tid); let s = 0; for (const id of me.ros) { const p = G.P[id]; if (p.leaving) continue; s += (p.pay || 0); const c = G.dep && G.dep.choice[id]; if (c && c.raise && !c.paid) s += c.raise; } if (G.rc) s += sum(G.rc.list.map(id => G.P[id]).filter(p => p && p.cm === G.me.tid).map(p => p.off || 0)); if (G.portal) s += sum(Object.values(G.portal.offers)); return s; }
+function nextPayroll() { const me = T(G.me.tid); let s = 0; for (const id of me.ros) { const p = G.P[id]; if (p.leaving) continue; s += (p.pay || 0); const c = G.dep && G.dep.choice[id], dc = G.dep && G.dep.dchoice && G.dep.dchoice[id]; if (c && c.raise && !c.paid) s += c.raise; if (dc && dc.raise && !dc.paid && G.phase === "draftdec") s += dc.raise; } if (G.rc) s += sum(G.rc.list.map(id => G.P[id]).filter(p => p && p.cm === G.me.tid).map(p => p.off || 0)); if (G.portal) s += sum(Object.values(G.portal.offers)); return s; }
 function posTag(p) { return `<span class="pill c pos">${POS[p.pos]}</span>`; }
 function rPortal() {
  const P = G.portal, me = T(G.me.tid), need = teamNeed(me), poolLeft = me.pool - payroll(me) - sum(Object.values(P.offers)) - (G.rc ? sum(G.rc.list.map(id => G.P[id]).filter(p => p && p.cm === me.id).map(p => p.off || 0)) : 0);
@@ -4994,7 +5298,6 @@ function rCalendar() {
  const off = UI.calOff || 0, w0 = Math.max(0, Math.min(NWEEKS + 3, nw + off));
  const mine = G.sched.filter(g => isMe(g.h) || isMe(g.a)), byDay = {};
  for (const g of mine) { const s = gameSlot(g); if (s) (byDay[s[0] * 7 + s[1]] || (byDay[s[0] * 7 + s[1]] = [])).push(g); }
- const P = prac(), pf = (PRAC.find(x => x.k === P.f) || PRAC[0]).lbl;
  const row = cw => {
   const dead = cw < NWEEKS && deadWeek(cw);
   return `<div class="cal-row${cw === nw ? " now" : ""}" role="row">${DOW.map((_, d) => {
@@ -5003,9 +5306,9 @@ function rCalendar() {
     const q = !g.done && g.a >= 0 ? quickOdds(T(g.h), T(g.a), g.neu) : null, pw = q ? (isMe(g.h) ? q.p : 1 - q.p) : null;
     const res = g.done ? `<b class="${my > th ? "good" : "bad"}">${my > th ? "W" : "L"} ${my}-${th}</b>` : `<span>${pw === null ? "" : pct(pw)}${g.rv ? '<i class="ph-hide"> · rival</i>' : ""}</span>`;
     const act = g.done ? (g.box ? `data-act="box" data-k="${g.id}"` : "") : (g.id === (nextMyGame() || {}).id && G.phase === "season" ? 'data-act="pregame"' : "");
-    return `<${act ? "button" : "div"} class="cal-g${g.done ? " done" : ""}${g.rv ? " rv" : ""}" ${act}>${g.a >= 0 ? capOf(abbr(o.n), 22) : ""}<span class="cal-o"><i class="ph-hide">${loc} </i>${loc === "at" ? '<i class="ph-only">@</i>' : ""}${esc(g.a >= 0 ? abbr(o.n) : "Non-D1")}</span>${res}</${act ? "button" : "div"}>`; }).join("");
+    return `<${act ? "button" : "div"} class="cal-g${g.done ? " done" : ""}${g.rv ? " rv" : ""}" ${act}>${g.a >= 0 ? mono(o.id, 22) : ""}<span class="cal-o"><i class="ph-hide">${loc} </i>${loc === "at" ? '<i class="ph-only">@</i>' : ""}${esc(g.a >= 0 ? abbr(o.n) : "Non-D1")}</span>${res}</${act ? "button" : "div"}>`; }).join("");
    const notes = calNotes(cw, d).map(([k, l]) => `<span class="cal-n ${k}">${l}</span>`).join("");
-   const pr = d === 0 && cw < NWEEKS && !gs.length ? `<span class="cal-p">Practice: ${esc(pf)}, ${INTENS[P.i].lbl.toLowerCase()}</span>` : "";
+   const pr = "";
    return `<div class="cal-d${today ? " today" : ""}${past ? " past" : ""}${dead ? " dead" : ""}${gs.length ? " gd" : ""}" role="cell" aria-label="${fmtDay(dt, true)}${gs.length ? ", game day" : ""}"><span class="cal-dn">${dt.getUTCDate() === 1 || d === 0 && cw === w0 ? `<i class="ph-hide">${MON[dt.getUTCMonth()]} </i>` : ""}${dt.getUTCDate()}</span>${games}${notes}${pr}</div>`; }).join("")}</div>`;
  };
  const m0 = calDate(w0, 0), m1 = calDate(w0 + 1, 6), dead = w0 < NWEEKS && (deadWeek(w0) || deadWeek(w0 + 1));
@@ -5044,7 +5347,7 @@ function rFixtures() {
  const row = g => { const o = oppOf(g), s = gameSlot(g), my = isMe(g.h) ? g.hs : g.as, th = isMe(g.h) ? g.as : g.hs, q = !g.done && g.a >= 0 ? quickOdds(T(g.h), T(g.a), g.neu) : null, pw = q ? (isMe(g.h) ? q.p : 1 - q.p) : null;
   const dt = calDate(s[0], s[1]);
   return `<tr class="${g.done ? "" : g === mine[i] ? "nx" : ""}"><td class="fx-d"><b>${DOW[s[1]]}</b><small>${MON[dt.getUTCMonth()]} ${dt.getUTCDate()}</small></td>
-   <td><span class="fx-opp">${g.a >= 0 ? capOf(abbr(o.n), 24) : ""}<span><span class="fx-n">${g.a >= 0 ? tName(o.id) : "Non-D1 opponent"}</span><small>${g.rv ? "Rivalry" : g.k === "conf" ? "Conference" : g.k === "ct" ? "Conf. tourney" : g.k === "ncaa" ? "NCAA" : g.k === "nit" ? "NIT" : g.e ? esc(g.e) : "Non-conference"}</small></span></span></td><td class="c">${g.neu ? "N" : isMe(g.h) ? "H" : "A"}</td>
+   <td><span class="fx-opp">${g.a >= 0 ? mono(o.id, 24) : ""}<span><span class="fx-n">${g.a >= 0 ? tName(o.id) : "Non-D1 opponent"}</span><small>${g.rv ? "Rivalry" : g.k === "conf" ? "Conference" : g.k === "ct" ? "Conf. tourney" : g.k === "ncaa" ? "NCAA" : g.k === "nit" ? "NIT" : g.e ? esc(g.e) : "Non-conference"}</small></span></span></td><td class="c">${g.neu ? "N" : isMe(g.h) ? "H" : "A"}</td>
    <td class="r">${g.done ? `<span class="${my > th ? "good" : "bad"}">${my > th ? "W" : "L"} ${my}-${th}</span>` : pw === null ? "" : `<span class="muted">${pct(pw)}</span>`}</td></tr>`; };
  return `<section class="dpanel p-sched" aria-label="Schedule"><div class="dp-h"><h2 class="dp-t">Schedule</h2><button class="link small" data-act="tab" data-k="games">Full schedule</button></div>
   ${list.length ? `<div class="tw"><table class="tbl fx" data-sortable="0"><thead><tr><th>Date</th><th>Opponent</th><th class="c">Site</th><th class="r">Result</th></tr></thead><tbody>${list.map(row).join("")}</tbody></table></div>` : '<p class="small muted">No games on the schedule.</p>'}</section>`;
@@ -5054,7 +5357,7 @@ function rTable() {
  const from = st.length <= 12 ? 0 : Math.max(0, Math.min(st.length - 12, i - 5)), L = st.slice(from, from + 12);
  return `<section class="dpanel p-table" aria-label="Conference standings"><div class="dp-h"><h2 class="dp-t">${esc(confName(me.conf, G.year))}</h2><button class="link small" data-act="tab" data-k="league">Standings</button></div>
   <div class="tw"><table class="tbl st" data-sortable="0"><thead><tr><th class="r">#</th><th>Team</th><th class="r">Conf</th><th class="r">All</th><th class="r">Rtg</th></tr></thead><tbody>
-  ${L.map((t, k) => `<tr class="${t.id === me.id ? "me" : ""}${from + k === 0 ? " lead" : ""}"><td class="r num">${from + k + 1}</td><td><span class="st-t">${capOf(abbr(t.n), 20)}<span>${esc(t.n)}</span></span></td><td class="r num">${t.cw}-${t.cl}</td><td class="r num">${t.w}-${t.l}</td><td class="r num muted">${t.rt ? t.rt.rk : "-"}</td></tr>`).join("")}</tbody></table></div>
+  ${L.map((t, k) => `<tr class="${t.id === me.id ? "me" : ""}${from + k === 0 ? " lead" : ""}"><td class="r num">${from + k + 1}</td><td><span class="st-t">${mono(t.id, 20)}<span>${esc(t.n)}</span></span></td><td class="r num">${t.cw}-${t.cl}</td><td class="r num">${t.w}-${t.l}</td><td class="r num muted">${t.rt ? t.rt.rk : "-"}</td></tr>`).join("")}</tbody></table></div>
   <div class="small muted">The regular-season champion is the top seed in the conference tournament${from ? `. Showing ${from + 1}-${from + L.length} of ${st.length}` : ""}.</div></section>`;
 }
 function rOppReport() {
@@ -5063,7 +5366,7 @@ function rOppReport() {
  const top = o.ros.map(id => G.P[id]).filter(p => p && healthy(p)).sort((a, b) => ((b.s && b.s[0] ? b.s[3] / b.s[0] : 0) - (a.s && a.s[0] ? a.s[3] / a.s[0] : 0)) || ovr(b) - ovr(a))[0];
  const s1 = gameSlot(g), days = s1 ? (s1[0] * 7 + s1[1]) - (calNow()[0] * 7 + calNow()[1]) : 0;
  return `<section class="dpanel p-opp" aria-label="Next opponent"><div class="dp-h"><h2 class="dp-t">Next opponent</h2><button class="link small" data-act="pregame">Preview</button></div>
-  <div class="opp">${capOf(abbr(o.n), 40)}<div class="grow"><b>${tName(o.id)} (${g.neu ? "N" : isMe(g.h) ? "H" : "A"})</b><small>${days <= 0 ? "Today" : days === 1 ? "Tomorrow" : `In ${days} days`}, ${recStr(o)}, rated ${o.rt ? o.rt.rk : "-"}</small></div></div>
+  <div class="opp">${mono(o.id, 40)}<div class="grow"><b>${tName(o.id)} (${g.neu ? "N" : isMe(g.h) ? "H" : "A"})</b><small>${days <= 0 ? "Today" : days === 1 ? "Tomorrow" : `In ${days} days`}, ${recStr(o)}, rated ${o.rt ? o.rt.rk : "-"}</small></div></div>
   <div class="opp-grid"><div><span class="lbl">Form</span><span class="form">${last.length ? last.map(x => { const w = x.h === o.id ? x.hs > x.as : x.as > x.hs; return `<i class="${w ? "w" : "l"}" title="${w ? "Win" : "Loss"}">${w ? "W" : "L"}</i>`; }).join("") : '<span class="muted small">No games yet</span>'}</span></div>
    <div><span class="lbl">Style</span><span class="small">${esc(cap1(identityText(s).replace(/^Runs /, "")))}</span></div>
    ${top ? `<div><span class="lbl">Go-to scorer</span><span class="small">${esc(pName(top))}, ${POS[top.pos]}${top.s && top.s[0] ? `, ${f1(top.s[3] / top.s[0])} ppg` : ""}</span></div>` : ""}</div></section>`;
@@ -5080,7 +5383,7 @@ function rSnapshot() {
  const t = T(G.me.tid), r = t.rt; if (!r) return "";
  const F = G.phase === "season" ? projectField() : null, sd = F ? F.seedOf[t.id] : null;
  return `<section class="dpanel p-snap" aria-label="Season snapshot"><div class="dp-h"><h2 class="dp-t">Season</h2>${G.phase === "season" ? '<button class="link small" data-act="bracketology">Bracketology</button>' : ""}</div>
-  <div class="kpis" style="--cn:3">${kpi(recStr(t), "Record")}${kpi(`${t.cw}-${t.cl}`, "Conference")}${kpi("#" + r.rk, "Rating")}${kpi(pollRank(t.id) ? "#" + pollRank(t.id) : "-", "AP")}${kpi(pct(bidOdds(t)), "NCAA odds")}${F ? kpi(sd ? "No. " + sd : "Out", "Bracketology seed") : kpi(sgn(r.wab), "WAB")}</div></section>`;
+  <div class="kpis" style="--cn:3">${kpi(recStr(t), "Record")}${kpi(`${t.cw}-${t.cl}`, "Conference")}${netRank(t) ? kpi("#" + netRank(t), "NET") : kpi("#" + r.rk, "Rating")}${kpi(pollRank(t.id) ? "#" + pollRank(t.id) : "-", "AP")}${kpi(pct(bidOdds(t)), "NCAA odds")}${F ? kpi(sd ? "No. " + sd : "Out", "Bracketology seed") : kpi(sgn(r.wab), "WAB")}</div></section>`;
 }
 function rDashGoal() {
  const s = G.me.sec;
@@ -5104,7 +5407,6 @@ function rDashboard() {
  const P = G.phase, t = T(G.me.tid), feat = [];
  if (G.lastEv) feat.push(`<div class="banner ${G.lastEv.ok ? "ok" : "no"}"><span>${esc(G.lastEv.t)}: “${esc(G.lastEv.l)}” ${G.lastEv.ok ? "worked" : "backfired"}. ${esc(cap1(G.lastEv.txt))}.</span></div>`);
  if (G.ev) feat.push(eventCard());
- if (G.chal && !G.chal.res) feat.push(chalCard());
  if (G.case) feat.push(caseCard());
  if (banned(G.me.tid) && ["season", "preseason", "ctourn"].includes(P)) feat.push('<div class="banner no">Your program is banned from the postseason this year. Every game counts for next season.</div>');
  if (P === "selection") feat.push(selectionCard());
@@ -5112,7 +5414,7 @@ function rDashboard() {
  return `${tipBox("dash", "Your office: the inbox on the left, the next game and the calendar in the middle, the schedule and standings on the right. Continue moves the calendar forward.")}${dashBar()}
 ${rafters()}
   <div class="dash">
-   <div class="dcol c2"><div class="p-feature">${feat.join("")}</div><div class="duo">${rOppReport()}${rLastGame()}</div>${pjDash()}${G.phase === "preseason" || (G.phase === "season" && G.wk <= 3) ? mediaCard(true) : ""}${rCalendar()}</div>
+   <div class="dcol c2"><div class="p-feature">${feat.join("")}</div><div class="duo">${rOppReport()}${rLastGame()}</div>${pjDash()}${G.phase === "preseason" || (G.phase === "season" && T(G.me.tid).w + T(G.me.tid).l === 0) ? mediaCard(true) : ""}${rCalendar()}</div>
    <div class="dcol c3">${rFixtures()}${rTable()}${rSnapshot()}${rDashGoal()}${rDashRec()}</div>
    <div class="dcol c1">${rInbox()}</div>
   </div>`;
@@ -5187,13 +5489,13 @@ function moraleIcon(m) { return m >= 75 ? '<span class="good small">Happy</span>
 function statusTag(p) { return finalTag(p) + (p.rsh ? '<span class="pill">Redshirt</span>' : p.inj > 0 ? `<span class="pill l">${p.inj >= 30 ? "Out for year" : "Out " + p.inj + "w"}</span>` : p.sus > 0 ? `<span class="pill l">Susp. ${p.sus}</span>` : p.prm ? `<span class="pill c">${PROM[p.prm] ? PROM[p.prm].short : "Promised role"}</span>` : ""); }
 // who is in his last season (his scholarship opens next year) and who has chosen a fifth year
 function finalTag(p) { if (p.tid !== G.me.tid || OFF_PH.includes(G.phase) && G.phase !== "summer") return ""; return p.el <= 1 && !p.rsh ? '<span class="pill">Final season</span>' : p.fifth === 1 && p.yr === 4 ? '<span class="pill">Fifth year next</span>' : ""; }
-const OFF_PH = ["review", "jobs", "draft", "realign", "departures", "portal", "signing", "develop", "budget", "schedule", "summer", "over"];
+const OFF_PH = ["review", "jobs", "draft", "realign", "draftdec", "departures", "portal", "signing", "develop", "budget", "schedule", "summer", "over"];
 function incomingList() { const me = G.me.tid; return G.rc ? G.rc.list.map(id => G.P[id]).filter(p => p && p.cm === me && p.tid !== me) : []; }
-function newTag(p) { if (G.phase === "departures" && p.leaving) return `<span class="pill l">${p.leaving === 1 ? "Graduating" : "Leaving"}</span>`; return p.inc && !(p.s && p.s[0] > 0) ? `<span class="pill a">${p.incT ? "New transfer" : p.yr <= 1 ? "New freshman" : "New"}</span>` : ""; }
+function newTag(p) { if ((G.phase === "departures" || G.phase === "draftdec") && p.leaving) return `<span class="pill l">${p.leaving === 1 ? "Graduating" : "Leaving"}</span>`; return p.inc && !(p.s && p.s[0] > 0) ? `<span class="pill a">${p.incT ? "New transfer" : p.yr <= 1 ? "New freshman" : "New"}</span>` : ""; }
 function rTeam() {
- const sub = ["roster", "rotation", "strategy", "practice", "proj", "tstats"].includes(UI.sub) ? UI.sub : "roster";
- const head = `<div class="subtabs" role="group">${[["roster", "Roster"], ["rotation", "Rotation"], ["strategy", "Strategy"], ["practice", "Practice"], ["proj", "Projections"], ["tstats", "Stats"]].map(([k, l]) => `<button data-act="sub" data-k="${k}" aria-pressed="${sub === k}">${l}</button>`).join("")}</div>`;
- return head + ({roster: rRoster, rotation: rRotation, strategy: rStrategy, practice: rPractice, proj: rProjections, tstats: rTeamStats})[sub]();
+ const sub = ["roster", "rotation", "strategy", "proj", "tstats"].includes(UI.sub) ? UI.sub : "roster";
+ const head = `<div class="subtabs" role="group">${[["roster", "Roster"], ["rotation", "Rotation"], ["strategy", "Strategy"], ["proj", "Projections"], ["tstats", "Stats"]].map(([k, l]) => `<button data-act="sub" data-k="${k}" aria-pressed="${sub === k}">${l}</button>`).join("")}</div>`;
+ return head + ({roster: rRoster, rotation: rRotation, strategy: rStrategy, proj: rProjections, tstats: rTeamStats})[sub]();
 }
 function rRoster() {
  const t = T(G.me.tid), ps = myPlayers().sort((a, b) => ovr(b) - ovr(a)), r = teamRatings(t, null, G.strat);
@@ -5451,14 +5753,23 @@ function mBox(m) {
  return sheetHead(`${esc(abbr(T(g.h).n))} ${g.hs}, ${esc(abbr(T(g.a).n))} ${g.as}${g.ot ? " (" + (g.ot > 1 ? g.ot : "") + "OT)" : ""}`, g.neu ? "Neutral site" + (g.e ? ", " + esc(g.e) : "") : "at " + esc(T(g.h).n)) + side(1) + side(0) + (g.sz && (isMe(g.h) || isMe(g.a)) ? `<section class="card flat"><h3>${esc(T(G.me.tid).n)} shot chart</h3>${shotChart(scSum(Object.values(g.sz)), {title: "Shot chart for this game", min: 10})}</section>` : "");
 }
 function rLeague() {
- const sub = ["polls", "rank", "stats", "bracket", "awards", "hall"].includes(UI.sub) ? UI.sub : "polls";
- return `<div class="subtabs">${[["polls", "AP poll"], ["rank", "Ratings"], ["stats", "Stats"], ["bracket", "Bracket"], ["awards", "Awards"], ["hall", "Hall"]].map(([k, l]) => `<button data-act="sub" data-k="${k}" aria-pressed="${sub === k}">${l}</button>`).join("")}</div>` + ({polls: rPolls, rank: rRank, stats: rStats, bracket: rBracket, awards: rAwards, hall: rHallTab})[sub]();
+ const sub = ["polls", "net", "rank", "stats", "bracket", "awards", "hall"].includes(UI.sub) ? UI.sub : "polls";
+ return `<div class="subtabs">${[["polls", "AP poll"], ["net", "NET"], ["rank", "Ratings"], ["stats", "Stats"], ["bracket", "Bracket"], ["awards", "Awards"], ["hall", "Hall"]].map(([k, l]) => `<button data-act="sub" data-k="${k}" aria-pressed="${sub === k}">${l}</button>`).join("")}</div>` + ({polls: rPolls, net: rNet, rank: rRank, stats: rStats, bracket: rBracket, awards: rAwards, hall: rHallTab})[sub]();
 }
 function rPolls() {
  const p = G.polls[G.polls.length - 1] || [], prev = G.polls[G.polls.length - 2] || [];
  return `<section class="card"><h2 class="ttl">AP Top 25, ${G.polls.length <= 1 ? "Preseason" : "Week " + (G.polls.length - 1)}</h2><div class="list">${p.map((id, i) => { const t = T(id), pi = prev.indexOf(id), mv = pi < 0 ? (prev.length ? "new" : "") : pi - i;
   return `<div class="li ${isMe(id) ? "flash" : ""}"><b class="num ord">${i + 1}</b>${mono(id, 30)}<div class="grow"><b>${esc(t.n)}</b><small>${recStr(t)}, ${esc(confName(t.conf, G.year))}</small></div><span class="small ${mv > 0 ? "good" : mv < 0 ? "bad" : "muted"}">${mv === "new" ? "new" : mv > 0 ? "up " + mv : mv < 0 ? "down " + -mv : ""}</span></div>`; }).join("")}</div>
   ${G.mode === "current" && G.year === 2027 && G.polls.length <= 1 ? '<div class="small muted">Preseason order follows the real AP poll released October 19, 2026.</div>' : ""}</section>`;
+}
+function rNet() {
+ if (!netLive()) return `<section class="card"><h2 class="ttl">NET rankings</h2><p class="small muted">The first NET rankings come out after week 5 of the season (${weekDate(5)}). Until then, the efficiency ratings are the best read on who's good.</p></section>`;
+ const L = G.teams.filter(t => t.rt && t.rt.net).sort((a, b) => a.rt.net - b.rt.net), me = T(G.me.tid), top = L.slice(0, 75);
+ if (!top.includes(me)) top.push(me);
+ const q = r => `${r.q[0]}-${r.q[1]}`, ql = r => `${r.q[6]}-${r.q[7]}`;
+ return `<section class="card"><h2 class="ttl">NET rankings</h2><div class="small muted">The selection committee's ranking: adjusted net efficiency blended with a results index (wins above bubble). Quadrants come from the opponent's NET rank and the site: Quad 1 is a home game against the top 30, a neutral-site game against the top 50, or a road game against the top 75.</div>
+  <div class="tw"><table class="tbl"><thead><tr><th>NET</th><th>Team</th><th class="r">W-L</th><th class="r">Rating</th><th class="r">WAB</th><th class="r">Q1</th><th class="r">Q2</th><th class="r">Q3</th><th class="r">Q4</th></tr></thead><tbody>
+  ${top.map(t => `<tr class="${isMe(t.id) ? "me" : ""}"><td>${t.rt.net}</td><td>${teamLine(t.id)}</td><td class="r">${t.w}-${t.l}</td><td class="r">#${t.rt.rk}</td><td class="r">${sgn(t.rt.wab)}</td><td class="r">${q(t.rt)}</td><td class="r">${t.rt.q[2]}-${t.rt.q[3]}</td><td class="r">${t.rt.q[4]}-${t.rt.q[5]}</td><td class="r">${ql(t.rt)}</td></tr>`).join("")}</tbody></table></div></section>`;
 }
 function rRank() {
  const L = G.teams.filter(t => t.rt).sort((a, b) => a.rt.rk - b.rt.rk), me = T(G.me.tid), top = L.slice(0, 50);
@@ -5595,14 +5906,14 @@ function myNilLeft() { const t = T(G.me.tid); return t.pool - nextPayrollRec(); 
 function nextPayrollRec() { let s = sum(returningNext().map(p => p.pay || 0)); if (G.rc) s += sum(G.rc.list.map(id => G.P[id]).filter(p => p && p.cm === G.me.tid).map(p => p.off || 0)); return s; }
 function shownOvr(p) { return p.sc >= 2 || arch().scout ? String(ovr(p)) : "~" + (Math.round(ovr(p) / 3) * 3); }
 function topPrefs(p) { return Object.entries(p.pref).filter(([k]) => PREF_LBL[k]).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => PREF_LBL[k]); }
-function prospectRank(p) { return p.stars * 100 + ovr(p) + (p.pot - ovr(p)) * 0.5; }
+function prospectRank(p) { return p.rk ? -p.rk : p.stars * 100 + ovr(p) + (p.pot - ovr(p)) * 0.5; }
 function rRecruit() {
  if (G.phase === "portal") return rPortal();
  if (!G.rc) return `<section class="card"><p class="muted">The next recruiting class opens in the summer.</p></section>`;
  const cr = classRanks(), my = cr.findIndex(x => x.tid === G.me.tid) + 1;
  const sub = UI.sub === "find" ? "find" : "board";
  return `${tipBox("rec", "Spend recruiting points each week on the players you want. Interest grows with every contact; an official visit and a scholarship offer matter most. A recruit only signs with schools that offered him. Your odds show who he'd pick if he decided today.")}
-  <section class="card"><div class="between"><div><h2 class="h-disp">Recruiting</h2><p class="sub">Class of ${G.rc.y - 1}</p></div><div class="bigfig num">${G.rec.rp}<small>points this week</small></div></div>${inDeadPeriod() ? `<div class="banner info small">Dead period through week ${DEAD_WEEKS[1] + 1}: no calls or visits by any school. Recruits can still commit, and you can manage your offers. Contact reopens ${weekDate(DEAD_WEEKS[1] + 1)}.</div>` : G.phase === "season" ? `<div class="small muted">Contact period: weeks 1-${DEAD_WEEKS[0]} and ${DEAD_WEEKS[1] + 2}-${NWEEKS} of the regular season, with ${Math.round((OPEN_BOOST - 1) * 100)}% more points each week.</div>` : ""}
+  <section class="card"><div class="between"><div><h2 class="h-disp">Recruiting</h2><p class="sub">Class of ${G.rc.y - 1}</p></div><div class="bigfig num">${G.rec.rp}<small>points this week</small></div></div>${G.rec.rp >= RACT.call.c && !inDeadPeriod() ? `<div class="rowx">${btn("autorec", `Spend the remaining ${G.rec.rp} points`, {c: "sm"})}<span class="small muted">Calls go to the uncommitted recruits you've offered, wherever they raise your odds most for the players you need. Spend some by hand first if you like.</span></div>` : ""}${inDeadPeriod() ? `<div class="banner info small">Dead period through week ${DEAD_WEEKS[1] + 1}: no calls or visits by any school. Recruits can still commit, and you can manage your offers. Contact reopens ${weekDate(DEAD_WEEKS[1] + 1)}.</div>` : G.phase === "season" ? `<div class="small muted">Contact period: weeks 1-${DEAD_WEEKS[0]} and ${DEAD_WEEKS[1] + 2}-${NWEEKS} of the regular season, with ${Math.round((OPEN_BOOST - 1) * 100)}% more points each week.</div>` : ""}
    <div class="kpis">${kpi(nextYearRoster() + "/" + rosterLimit(G.year + 1), "Next season")}${kpi(Math.max(0, openSpots()), "Can still sign")}${kpi(myClassCount(), "Commits")}${kpi(my ? "#" + my : "-", "Class rank")}${kpi(money(myNilLeft()), "NIL room")}</div>
    <div class="small muted">Recruiting coordinator ${esc(G.staff.rec.n)} (${G.staff.rec.r}), ${rpPerWeek()} points per week, official visits cost ${money(ovCost())} from the recruiting budget. You can sign up to ${OVERSIGN} over the roster limit.</div>${overNote()}${posNeeds()}</section>
   <div class="subtabs">${[["board", `Your board (${G.rec.board.length})`], ["find", "Find prospects"]].map(([k, l]) => `<button data-act="sub" data-k="${k}" aria-pressed="${sub === k}">${l}</button>`).join("")}</div>
@@ -5620,11 +5931,12 @@ function rBoard() {
 function prospectCard(p) {
  const od = p.sg ? {} : commitOdds(p), mine = od[G.me.tid], ids = Object.keys(od).map(Number).sort((a, b) => od[b] - od[a]).slice(0, 4);
  const done = p.sg || (p.cm >= 0 && isMe(p.cm));
- return `<section class="card ${isMe(p.cm) ? "flat" : ""}"><div class="rowx">${posTag(p)}<div class="grow"><b class="click" data-act="prospect" data-k="${p.id}">${esc(pName(p))}</b><div class="small muted">${stars(p.stars)}, ${htStr(p.ht)}, ${p.st === "INTL" ? "International" : p.st}, OVR ${rt(shownOvr(p))} POT ${rt(potLabel(p, p.sc >= 2))}</div></div>${prospectStatus(p)}</div>
+ return `<section class="card ${isMe(p.cm) ? "flat" : ""}"><div class="rowx">${posTag(p)}<div class="grow"><b class="click" data-act="prospect" data-k="${p.id}">${esc(pName(p))}</b><div class="small muted">${stars(p.stars)}, ${htStr(p.ht)}, ${p.st === "INTL" ? "International" : p.st}, OVR ${rt(shownOvr(p))} POT ${rt(potLabel(p, p.sc >= 2))}</div>${p.rk ? `<div class="small rkline">${rankTag(p)} ${rankLine(p)}</div>` : ""}</div>${prospectStatus(p)}</div>
   ${profileCard(p, true)}${p.sc >= 1 && tr(p).length ? `<div class="rowx">${traitPills(p)}</div>` : p.sc < 1 ? '<div class="small muted">Scout him to learn his make-up.</div>' : ""}
   ${p.sc >= 2 ? `<div class="small">Asks about ${money(p.v)} NIL</div>` : ""}
   ${!p.sg ? battleLog(p) : ""}${p.neg && !p.sg ? `<div class="small bad">Rivals are telling him your program is unstable (−${Math.min(8, p.neg * 2)} to your pitch).</div>` : ""}
-  ${!p.sg ? `<div class="small">${ids.map(id => `${isMe(id) ? "<b>" : ""}${esc(abbr(T(id).n))} ${pct(od[id])}${isMe(id) ? "</b>" : ""}`).join(", ")}${mine === undefined ? `, <span class="muted">offer to get in his top list</span>` : ""}</div>` : ""}
+  ${isMe(p.cm) && !p.sg ? '<div class="small good">Locked in: he\'s committed to you and has stopped listening to other schools.</div>' : ""}
+  ${!p.sg && !isMe(p.cm) ? `<div class="small">${ids.map(id => `${isMe(id) ? "<b>" : ""}${esc(abbr(T(id).n))} ${pct(od[id])}${isMe(id) ? "</b>" : ""}`).join(", ")}${mine === undefined ? `, <span class="muted">offer to get in his top list</span>` : ""}</div>` : ""}
   ${done ? "" : `<div class="seg">${["scout", "call", "asst", "hc", "ov", "neg"].map(k => { const a = RACT[k]; const dis = (k === "scout" && p.sc >= 2) || (k === "ov" && p.ov) || a.c > G.rec.rp; return btn("ract", `${a.lbl}${a.c ? ", " + a.c : ""}`, {k: p.id, k2: k, c: "sm", dis}); }).join("")}
    ${btn("offer", p.off ? `Offer: ${money(p.off)}` : "Offer", {k: p.id, c: "sm" + (p.off ? " on" : "")})}${btn("unboard", "Remove", {k: p.id, c: "sm ghost"})}</div>`}</section>`;
 }
@@ -5640,7 +5952,7 @@ function rFind() {
  <div class="chips">${[-1, 0, 1, 2, 3, 4].map(k => `<button class="chip" data-act="rf" data-k="pos" data-k2="${k}" aria-pressed="${F.pos === k}">${k < 0 ? "All positions" : POS[k]}</button>`).join("")}<button class="chip" data-act="rf" data-k="near" aria-pressed="${F.near}">Near ${me.st}</button><button class="chip" data-act="rf" data-k="open" aria-pressed="${F.open}">Uncommitted</button></div>
  <section class="card"><div class="list">${ps.map(p => { const fit = levelPenalty(p, me) > 8 ? '<span class="pill l">Reach</span>' : prospectLevel(p) < lvl - 12 ? '<span class="pill">Below level</span>' : '<span class="pill w">Good fit</span>';
   const on = G.rec.board.includes(p.id);
-  return `<div class="li">${posTag(p)}<div class="grow"><b class="click" data-act="prospect" data-k="${p.id}">${esc(pName(p))}</b><small>${stars(p.stars)}, ${p.st}, OVR ${rt(shownOvr(p))} POT ${rt(potLabel(p, p.sc >= 2))}${p.cm >= 0 ? ", committed to " + esc(abbr(T(p.cm).n)) : ""}${fillsNeed(p) ? ' <span class="pill a">Fills a need</span>' : ""}</small></div>${fit}${btn(on ? "unboard" : "board", on ? "On board" : "Add", {k: p.id, c: "sm", pressed: on})}</div>`; }).join("") || '<div class="li small muted">No prospects match.</div>'}</div></section>`;
+  return `<div class="li">${posTag(p)}<div class="grow"><b class="click" data-act="prospect" data-k="${p.id}">${esc(pName(p))}</b><small>${p.rk ? `${rankTag(p)} #${p.rk}, #${p.prk} ${POS[p.pos]} · ` : ""}${stars(p.stars)}, ${p.st}, OVR ${rt(shownOvr(p))} POT ${rt(potLabel(p, p.sc >= 2))}${p.cm >= 0 ? ", committed to " + esc(abbr(T(p.cm).n)) : ""}${fillsNeed(p) ? ' <span class="pill a">Fills a need</span>' : ""}</small></div>${fit}${btn(on ? "unboard" : "board", on ? "On board" : "Add", {k: p.id, c: "sm", pressed: on})}</div>`; }).join("") || '<div class="li small muted">No prospects match.</div>'}</div></section>`;
 }
 function mProspect(m) { const p = G.P[m.id]; if (!p) return sheetHead("Prospect"); return sheetHead(esc(pName(p)), `${stars(p.stars)} ${POS[p.pos]}, Class of ${G.rc ? G.rc.y - 1 : ""}`) + prospectCard(p) + `<section class="card flat"><h2 class="ttl">Ratings${p.sc >= 2 ? "" : " (estimated: scout him for exact numbers)"}</h2><div class="ratings">${AK.map((k, i) => { const v = p.sc >= 2 || arch().scout ? p.r[i] : Math.round(p.r[i] / 5) * 5; return `<div class="rat"><span>${ALBL[i]}</span><b class="num">${p.sc >= 2 || arch().scout ? v : "~" + v}</b>${meter(v)}</div>`; }).join("")}</div></section>`; }
 function mOffer(m) {
@@ -5666,11 +5978,6 @@ function posNeeds() {
 function fillsNeed(p) { const n = [0, 0, 0, 0, 0]; returningNext().forEach(q => n[q.pos]++); return n[p.pos] < POS_IDEAL[p.pos]; }
 
 /* ============ Program office: budget, staff, AD, history, conference ============ */
-const PROJECTS = [
- {k: "locker", lbl: "Locker room and players' lounge", cost: [0, 4e6, 1.6e6, 0.7e6, 0.4e6], fac: 6, fans: 1, yrs: 1},
- {k: "practice", lbl: "Basketball practice facility", cost: [0, 22e6, 9e6, 4e6, 2.4e6], fac: 14, fans: 2, yrs: 2},
- {k: "arena", lbl: "Arena renovation", cost: [0, 45e6, 18e6, 8e6, 5e6], fac: 8, fans: 6, cap: 0.12, yrs: 2},
-];
 function rProgram() {
  const sub = ["budget", "staff", "ad", "hist", "alum", "conf"].includes(UI.sub) ? UI.sub : "budget";
  return `<div class="subtabs">${[["budget", "Budget"], ["staff", "Staff"], ["ad", "AD & contract"], ["hist", "History"], ["alum", "Alumni"], ["conf", "Conference"]].map(([k, l]) => `<button data-act="sub" data-k="${k}" aria-pressed="${sub === k}">${l}</button>`).join("")}</div>` + ({budget: () => budgetView(G.phase === "budget" || (G.phase === "preseason" && G.me.seasons.length === 0)), staff: staffView, ad: adView, hist: histView, alum: alumniView, conf: confView})[sub]();
@@ -5680,7 +5987,6 @@ function budgetView(edit) {
  const t = T(G.me.tid), f = G.fin, L = opsLines(f, t), tot = opsTotal(f, t), over = tot - t.ops, tier = confTier(t.conf);
  const rev = seasonRevenue(t, {...f, gate: f.gate || Math.round(t.cap * 0.75 * t.price * 15)});
  const lvl = (key, labels, cost) => `<div class="li wrap"><div class="grow"><b>${cost.l}</b><small>${cost.d}</small></div><div class="seg">${labels.map((l, i) => btn("fin", l, {k: key, k2: i, c: "sm", pressed: f[key] === i, dis: !edit})).join("")}</div><b class="num amt">${money(cost.v)}</b></div>`;
- const proj = f.project ? PROJECTS.find(p => p.k === f.project.k) : null;
  return `${!edit ? '<div class="banner info">You set the budget each summer. These are this season\'s numbers.</div>' : ""}
   <section class="card"><h2 class="ttl">Player compensation (revenue share + NIL collective)</h2>
    <div class="kpis">${kpi(money(t.pool), "NIL pool")}${kpi(money(payroll(t)), "This roster")}${kpi(money(t.pool - payroll(t)), "Room")}${kpi(money(21.3e6), "School cap (all sports)")}</div>
@@ -5695,24 +6001,31 @@ function budgetView(edit) {
     ${lvl("med", LV3, {l: "Sports medicine", d: "Lowers injury risk.", v: L.med})}
     ${lvl("mkt", LV3, {l: "Marketing and game day", d: "Fills seats and keeps donors happy.", v: L.mkt})}
     <div class="li"><div class="grow"><b>Operations</b><small>Equipment, video, nutrition, camps${f.evOps ? ", plus one-off costs" : ""}.</small></div><b class="num amt">${money(L.misc)}</b></div>
-    ${L.proj ? `<div class="li"><div class="grow"><b>Facility payment</b><small>${esc(proj ? proj.lbl : "")}</small></div><b class="num amt">${money(L.proj)}</b></div>` : ""}
    </div></section>
   <section class="card"><h2 class="ttl">Revenue (projected)</h2><div class="kpis">${kpi(money(rev.gate), "Tickets")}${kpi(money(rev.donors), "Donors")}${kpi(money(rev.media), "Conf. media")}${kpi(money(rev.ncaa), "NCAA units")}${kpi(money(rev.apparel), "Apparel")}${kpi(money(f.guar || 0), "Guarantees")}</div>
    <div class="small muted">Arena: ${t.cap.toLocaleString()} seats at about $${t.price}. Each NCAA tournament game your conference plays earns a unit worth about ${money(UNIT_VALUE)} a year for six years, split among members.</div></section>
-  <section class="card"><h2 class="ttl">Facilities, rating ${t.fac}</h2>${proj ? `<p class="small">Under way: <b>${esc(proj.lbl)}</b>, ${f.project.left} season${f.project.left > 1 ? "s" : ""} to go.</p>` : ""}
-   <div class="opts">${PROJECTS.map(p => { const c = p.cost[tier], share = Math.round(c * 0.75 / 1e4) * 1e4, mine = c - share; return `<div class="opt"><b>${esc(p.lbl)}</b><small>${money(c)} total. Donors cover ${money(share)}; ${money(mine / p.yrs)} a year comes from your budget for ${p.yrs} season${p.yrs > 1 ? "s" : ""}. Facilities +${p.fac}${p.fans ? ", fans +" + p.fans : ""}${p.cap ? ", more seats" : ""}.</small>${edit && !f.project ? btn("project", "Start", {k: p.k, c: "sm"}) : ""}</div>`; }).join("")}</div></section>`;
+  <section class="card"><h2 class="ttl">Facilities</h2><p class="small">Rated ${t.fac}. Facilities shape how recruits see the program and how much an official visit impresses them.</p></section>`;
+}
+// spend coach points: four skills, one point at a time
+function coachPointsCard(review) {
+ if (!G.me.sk) initSkills(); const n = G.me.cp || 0, L = G.me.cpLast;
+ if (!n && !review) return "";
+ const why = L && (review || n) ? `<div class="cp-why">${L.L.map(([l, v]) => `<span>${esc(l)} <b class="num ${v > 0 ? "good" : "bad"}">${sgn(v, 0)}</b></span>`).join("")}</div>` : "";
+ return `<section class="card${n ? " hot" : ""}"><div class="between"><div><h2 class="ttl">Coach points</h2><p class="small muted">${L ? `${seasonLbl(L.y)} earned ${L.n}. ` : ""}Each point adds 2 to a skill (1 above 80).</p></div><div class="bigfig num">${n}<small>to spend</small></div></div>${why}
+  <div class="cp">${CP_SK.map(k => `<div class="cp-r"><div class="grow"><b>${SKILLS[k]}</b> <span class="num">${sk(k)}</span><small class="muted">${esc(CP_EFF[k]())}</small></div>${btn("cpspend", cpGain(k) ? `+${cpGain(k)}` : "Max", {k, c: "sm", dis: !n || !cpGain(k), title: `Spend a point on ${SKILLS[k].toLowerCase()}`})}</div>`).join("")}</div>
+  ${n ? '<p class="small muted">Points keep if you don\'t spend them now; you can spend them any time from Program, AD & contract.</p>' : ""}</section>`;
 }
 function poolAskOdds() { return clamp(0.2 + G.me.sec / 220 + (G.me.rep - 50) / 300, 0.08, 0.8); }
 // the head coach: skills that grow with winning and with year-over-year improvement, and career numbers by stop
 function coachCard() {
  if (!G.me.sk) initSkills();
  const H = G.me.skH || [], last = H[H.length - 1], s = G.me.seasons;
- const eff = {rec: `${sgn((sk("rec") - 50) / 3, 0)}% recruiting points`, dev: `${sgn((sk("dev") - 50) / 4, 0)}% player growth`, tac: `${sgn((sk("tac") - 50) / 3, 0)}% on game calls`, mot: `${sgn((sk("mot") - 50) / 10, 1)} chemistry a season`};
+ const eff = {off: CP_EFF.off(), def: CP_EFF.def(), rec: CP_EFF.rec(), dev: CP_EFF.dev(), tac: `${sgn((sk("tac") - 50) / 3, 0)}% on game calls`, mot: `${sgn((sk("mot") - 50) / 10, 1)} chemistry a season`};
  const stops = []; for (const x of s) { const k = stops.find(y => y.tid === x.tid && y.end === x.y - 1); if (k) { k.end = x.y; k.w += x.w; k.l += x.l; k.n++; k.bids += x.post >= 2 ? 1 : 0; k.f4 += x.post >= 6 ? 1 : 0; k.t += x.post === 8 ? 1 : 0; } else stops.push({tid: x.tid, team: x.team, start: x.y, end: x.y, w: x.w, l: x.l, n: 1, bids: x.post >= 2 ? 1 : 0, f4: x.post >= 6 ? 1 : 0, t: x.post === 8 ? 1 : 0}); }
  const wp = G.me.w + G.me.l ? G.me.w / (G.me.w + G.me.l) : 0, tw = s.reduce((a, x) => a + (x.post >= 3 ? x.post - 2 : 0), 0), tl = s.filter(x => x.post >= 2 && x.post < 8).length;
- return `<section class="card"><h2 class="ttl">Coaching skills</h2>
-  <div class="skills">${Object.keys(SKILLS).map(k => { const d = last ? last.after[k] - last.before[k] : 0; return `<div class="skl"><div class="between"><span>${SKILLS[k]}</span><b class="num">${sk(k)}${d ? ` <span class="${d > 0 ? "good" : "bad"} small">${sgn(d, 0)}</span>` : ""}</b></div>${meter(sk(k), sk(k) >= 75 ? "lit" : "")}<small class="muted">${eff[k]}</small></div>`; }).join("")}</div>
-  <p class="small muted">Skills move after every season: winning moves all of them a little, a jump on last season's record moves them more, and what happened (a top recruiting class, big player growth, beating the AD's number, a close locker room) decides which.${last ? ` Last season: ${pct(last.wp, 0)} wins${last.yoy ? `, ${sgn(last.yoy * 100, 0)} points on the year before` : ""}.` : ""}</p></section>
+ return `${coachPointsCard()}<section class="card"><h2 class="ttl">Coaching skills</h2>
+  <div class="skills">${Object.keys(SKILLS).map(k => { const d = last && last.after[k] !== undefined && last.before[k] !== undefined ? last.after[k] - last.before[k] : 0; return `<div class="skl"><div class="between"><span>${SKILLS[k]}</span><b class="num">${sk(k)}${d ? ` <span class="${d > 0 ? "good" : "bad"} small">${sgn(d, 0)}</span>` : ""}</b></div>${meter(sk(k), sk(k) >= 75 ? "lit" : "")}<small class="muted">${eff[k]}</small></div>`; }).join("")}</div>
+  <p class="small muted">Offense, defense, recruiting and development grow with the coach points you earn each season. Game management and motivation grow with experience: winning, a jump on last season's record, beating the AD's number and a close locker room.${last ? ` Last season: ${pct(last.wp, 0)} wins${last.yoy ? `, ${sgn(last.yoy * 100, 0)} points on the year before` : ""}.` : ""}</p></section>
   ${s.length ? `<section class="card"><h2 class="ttl">Career record</h2><div class="kpis" style="--cn:4">${kpi(`${G.me.w}-${G.me.l}`, "Overall")}${kpi(pct(wp, 1), "Win rate")}${kpi(`${tw}-${tl}`, "NCAA tournament")}${kpi(s.filter(x => x.ct).length, "Conf. tourney titles")}</div>
    <div class="tw"><table class="tbl" data-sortable="0"><thead><tr><th>Program</th><th>Seasons</th><th class="r">W-L</th><th class="r">Win %</th><th class="r">Bids</th><th class="r">Final Fours</th><th class="r">Titles</th></tr></thead><tbody>${stops.map(x => `<tr><td>${esc(x.team)}</td><td>${seasonLbl(x.start)}${x.end > x.start ? " to " + seasonLbl(x.end) : ""}</td><td class="r">${x.w}-${x.l}</td><td class="r">${pct(x.w / Math.max(1, x.w + x.l), 1)}</td><td class="r">${x.bids}</td><td class="r">${x.f4}</td><td class="r">${x.t}</td></tr>`).join("")}</tbody></table></div></section>` : ""}`;
 }
@@ -5867,11 +6180,17 @@ function mGame() {
  const log = (gs.log || []).slice(-14).reverse().map(l => `<div class="${l.i ? "i" : ""}"><span class="muted">${l.t.replace(/^(\d):/, (m0, a) => (a === "1" ? "1st " : a === "2" ? "2nd " : "OT ")).replace(/ (\d+)$/, (m0, s) => " " + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"))}</span><span class="num">${ui === 0 ? l.s : l.s.split("-").reverse().join("-")}</span><span>${esc(l.x)}</span></div>`).join("");
  const sd = gs.s[ui], top = sd.box.map((b, i) => [sd.ps[i], b]).filter(x => x[1][3] > 0 || sd.sec[sd.ps.indexOf(x[0])] > 0).sort((a, b) => b[1][3] - a[1][3]).slice(0, 5);
  let dec = "";
- if (U.dec) dec = `<section class="card hot"><h2 class="ttl">${U.dec === "half" ? "Halftime adjustment" : U.dec === "late" ? lateTitle(gs) : "Under-four media timeout"}</h2>${U.dec === "late" ? `<div class="small muted">${["Five", "Four", "Three", "Two", "One"][Math.max(0, (gs.lateI || 1) - 1)]} minute${gs.lateI === 5 ? "" : "s"} left in a close game. Each call replaces your last one.${U.calls && U.calls.length ? " Earlier: " + esc(U.calls.slice(-2).join("; ")) + "." : ""}</div>` : ""}${U.cpuMsg ? `<div class="small"><b>${esc(abbr(op.n))}</b> ${esc(U.cpuMsg)}.</div>` : ""}<div class="stack">${U.opts.map((o, i) => `<button class="opt" data-act="gdec" data-k="${i}" ${U.odds ? "" : "disabled"}><b>${esc(o.l)}</b><small>${esc(o.d)}</small><span class="fx">${U.odds ? (U.odds[i] === null ? '<span class="muted">Win chance unavailable</span>' : `Win chance ${pctO(U.odds[i])}`) : '<span class="muted">Simulating…</span>'}</span></button>`).join("")}</div></section>`;
+ if (U.dec) dec = `<section class="card hot dec"><h2 class="ttl">${U.dec === "half" ? "Halftime adjustment" : U.dec === "late" ? lateTitle(gs) : "Under-four media timeout"}</h2>${U.dec === "late" ? `<div class="small muted">${["Five", "Four", "Three", "Two", "One"][Math.max(0, (gs.lateI || 1) - 1)]} minute${gs.lateI === 5 ? "" : "s"} left in a close game. Each call replaces your last one.${U.calls && U.calls.length ? " Earlier: " + esc(U.calls.slice(-2).join("; ")) + "." : ""}</div>` : ""}${U.cpuMsg ? `<div class="small"><b>${esc(abbr(op.n))}</b> ${esc(U.cpuMsg)}.</div>` : ""}<div class="stack cmp-s">${U.opts.map((o, i) => `<button class="opt cmp" data-act="gdec" data-k="${i}" ${U.odds ? "" : "disabled"}><span class="cmp-t"><b>${esc(o.l)}</b><small>${esc(o.d)}</small></span><span class="fx">${U.odds ? (U.odds[i] === null ? '<span class="muted">n/a</span>' : `<b class="num">${pctO(U.odds[i])}</b><small>win</small>`) : '<span class="muted">…</span>'}</span></button>`).join("")}</div></section>`;
  const fin = gs.done ? `<div class="banner ${my > their ? "ok" : "no"}">${my > their ? "Win" : "Loss"}, ${my}-${their}. ${esc(me.n)} ${my > their ? "improves" : "falls"} to ${recStr(me)}.</div><div class="rowx">${btn("gbox", "Box score", {k: U.gid})}${btn("gdone", "Back to the season", {c: "pri"})}</div>` : "";
- return `${sheetHead(matchHead(g, me.id, esc(op.n)), g.k === "ncaa" ? NCAA_ROUNDS[g.r - 150] : "")}
+ // while the game is live, a compact scoreboard is the sticky header, so the score and your options share one screen
+ const head = gs.done ? `${sheetHead(matchHead(g, me.id, esc(op.n)), g.k === "ncaa" ? NCAA_ROUNDS[g.r - 150] : "")}
   <div class="band sb">${nightCanvas(100 + (g.id % 97), 0.64)}<div class="sb-row"><div class="sb-team"><span class="nm">${esc(me.n)}</span><span class="rec">${recStr(me)}</span></div><div class="sb-mid"><span class="clock">${clock}</span></div><div class="sb-team r"><span class="nm">${esc(op.n)}</span><span class="rec">${recStr(op)}</span></div></div>
-  <div class="sb-row"><div class="sb-score" aria-label="${esc(me.n)} ${my}">${my}</div><div class="sb-mid">${gs.done ? "" : `<b>${pctO(wp)}</b><span>win chance</span>`}</div><div class="sb-score r" aria-label="${esc(op.n)} ${their}">${their}</div></div><div class="wpline" role="img" aria-label="Win chance"><i style="width:${(gs.done ? (my > their ? 1 : 0) : wp) * 100}%"></i></div></div>
+  <div class="sb-row"><div class="sb-score" aria-label="${esc(me.n)} ${my}">${my}</div><div class="sb-mid"></div><div class="sb-score r" aria-label="${esc(op.n)} ${their}">${their}</div></div><div class="wpline" role="img" aria-label="Win chance"><i style="width:${(my > their ? 1 : 0) * 100}%"></i></div></div>`
+  : `<div class="sheet-h sbh" role="group" aria-label="Score"><div class="sbm"><div class="sbm-t">${mono(me.id, 30)}<span class="nm">${esc(abbr(me.n))}</span></div><b class="sbm-s" aria-label="${esc(me.n)} ${my}">${my}</b>
+   <div class="sbm-c"><span class="clock">${clock}</span><span class="wp"><b class="num">${pctO(wp)}</b> win chance</span></div>
+   <b class="sbm-s r" aria-label="${esc(op.n)} ${their}">${their}</b><div class="sbm-t r"><span class="nm">${esc(abbr(op.n))}</span>${mono(op.id, 30)}</div></div>
+   <div class="wpline" role="img" aria-label="Win chance ${pctO(wp)}"><i style="width:${wp * 100}%"></i></div></div>`;
+ return `${head}
   ${dec}${fin}
   ${liveShotCard(gs, ui, me, op)}
   <section class="card flat"><h2 class="ttl">Your leaders</h2><div class="small">${top.map(([p, b]) => `${esc(pShort(p))} ${b[3]} pts, ${b[10] + b[11]} reb, ${b[12]} ast${sd.pf[sd.ps.indexOf(p)] >= 4 ? ' <span class="bad">(' + sd.pf[sd.ps.indexOf(p)] + " fouls)</span>" : ""}`).join("<br>") || "-"}</div></section>
@@ -5957,10 +6276,9 @@ function rStart() {
   <div class="rowx">${has ? btn("continue", "Continue your career", {c: "pri"}) : ""}${btn("newgame", has ? "New career" : "Start a career", {c: has ? "" : "pri"})}</div>
   ${has ? `<p class="sub">Saved: ${esc(loadSaveMeta())}</p>` : ""}</section>
   <section class="card"><h2 class="ttl">Built on real data</h2><p class="small">Every team's strength and style comes from Barttorvik's T-Rank numbers for 2013 to 2026: adjusted efficiency, the four factors, tempo and shooting splits, plus each season's real NCAA tournament. The 2026-27 season adds the real conference map after 27 schools moved on July 1, 2026, and the October 19 AP preseason poll. Players and coaches are invented.</p>
-  <div class="rowx">${btn("chal", "Historical challenges", {c: "sm"})}${btn("how", "How it works", {c: "sm"})}${btn("hallview", `Hall of fame${H.length ? " (" + H.length + ")" : ""}`, {c: "sm"})}${btn("backup", "Restore from a backup", {c: "sm"})}</div></section>`;
+  <div class="rowx">${btn("how", "How it works", {c: "sm"})}${btn("hallview", `Hall of fame${H.length ? " (" + H.length + ")" : ""}`, {c: "sm"})}${btn("backup", "Restore from a backup", {c: "sm"})}</div></section>`;
 }
 function rSetup(S) {
- if (S.step === "chal") return rChallenges();
  if (S.step === 0) return `<section class="card"><h2 class="h-disp">Pick your start</h2><p class="sub">New career, step 1 of 3</p>
   <div class="stack">${[["current", "2026-27 season", "Real conferences after the July 2026 moves, strength projected from the data and the real preseason AP poll. The 76-team NCAA tournament starts this March."],
    ["classic", "A classic season", "Start in any season from 2012-13 to 2025-26 with that year's exact team ratings and conferences."],
@@ -5990,14 +6308,13 @@ function rSetup(S) {
   <h3 class="ttl">Coaching style</h3><div class="opts">${Object.entries(ARCH).map(([k, a]) => `<button class="opt" data-act="sarch" data-k="${k}" aria-pressed="${S.arch === k}"><b>${a.lbl}</b><small>${a.d}</small></button>`).join("")}</div>
   <h3 class="ttl">Difficulty</h3><div class="seg">${Object.entries(DIFF).map(([k, d]) => btn("sdiff", d.lbl, {k, c: "sm", pressed: S.diff === k})).join("")}</div>
   <div class="small muted">${S.diff === "easy" ? "More recruiting points, a patient AD, and slightly weaker opponents." : S.diff === "hard" ? "Fewer recruiting points, an impatient AD, and sharper opponents." : "The intended balance."}</div>
-  ${S.chal ? (() => { const c = buildChallenges().find(q => q.id === S.chal); return c ? `<div class="banner info">Challenge: ${esc(c.d)}</div>` : ""; })() : ""}
   <div class="banner info">You're taking over ${esc(x.n)} (${esc(confName(x.conf, S.mode === "classic" ? S.year : 2027))}) for ${seasonLbl(S.mode === "classic" ? S.year : 2027)}.</div>
   <div class="rowx">${btn("sback", "Back", {})}${btn("sgo", "Start the career", {c: "pri", dis: !S.arch})}</div></section>`;
 }
 function setupTeamOpt(x, S) {
  const tier = (D.confs[x.conf] || {t: 4}).t;
  const exp = x.rk <= 6 ? "Elite Eight or bust" : x.rk <= 16 ? "Sweet 16 expected" : x.rk <= 40 ? "Win in March" : x.rk <= 70 ? "Make the tournament" : tier >= 3 && x.rk <= 140 ? "Contend in the league" : "Rebuild";
- return `<button class="opt" data-act="steam" data-k="${x.id}" aria-pressed="${S.tid === x.id}"><span class="rowx nowrap">${capOf(abbr(x.n), 36)}<span class="grow"><b>${esc(x.n)}</b> ${x.ap ? `<span class="pill a">AP No. ${x.ap}</span>` : ""}<small class="blk">${esc(confName(x.conf, S.mode === "classic" ? S.year : 2027))}, ${S.mode === "classic" ? "rated" : "projected"} #${x.rk}, prestige ${prestStars(x.pres)}</small></span><span class="small muted r">${exp}</span></span></button>`;
+ return `<button class="opt" data-act="steam" data-k="${x.id}" aria-pressed="${S.tid === x.id}"><span class="rowx nowrap">${capOf(abbr(x.n), 36, x.n)}<span class="grow"><b>${esc(x.n)}</b> ${x.ap ? `<span class="pill a">AP No. ${x.ap}</span>` : ""}<small class="blk">${esc(confName(x.conf, S.mode === "classic" ? S.year : 2027))}, ${S.mode === "classic" ? "rated" : "projected"} #${x.rk}, prestige ${prestStars(x.pres)}</small></span><span class="small muted r">${exp}</span></span></button>`;
 }
 
 /* ============ UI for career systems: NCAA case, promises, leadership, sanctions ============ */
@@ -6076,11 +6393,56 @@ function counterCard() {
  const c = G.counter; if (!c) return "";
  return `<section class="card"><h2 class="ttl">Counteroffer from ${esc(G.lead ? G.lead.ad.n : "your AD")}</h2><p class="small">Stay and we'll tear up your contract: ${c.yrs} years at ${money(c.sal)} (now ${money(G.me.sal)}) and 10% more NIL money every year.</p>${btn("counter", "Accept and stay", {})}</section>`;
 }
+// ---------- the coaching carousel ----------
+const WHY_LBL = {"fired": "Fired", "hired away": "Hired by another school", "retired": "Retired", "stepped down": "Stepped down"};
+function ordN(n) { return n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3rd" : n + "th"; }
+function rate99(x) { return clamp(Math.round(68 + x * 0.95), 35, 99); }
+function carRatings(t) { const r = t.rt || {em: 0, o: G.A.OE, d: G.A.OE}; return [rate99(r.em), rate99((r.o - G.A.OE) * 2), rate99((G.A.OE - r.d) * 2)]; }
+function confPlace(t) { const st = confStandings(t.conf); return st.findIndex(x => x.id === t.id) + 1; }
+function projCP(t) { const em = t.rt ? t.rt.em : 0, wp = clamp(0.5 + em / 45, 0.15, 0.9); return clamp(Math.round(2 + (wp - 0.5) * 8 + 1 + (t.rt && t.rt.rk <= 45 ? 1 : 0)), 1, 12); }
+function gradeOf(v, all) { const p = all.filter(x => x < v).length / Math.max(1, all.length - 1); return ["F", "D", "C-", "C", "C+", "B-", "B", "B+", "A-", "A", "A+"][clamp(Math.floor(p * 11), 0, 10)]; }
+function carGoal(t) { const rk = t.rt ? t.rt.rk : 150, tier = confTier(t.conf); return rk <= 6 ? "Reach the Elite Eight" : rk <= 16 ? "Reach the Sweet 16" : rk <= 36 ? "Win an NCAA tournament game" : rk <= 60 ? "Make the NCAA tournament" : tier >= 3 && rk <= 140 ? "Finish top three in the conference" : "Finish above .500 in conference play"; }
+function carItem(o, sel) {
+ const t = T(o.tid), r = carRank(o), on = G.car.exp.includes(o.tid);
+ return `<button class="car-i${sel ? " sel" : ""}${o.off ? " offer" : ""}" data-act="carSel" data-k="${o.tid}" aria-pressed="${sel}">${mono(t.id, 34)}<span class="grow"><b>${esc(t.n)}</b><small>${prestStars(t.pres)} ${esc(confName(t.conf, G.year))}</small></span><span class="car-int">${o.off ? '<span class="pill w">Offer</span>' : o.hired ? `<small class="muted">Hired</small>` : `<small>${r ? "Int: " + ordN(r) : "Int: N/A"}</small>`}${on ? '<i class="car-on" aria-label="Interest expressed"></i>' : ""}</span></button>`;
+}
+function carDetail(o) {
+ const t = T(o.tid), h = t.hist[t.hist.length - 1], [ov, of, df] = carRatings(t), C = G.car, on = C.exp.includes(o.tid), r = carRank(o), tab = UI.carTab || "over";
+ const meSc = myCandScore(t) + (on ? 8 : 0), list = o.cands.map(c => ({...c})).concat(r ? [{n: G.me.name, arch: G.me.arch, role: "HC", from: G.me.tid, sc: meSc, me: 1}] : []).sort((a, b) => (b.me && o.off ? 1e9 : b.sc) - (a.me && o.off ? 1e9 : a.sc)).slice(0, 6);
+ const players = t.ros.map(id => G.P[id]).filter(p => p && p.el > 1).sort((a, b) => ovr(b) - ovr(a)).slice(0, 4), j = G.jobs.find(x => x.tid === o.tid);
+ const allP = k => G.teams.map(x => x[k] || 0);
+ const grades = [["Prestige", gradeOf(t.pres, allP("pres"))], ["Facilities", gradeOf(t.fac, allP("fac"))], ["NIL pool", gradeOf(t.pool || 0, allP("pool"))], ["Fan support", gradeOf(t.fans, allP("fans"))], ["NBA pipeline", gradeOf(pipeline(t), G.teams.map(pipeline))], ["Conference", ["", "A", "B", "C", "D"][confTier(t.conf)]], ["Head coach pay", gradeOf(coachSalaryFor(t), G.teams.map(coachSalaryFor))]];
+ const body = tab === "ad" ? `<div class="car-sec"><h3 class="small muted">What the AD will expect</h3><b class="goal">${esc(carGoal(t))}</b><p class="small muted">From where the program stands now (rated #${t.rt ? t.rt.rk : "-"} last season). A new coach gets a year of patience; job security starts near 68 of 100.</p></div>`
+  : tab === "grades" ? `<div class="car-grades">${grades.map(([l, g]) => `<div><span>${l}</span><b class="grade g${g[0]}">${g}</b></div>`).join("")}</div><p class="small muted">Grades rank the program against all 365 schools.</p>`
+  : `<div class="car-cols"><div class="car-sec"><h3 class="small muted">Offer projection</h3>
+     <div class="kpis car-k" style="--cn:3;--c:3">${kpi("$" + ((j ? j.sal : coachSalaryFor(t)) / 1e6).toFixed(1) + "M", "Salary")}${kpi((j ? j.yrs : 5) + " yrs", "Contract")}${kpi("~" + projCP(t), "Coach points a season")}</div>
+     ${o.off ? '<div class="banner ok small">They\'ve offered you the job. The terms are below.</div>' : o.hired ? `<div class="banner info small">They hired ${esc(o.hired)}.</div>` : C.heard ? `<div class="banner info small">${o.pass ? "They went another way." : "You didn't express interest here."}</div>`
+      : `<button class="car-x" data-act="carInt" data-k="${o.tid}" aria-pressed="${on}"${!on && C.exp.length >= C.lim ? " disabled" : ""}><span class="car-box" aria-hidden="true"></span><span><b>Express interest</b><small>Moves you up their list. It doesn't guarantee an offer.</small></span></button>`}
+     <h3 class="small muted">Previous coach</h3><div class="li"><div class="grow"><b>${esc(o.prev || "-")}</b><small>${esc(WHY_LBL[o.why] || "")}</small></div></div></div>
+    <div class="car-sec"><h3 class="small muted">Top candidates</h3><div class="car-cands">${list.map((c, k) => `<div class="car-c${c.me ? " me" : ""}"><b class="num">${k + 1}</b><span class="grow">${esc(c.me ? c.n + " (you)" : c.n)}</span><span class="small muted">${esc((ARCH[c.arch] || {lbl: ""}).lbl)}</span><span class="small">${esc(c.role)}${c.from >= 0 ? ", " + esc(abbr(T(c.from).n)) : ""}</span></div>`).join("")}</div>
+     ${r ? "" : '<p class="small muted">You\'re not on their list. Express interest to get a look, or build your reputation.</p>'}
+     <h3 class="small muted">Top players coming back</h3><div class="car-pl">${players.map(p => `<div><b class="num">${ovr(p)}</b><span>${esc(pShort(p))}</span><small class="muted">${POS[p.pos]}, ${yrLbl(p)}</small></div>`).join("") || '<p class="small muted">A young roster.</p>'}</div></div></div>`;
+ return `<section class="card car-d" id="cardet"><div class="car-h">${mono(t.id, 56)}<div class="grow"><h2 class="h-disp">${esc(t.n)}</h2><div class="small muted">${prestStars(t.pres)} ${h ? `${h.w}-${h.l} (${h.cw}-${h.cl}), ${ordN(confPlace(t))} in the ${esc(confName(t.conf, G.year))}` : esc(confName(t.conf, G.year))}</div></div>
+   <div class="car-rt">${[[ov, "OVR"], [of, "OFF"], [df, "DEF"]].map(([v, l]) => `<div><b class="num">${v}</b><small>${l}</small></div>`).join("")}</div></div>
+  <div class="seg car-tabs">${[["over", "Overview"], ["ad", "AD expectations"], ["grades", "Program grades"]].map(([k, l]) => btn("carTab", l, {k, c: "sm", pressed: tab === k})).join("")}</div>
+  ${body}${j ? jobCard(j).replace('<section class="card">', '<section class="card flat">') : ""}</section>`;
+}
 function rJobs() {
- const fired = G.review.verdict === "fired";
- return `${fired ? `<div class="banner no">The athletic director let you go.${G.review.ext && G.review.ext.buyout ? ` You'll collect a ${money(G.review.ext.buyout)} buyout.` : ""} ${G.jobs.length ? "A few programs called." : "No one has called."}${showCause() ? " Your show-cause order scared some schools off." : ""}</div>` : G.jobs.length ? `<div class="banner info">Other programs want to talk. You can listen, negotiate or stay put.</div>` : ""}
+ const fired = G.review.verdict === "fired", C = G.car || {open: [], exp: [], lim: 3};
+ // offers first, then the best programs that have you near the top of their list; the rest sit under All openings
+ const want = C.open.filter(o => !o.off && carRank(o) > 0 && carRank(o) <= 3).sort((a, b) => T(b.tid).pres - T(a.tid).pres || carRank(a) - carRank(b)).slice(0, 8);
+ const mine = C.open.filter(o => o.off).concat(want), rest = C.open.filter(o => !mine.includes(o)).sort((a, b) => T(b.tid).pres - T(a.tid).pres);
+ const sel = C.open.find(o => o.tid === UI.carSel) || mine[0] || rest[0];
+ if (sel && rest.indexOf(sel) >= 8) UI.carAll = true;
+ return `${fired ? `<div class="banner no">The athletic director let you go.${G.review.ext && G.review.ext.buyout ? ` You'll collect a ${money(G.review.ext.buyout)} buyout.` : ""} ${G.jobs.length ? "A few programs called." : "No one has called."}${showCause() ? " Your show-cause order scared some schools off." : ""}</div>` : ""}
   ${poachCard()}${counterCard()}
-  ${G.jobs.map(jobCard).join("")}${marketCard()}
+  <section class="card"><div class="between"><div><h2 class="h-disp">Coaching carousel</h2><p class="sub">${C.open.length} head-coaching opening${C.open.length === 1 ? "" : "s"}</p></div><div class="bigfig num">${C.exp.length}/${C.lim}<small>interest</small></div></div>
+   <p class="small muted">${C.heard ? "You've heard back." : `Schools at the top of their lists may call on their own. Express interest in up to ${C.lim} openings to move up their lists, then hear back.`}${G.jobs.length ? ` ${G.jobs.length} offer${G.jobs.length > 1 ? "s" : ""} on the table.` : ""}</p></section>
+  ${C.open.length ? `<div class="car">
+   <div class="car-list"><h3 class="small muted">Schools interested in you</h3>${mine.map(o => carItem(o, o === sel)).join("") || '<p class="small muted">None yet.</p>'}
+    <h3 class="small muted">All openings</h3>${(UI.carAll ? rest : rest.slice(0, 8)).map(o => carItem(o, o === sel)).join("") || '<p class="small muted">No others.</p>'}${!UI.carAll && rest.length > 8 ? btn("carAll", `Show all ${rest.length} openings`, {c: "sm"}) : ""}</div>
+   ${sel ? carDetail(sel) : ""}</div>` : '<section class="card"><p class="small muted">No head-coaching jobs opened this year.</p></section>'}
+  ${G.jobs.filter(j => !C.open.some(o => o.tid === j.tid)).map(jobCard).join("")}${marketCard()}
   ${fired && !G.jobs.filter(j => !j.pulled).length ? `<section class="card"><p>Your coaching career ends here, for now.</p>${btn("retire", "Retire and see your career", {c: "pri"})}</section>` : ""}`;
 }
 // a coach with a name can make the first call
@@ -6215,20 +6577,7 @@ function liveShotCard(gs, ui, me, op) {
   ${shotChart(scSum(sd.sz), {min: 10, they: 1, hexMin: 0.15, zmin: 5, title: (v ? op.n : me.n) + " shot chart", empty: "The chart fills in as shots go up."})}</section>`;
 }
 
-/* ============ UI: practice, stats hub, game logs, rivals, scouting ============ */
-function rPractice() {
- const P = prac(), f = PRAC.find(x => x.k === P.f) || PRAC[0], I = INTENS[P.i], t = T(G.me.tid);
- const ps = t.ros.map(id => G.P[id]).sort((a, b) => ovr(b) - ovr(a));
- return `${tipBox("prac", "Practice runs every week of the season. Skill work adds a point at a time to the drilled skills; harder practices build faster but tire legs and cause more injuries. Install, opponent prep and rest trade skill gains for something else.")}
-  <section class="card"><h2 class="h-disp">${esc(f.lbl)}, ${I.lbl}</h2><p class="sub">This week's practice</p>
-   <div class="small muted">Development assistant ${esc(G.staff.dev.n)} (${G.staff.dev.r}). ${G.learn > 0.05 ? `Still learning a new scheme: about ${Math.ceil(G.learn / 0.12)} weeks left.` : ""}</div></section>
-  <section class="card"><h2 class="ttl">Focus</h2><div class="opts">${PRAC.map(x => `<button class="opt" data-act="pracf" data-k="${x.k}" aria-pressed="${P.f === x.k}"><b>${esc(x.lbl)}</b><small>${esc(x.d)}</small>${x.a && x.a.length ? `<span class="fx">${x.a.map(i => ALBL[i]).join(", ")}</span>` : ""}</button>`).join("")}</div></section>
-  <section class="card"><h2 class="ttl">Intensity</h2><div class="seg">${INTENS.map((x, i) => btn("praci", x.lbl, {k: i, c: "sm", pressed: P.i === i})).join("")}</div>
-   <div class="small muted">${["Half the skill gains, 25% fewer injuries and fresher legs in games.", "The standard load.", "60% more skill gains, 35% more injuries, heavier legs late in games and slightly lower morale."][P.i]}</div></section>
-  <section class="card"><h2 class="ttl">Progress toward the next skill point</h2><div class="list">${ps.map(p => `<div class="li"><div class="grow"><b>${esc(pShort(p))}</b> <span class="muted small">${POS[p.pos]}, ${yrLbl(p)}, work ethic ${p.we}</span></div><div class="w-meter">${meter(Math.round((p.pp || 0) * 100))}</div></div>`).join("")}</div></section>`;
-}
-const LEAD_CATS = [["pts", "Points", p => p.s[3] / p.s[0], f1], ["reb", "Rebounds", p => (p.s[10] + p.s[11]) / p.s[0], f1], ["ast", "Assists", p => p.s[12] / p.s[0], f1], ["stl", "Steals", p => p.s[13] / p.s[0], f1], ["blk", "Blocks", p => p.s[14] / p.s[0], f1],
- ["fg", "FG%", p => p.s[5] >= p.s[0] * 5 ? p.s[4] / p.s[5] : -1, x => pct(x, 1)], ["tp", "3P%", p => p.s[7] >= p.s[0] * 2.5 ? p.s[6] / p.s[7] : -1, x => pct(x, 1)], ["ft", "FT%", p => p.s[9] >= p.s[0] * 2 ? p.s[8] / p.s[9] : -1, x => pct(x, 1)]];
+/* ============ UI: stats hub, game logs, rivals, scouting ============ */
 function rStats() {
  const cat = UI.lcat || "pts", c = LEAD_CATS.find(x => x[0] === cat), me = T(G.me.tid);
  const elig = Object.values(G.P).filter(p => p.tid >= 0 && p.s && p.s[0] >= Math.max(3, (T(p.tid).w + T(p.tid).l) * 0.5));
@@ -6257,20 +6606,6 @@ function rivalsCard() {
   <div class="small muted">Rivalry wins lift fan support and your standing with the AD; losses sting more than usual. Home crowds are louder for these.</div></section>`;
 }
 function mScout(m) { const o = T(m.id); return sheetHead(esc(o.n), `${recStr(o)}, ${esc(confName(o.conf, G.year))}, Rating #${o.rt ? o.rt.rk : "-"}`) + scoutReport(m.id) + oppChartCard(o, oppShots(m.id)); }
-// ---------- challenges ----------
-function rChallenges() {
- const L = buildChallenges(), done = loadJ("mg_chal", {}), cats = [...new Set(L.map(c => c.cat))];
- return `<section class="card"><h2 class="h-disp">Rewrite history</h2><p class="sub">Historical challenges</p>
-  <p class="small muted">Each one drops you into a real season with that team's real ratings. Goals come straight from what happened in the data. ${Object.keys(done).length} of ${L.length} complete.</p>
-  ${btn("sback", "Back", {c: "sm"})}</section>
-  ${cats.map(cat => `<section class="card"><h2 class="ttl">${esc(cat)}</h2><div class="list">${L.filter(c => c.cat === cat).map(c => `<div class="li"><div class="grow"><b>${esc(c.t)}</b>${done[c.id] ? ' <span class="pill w">Done</span>' : ""}<small>${esc(c.d)}${c.within > 1 ? ` (${c.within} seasons)` : ""}</small></div>${btn("chalgo", "Play", {k: c.id, c: "sm"})}</div>`).join("")}</div></section>`).join("")}`;
-}
-function chalCard() {
- const c = G.chal; if (!c) return "";
- const left = c.y + c.within - 1 - G.year;
- return `<section class="card ${c.res === "won" ? "flat" : ""}"><h3>${esc(c.t)}</h3><p class="sub">Challenge, ${esc(c.cat)}</p><p class="small">${esc(c.d)}</p>
-  ${c.res ? `<div class="banner ${c.res === "won" ? "ok" : "no"}">${c.res === "won" ? "Complete! The badge is yours." : "Not this time. Your career continues."}</div>` : `<div class="small muted">${left > 0 ? `${left + 1} seasons left` : "This is the season."}</div>`}</section>`;
-}
 // ---------- share card ----------
 function mShare(m) {
  return `${sheetHead(m.kind === "season" ? "Season card" : "Career card")}<div id="sharebox" class="sharebox">${UI.shareImg ? `<img src="${UI.shareImg}" alt="${esc(shareText(m.kind))}">` : '<p class="small muted">Drawing…</p>'}</div>
@@ -6291,37 +6626,7 @@ function sharedHallHtml() {
   <div class="small muted">Careers are shared with everyone who opens this game's link, after each completed season.</div></section>`;
 }
 
-/* ============ Replay: historical challenges, share card, shared Hall of fame ============ */
-// ---------- historical challenges, built from the real data ----------
-function buildChallenges() {
- const out = [];
- for (const dt of D.teams) for (const r of dt.h) {
-  const y = r[0], post = r[20], seed = r[21];
-  if ((post >= 6 && seed >= 7) || (post >= 5 && seed >= 11) || (post >= 3 && seed >= 15))
-   out.push({id: `run-${dt.n}-${y}`, y, team: dt.n, k: "post", v: post, within: 1, cat: "Cinderella",
-    t: `${dt.n}, ${seasonLbl(y)}`, d: `In real life this No. ${seed} seed reached the ${ROUND_NAMES[post]}. Match the run.`});
-  if (post === 7) out.push({id: `fin-${dt.n}-${y}`, y, team: dt.n, k: "post", v: 8, within: 1, cat: "Finish the job",
-    t: `${dt.n}, ${seasonLbl(y)}`, d: "They lost in the national championship game. Win it this time."});
-  if (BLUEBLOOD[dt.n] >= 4 && post === 0 && y >= 2013) out.push({id: `miss-${dt.n}-${y}`, y, team: dt.n, k: "post", v: 2, within: 1, cat: "Blueblood rescue",
-    t: `${dt.n}, ${seasonLbl(y)}`, d: "This blueblood missed the NCAA tournament. Get them in."});
- }
- // worst power-conference team in a few seasons: make the tournament within three years
- for (const y of [2014, 2017, 2019, 2022, 2024]) {
-  const rows = D.teams.map(dt => [dt, dt.h.find(r => r[0] === y)]).filter(x => x[1] && D.confs[x[1][1]] && D.confs[x[1][1]].t === 1);
-  if (!rows.length) continue;
-  rows.sort((a, b) => (a[1][4] - a[1][5]) - (b[1][4] - b[1][5]));
-  const [dt] = rows[0];
-  out.push({id: `worst-${dt.n}-${y}`, y, team: dt.n, k: "post", v: 2, within: 3, cat: "Worst to first",
-   t: `${dt.n}, ${seasonLbl(y)}`, d: `The lowest-rated team in a power conference that season. Make the NCAA tournament within three seasons.`});
- }
- return out.sort((a, b) => a.y - b.y || a.team.localeCompare(b.team));
-}
-function checkChallenge() {
- const c = G.chal; if (!c || c.res) return;
- const s = G.me.seasons.filter(x => x.y >= c.y && x.y <= c.y + c.within - 1 && x.team === c.team);
- if (s.some(x => x.post >= c.v)) { c.res = "won"; c.resY = G.year; badge("chal"); const m = loadJ("mg_chal", {}); m[c.id] = Date.now(); saveJ("mg_chal", m); addNews(`Challenge complete: ${c.t}.`, "big"); }
- else if (G.year >= c.y + c.within - 1 || T(G.me.tid).n !== c.team) { c.res = "lost"; c.resY = G.year; addNews(`Challenge failed: ${c.t}. The rest of the career is yours to play.`, "bad"); }
-}
+/* ============ Replay: share card, shared Hall of fame ============ */
 // ---------- share card (drawn on a canvas, shown as an image) ----------
 async function drawShareCard(kind) {
  try { if (document.fonts && document.fonts.ready) await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))]); } catch (e) { }
@@ -6455,6 +6760,9 @@ function migrate() { // lazy migrations for older saves
  if (G.me && G.me.stops === undefined) G.me.stops = 1; if (!G.units) seedUnits();
  if (G.me && !G.lead) initLeadership(); if (G.me && G.me.trust === undefined) G.me.trust = 70; if (G.portal && !G.portal.res) G.portal.res = [];
  if (G.me) repairWorld();
+ if (G.phase === "departures" && G.dep && G.dep.draft && G.dep.draft.some(d => !d.res)) { G.dep.dchoice = {}; for (const d of G.dep.draft) if (G.dep.choice[d.id]) { G.dep.dchoice[d.id] = {raise: G.dep.choice[d.id].raise || 0}; delete G.dep.choice[d.id]; } G.phase = "draftdec"; } // older saves: the NBA decisions come first now
+ if (G.rc && G.rc.list.some(id => G.P[id] && !G.P[id].rk)) rankClass(); // recruiting ranks arrived later
+ delete G.chal; delete G.prac; if (G.fin && G.fin.project) G.fin.project = null; // challenges, practice choices and facility projects left the game
  if (G.me && !G.me.sk) initSkills(); if (G.me) ensureStaff();
  if (G.lead) for (const k of ["ad", "pres"]) if (G.lead[k] && !PRI[G.lead[k].p]) G.lead[k].p = "image"; // academics left the game
  if (G.ev && !EVENTS.some(e => e.k === G.ev.k)) G.ev = null;
@@ -6500,26 +6808,26 @@ function mHow() {
  <p><b>Where the numbers come from.</b> Each team starts from its real Barttorvik T-Rank line: adjusted offensive and defensive efficiency (points per 100 possessions against an average D-I team), the four factors (effective FG%, turnover rate, offensive rebounding, free-throw rate) on both ends, 2- and 3-point percentages and tempo. In the source data those four factors explain about 83% of a team's adjusted offense. Seasons 2013 to 2025 come from a T-Rank data file; 2025-26 comes from Barttorvik's 2025-26 team export, with the real 2026 NCAA tournament (seeds and how far each team went) added from public results and checked against T-Rank's own wins-above-seed column. 2025-26 also uses the real three-point attempt rates; earlier seasons estimate them from shooting splits. For 2026-27 the game projects each team one season past the data using the relationship in the data (about 0.51 × last season plus 0.40 × the program's long-run level), then blends in the October 19, 2026 AP preseason poll. Wins above bubble for 2025-26 are estimated from record and strength.</p>
  <p><b>Rosters.</b> Every program gets 15 invented players whose ratings, weighted by minutes and shot share, reproduce that team's real numbers. Better shooters take more threes, ball-handlers decide turnovers, bigs decide rebounding and rim protection. When you change minutes, the lineup or the scheme, those numbers move.</p>
  <p><b>Games.</b> A possession-by-possession engine plays every game: about 67 possessions a side, turnovers, shooting fouls, threes, offensive rebounds, assists, blocks and end-of-game fouling. Home court is worth about 3.3 points. Across thousands of test games the typical team scores about 73 points on 58 shots, 23 of them threes, and luck alone swings a result by about 10.5 points either way.</p>
- <p><b>Ratings and selection.</b> The game rates teams the way T-Rank does (adjusted efficiency margin) and tracks wins above bubble and quadrant records. The committee takes 32 conference champions plus the best at-large resumes: 68 teams through 2026, 76 from 2027 with a 12-game Opening Round for the lowest at-large and automatic qualifiers.</p>
- <p><b>Recruiting and the portal.</b> Each class has about 1,400 prospects rated two to five stars. They weigh playing time, prestige, NIL money, distance from home, coach, facilities, winning, and conference differently. Recruiting points buy calls and visits; only schools that offer can sign him. The transfer portal opens after the title game for 15 days (three windows here). Players leave for more minutes, more money or a bigger stage, and the NBA draft takes the best.</p>
+ <p><b>Ratings and selection.</b> The game rates teams the way T-Rank does (adjusted efficiency margin) and tracks wins above bubble. After week 5 the NET rankings come out: adjusted net efficiency blended with a results index, and quadrant records are cut by the opponent's NET rank and the site. The committee takes the conference champions plus the best at-large resumes: 68 teams through 2026, 76 from 2027 with a 12-game Opening Round for the lowest at-large and automatic qualifiers.</p>
+ <p><b>Recruiting and the portal.</b> Each class has about 1,400 prospects rated two to five stars. They weigh playing time, prestige, NIL money, distance from home, coach, facilities, winning, and conference differently. Recruiting points buy calls and visits; only schools that offer can sign him. Every prospect has a national rank and a rank at his position (Top 50, Top 100 and Top 200 badges). The spend button puts your remaining points into calls, the most interest per point, wherever they raise your odds most with the uncommitted recruits you've offered. A recruit who commits to you stays committed: he stops listening to other schools. The transfer portal opens after the title game for 15 days (three windows here). Players leave for more minutes, more money or a bigger stage, and the NBA draft takes the best. The offseason handles them in two stages: first the NBA decisions, then the portal. Winning and a good locker room keep players: an elite team with good chemistry loses at most three or four to the portal in a year, plus anyone whose promise was broken.</p>
  <p><b>Money.</b> Schools can share up to $21.3M with athletes in 2026-27. Your basketball share plus the collective is your NIL pool. The operating budget pays staff, recruiting, travel and support. Revenue comes from tickets, donors, conference media money and NCAA tournament units (about $350K a year for six years per game played, split across the conference). All dollar figures are estimates.</p>
  <p><b>Your job.</b> The AD sets a goal each preseason from your projection. Results, staying on budget, controversies and recruiting move your job security. Win and other programs call; lose and you may be fired. Strong programs get invited to stronger conferences.</p>
  <p><b>Coaches.</b> Every head coach has an identity: pace, shot profile, offense, rebounding approach and defense. Computer-run programs get theirs from the team's real style in the data (tempo, three-point rate, turnover and foul rates), so a team that played slow, physical pack-line defense in real life still does. You inherit your predecessor's scheme. Opposing benches adjust at halftime and under four minutes, and scouting reports tell you what to expect.</p>
- <p><b>Weekly life.</b> Practice runs every week: skill work adds a point at a time, hard practices build faster but cause more injuries and heavier legs. Rivalry games draw louder crowds and count extra with fans and the AD. Developments around the program offer choices with stated odds.</p>
+ <p><b>Weekly life.</b> Your players get a little better every week of the season, more with a strong development assistant and hard workers. Rivalry games draw louder crowds and count extra with fans and the AD. Developments around the program offer choices with stated odds.</p>
  <p><b>Promises, redshirts and compliance.</b> Promises of minutes or a starting job are checked after the season; keeping them builds trust, which makes future promises more convincing, and breaking them sends players to the portal. Before 2027-28 you can redshirt a player who hasn't played; long injuries can earn a medical hardship waiver. Risky choices can bring an NCAA inquiry, which ends in penalties from a fine up to scholarship cuts, a postseason ban or a show-cause order.</p>
  <p><b>The people above you.</b> Your athletic director and university president each have a priority (winning now, the bottom line, a clean program or patient building) that weights the season review. They change over time.</p>
- <p><b>Careers.</b> Rival schools make visible moves on your recruits, and commitments can flip on signing day. Job offers can be negotiated (salary, NIL money, facilities); your buyout makes schools a little less eager, and your own AD may counter. Strong assistants get hired away as head coaches and join your coaching tree. The NBA draft follows the signing period; recent draft picks help with top recruits.</p>
+ <p><b>Careers.</b> Rival schools make visible moves on your recruits, and commitments to other schools can flip on signing day. The coaching carousel opens every offseason: each opening has a short list of candidates, and your reputation decides whether you're on it and how high. Express interest in up to three openings to move up their lists, then hear back. Job offers can be negotiated (salary and NIL money); your buyout makes schools a little less eager, and your own AD may counter. Strong assistants get hired away as head coaches and join your coaching tree. The NBA draft follows the signing period; recent draft picks help with top recruits.</p>
  <p><b>Calibration.</b> In the source data a team's adjusted margin carries over from one season to the next with a correlation of about 0.83. Player development, the transfer portal and a yearly fit-and-coaching shock keep the game near that, so programs rise and fall at a realistic pace.</p>
  <p><b>Positions and make-up.</b> Lineups fill the 1 through 5. A player one spot out of position costs a little; two or more costs real efficiency, so a balanced roster matters. Players carry mental attributes (team first, driven, big-game player, flair, selfish and others) that move chemistry, development, morale and clutch play. Recruits and transfers arrive with a goal, an expectation for their role and what motivates them; an unmet expectation shows up in morale and the portal.</p>
- <p><b>Your staff and your own growth.</b> Seven staff roles, from graduate assistant and video coordinator up to associate head coach, grow with your results; promote the young ones or lose them. Your own skills (recruiting, development, game management, motivation) grow with your winning percentage and year-over-year improvement. A coach with a big name can call a program about its job, and a national title brings elite programs to the door.</p>
+ <p><b>Your staff and your own growth.</b> Seven staff roles, from graduate assistant and video coordinator up to associate head coach, grow with your results; promote the young ones or lose them. Each season earns coach points: a base of two, plus your record, plus how it compared with what was expected, plus every round of March. Spend them on offense, defense, recruiting or development (each point adds 2 to a skill, 1 above 80); game management and motivation grow with experience. A coach with a big name can call a program about its job, and a national title brings elite programs to the door.</p>
  <p><b>Eligibility.</b> Starting in 2027-28, players get five seasons in five years.</p>
  <p><b>Your starting five.</b> On Team, Rotation you can put a player at each spot, 1 through 5. How much playing someone out of position costs depends on his skills for the new spot: a shooting guard who handles and passes like a point guard pays little at the 1, a tall wing who rebounds and protects the rim can slide to the 4. The engine uses the spots you set whenever those five are on the floor.</p>
  <p><b>Meetings and the promise book.</b> In the preseason and most of the regular season you can sit down with a player once: promise him a starting job or a bigger role, or tell him to earn it. A promise made mid-season is measured from that day on. The promise book on Team, Rotation lists this season's and next season's promises and flags any that can't all be kept: two starting jobs promised at one position, more starters than spots, or more minutes than a game (200) or a position group (40 a spot) holds. The same warnings show wherever you make a promise: departures, the portal and recruiting offers.</p>
  <p><b>The media and bracketology.</b> Four invented writers and analysts make preseason picks, each with their own lens: the numbers, big names, star power, or a beat writer's view from practice. They predict your record against your actual schedule, your conference finish and your NCAA seed, and the season review grades them. Each week's bracketology seed is recorded, and the chart on League, Bracket shows the ride through Selection Sunday.</p>
  <p><b>Trophies, milestones and alumni.</b> Program, History shows the banners (real Final Fours and titles from the data, then everything in your world) and your career milestones. Every drafted player gets an NBA career played out each summer: season lines, All-Star and All-NBA nods, contracts and titles. Program, Alumni follows the ones you coached, and their success feeds your NBA pitch to top recruits. Graduates whose goal is to coach, and some retired pros, ask to join your staff.</p>
- <p><b>Conferences coming apart, and back together.</b> Not in every career: in some offseasons the other power leagues go after the biggest names in the ACC or the Big East. It starts with reports; a year later one or two schools leave, or the league holds them. Once the departures start, more usually follow, and a league that gets too thin dissolves: the remaining power conferences absorb every member. If you're in it, you choose between the two leagues that want you most. Separately, the old Big East (the 2005-13 league) can reunite, with Syracuse, Pitt, Louisville, Notre Dame, West Virginia, Cincinnati, Rutgers and South Florida coming home; talks come first, and they can fall apart. A reunion is likeliest while the ACC is coming apart.</p>
+ <p><b>Conferences coming apart, and back together.</b> Not in every career: in some offseasons the other power leagues go after the biggest names in the ACC or the Big East. It starts with reports; a year later one or two schools leave, or the league holds them. Once the departures start, more usually follow, and a league that gets too thin dissolves: the remaining power conferences absorb every member. If you're in it, you choose between the two leagues that want you most. The conference changes stage each offseason lists every move: promotions, raids, breakups, reunions and backfills. Separately, the old Big East (the 2005-13 league) can reunite, with Syracuse, Pitt, Louisville, Notre Dame, West Virginia, Cincinnati, Rutgers and South Florida coming home; talks come first, and they can fall apart. A reunion is likeliest while the ACC is coming apart.</p>
  <p><b>Saves.</b> Your career is saved in this browser. Download a backup file from the Menu or the season review to keep it safe or move it to another device, and load it with Restore from a backup.</p>
- <p class="tiny muted">A fictional simulation. Team names and statistics come from public data; players, coaches and events are invented and are not claims about real people or programs. No logos or mascots are used.</p></div>`;
+ <p class="tiny muted">A fictional simulation. Team names and statistics come from public data; players, coaches and events are invented and are not claims about real people or programs. No logos or mascots are used: team badges are initials in school colors.</p></div>`;
 }
 
 // ---------- actions ----------
@@ -6552,15 +6860,13 @@ function act(a, k, k2, el) {
  if (a === "share") { openShare(k || "career"); return; }
  if (a === "sharecopy") { const txt = shareText(UI.shareKind); try { navigator.clipboard.writeText(txt).then(() => toast("Copied"), () => toast(txt)); } catch (e) { toast(txt); } return; }
  if (a === "sharesave") { const cv = UI.shareCv; if (!cv) return; getDownloads().then(dl => { if (!dl) { cv.toBlob(b => { try { const u = URL.createObjectURL(b), l = document.createElement("a"); l.href = u; l.download = `march-to-glory-${UI.shareKind}.png`; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); toast("Saved"); } catch (e) { toast("Couldn't save the image here."); } }, "image/png"); return; } cv.toBlob(b => dl.save({filename: `march-to-glory-${UI.shareKind}.png`, data: b}).then(() => toast("Saved"), e => { if (e && e.code !== "declined") toast("Couldn't save the image here."); })); }); return; }
- if (a === "chal") { UI.setup = {step: "chal", diff: "normal", arch: "tactician", name: ""}; render(); scrollTo({top: 0}); return; }
  // ---- setup ----
  if (G === null || !G.me) {
   const S = UI.setup;
   if (a === "smode") { S.mode = k; S.tid = undefined; S.offers = null; if (k !== "classic") S.year = undefined; render(); return; }
   if (a === "syear") { S.year = +k; render(); return; }
   if (a === "snext") { S.step++; render(); scrollTo({top: 0}); return; }
-  if (a === "sback") { if (S.step === 0 || S.step === "chal") UI.setup = null; else if (S.chal && S.step === 2) UI.setup = {step: "chal", diff: "normal", arch: "tactician", name: ""}; else S.step--; render(); return; }
-  if (a === "chalgo") { const c = buildChallenges().find(q => q.id === k), x = setupTeams("classic", c.y).find(q => q.n === c.team); UI.setup = {step: 2, mode: "classic", year: c.y, tid: x.id, chal: c.id, diff: "normal", arch: "tactician", name: S.name || ""}; render(); scrollTo({top: 0}); return; }
+  if (a === "sback") { if (S.step === 0) UI.setup = null; else S.step--; render(); return; }
   if (a === "scf") { S.cf = k; render(); return; }
   if (a === "steam") { S.tid = +k; render(); return; }
   if (a === "sarch") { S.arch = k; render(); return; }
@@ -6568,7 +6874,7 @@ function act(a, k, k2, el) {
   if (a === "sgo") {
    $("#main").innerHTML = `<section class="card"><h2 class="h-disp">Generating 5,400 players…</h2><p class="sub">Building the league</p><p class="small muted">Fitting every roster to its team's real numbers.</p></section>`;
    setTimeout(() => { try { const name = (S.name || "").trim() || "Coach " + pick(LN, Math.random);
-    newCareer({mode: S.mode, year: S.mode === "classic" ? S.year : 2027, tid: S.tid, diff: S.diff, arch: S.arch, name, seed: (Math.random() * 4294967296) >>> 0, chal: S.chal ? buildChallenges().find(q => q.id === S.chal) : null});
+    newCareer({mode: S.mode, year: S.mode === "classic" ? S.year : 2027, tid: S.tid, diff: S.diff, arch: S.arch, name, seed: (Math.random() * 4294967296) >>> 0});
     UI.setup = null; UI.tab = "home"; UI.sub = null; save(); render(); scrollTo({top: 0}); } catch (e) { console.error(e); toast("Something went wrong building the league."); } }, 40);
    return;
   }
@@ -6605,8 +6911,6 @@ function act(a, k, k2, el) {
  if (a === "meet") { const p = P(); if (holdMeeting(p, k2)) { save(); renderModal(); render(); toast(k2 === "earn" ? "Message delivered" : "Promise made"); } return; }
  if (a === "ppt") { const p = P(); p.ppt = p.ppt ? 0 : 1; save(); renderModal(); render(); return; }
  if (a === "case") { const r = respondCase(k); toast(r === "dismissed" ? "Case dismissed" : "Response filed"); save(); render(); return; }
- if (a === "pracf") { prac().f = k; save(); render(); return; }
- if (a === "praci") { prac().i = +k; save(); render(); return; }
  if (a === "lcat") { UI.lcat = k; render(); return; }
  if (a === "tscope") { UI.tscope = k; render(); return; }
  if (a === "scout") { openModal({k: "scout", id: +k}); return; }
@@ -6620,6 +6924,8 @@ function act(a, k, k2, el) {
  // ---- recruiting ----
  if (a === "board") { if (!G.rec.board.includes(+k)) G.rec.board.push(+k); save(); render(); toast("Added to your board"); return; }
  if (a === "unboard") { G.rec.board = G.rec.board.filter(x => x !== +k); save(); render(); return; }
+ if (a === "cpspend") { if (spendCoachPoint(k)) { save(); render(); toast(`${SKILLS[k]} ${sk(k)}`); } return; }
+ if (a === "autorec") { const r = autoRecruit(); if (!r.n) toast("Nothing to spend on: offer some uncommitted recruits first"); else { const top = Object.entries(r.by).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id, c]) => `${pShort(G.P[id])} ${c}`).join(", "); toast(`${r.n} call${r.n > 1 ? "s" : ""}: ${top}${Object.keys(r.by).length > 3 ? ", …" : ""}`); } save(); if (UI.modal) renderModal(); render(); return; }
  if (a === "ract") { const err = doRecruit(+k, k2); if (err) toast(err.replace(/^✓/, "")); else toast(RACT[k2].lbl + " done"); save(); if (UI.modal) renderModal(); render(); return; }
  if (a === "prospect") { openModal({k: "prospect", id: +k}); return; }
  if (a === "offer") { openModal({k: "offer", id: +k}); return; }
@@ -6634,12 +6940,18 @@ function act(a, k, k2, el) {
  if (a === "extAccept") { acceptExtension(); save(); render(); return; }
  if (a === "extPush") { pushExtension(); save(); render(); return; }
  if (a === "draftDone") { G.phase = "develop"; G.devlog = null; save(); render(); scrollTo({top: 0}); return; }
+ if (a === "carAll") { UI.carAll = true; render(); return; }
+ if (a === "carSel") { UI.carSel = +k; render(); if (innerWidth < 900) { const d = $("#cardet"); if (d && d.scrollIntoView) d.scrollIntoView({block: "start", behavior: "smooth"}); } return; }
+ if (a === "carTab") { UI.carTab = k; render(); return; }
+ if (a === "carInt") { const C = G.car; if (!C || C.heard) return; const i = C.exp.indexOf(+k); if (i >= 0) C.exp.splice(i, 1); else if (C.exp.length < C.lim) C.exp.push(+k); save(); render(); return; }
+ if (a === "carHear") { const got = carHear(); save(); render(); toast(got.length ? `Offer${got.length > 1 ? "s" : ""} from ${got.join(", ")}` : "No offers this time"); return; }
  if (a === "stay") { toRealign(); save(); render(); scrollTo({top: 0}); return; }
  if (a === "retire") { G.phase = "over"; hallUpdate(); save(); render(); return; }
  if (a === "invite") { G.realign.dec = G.realign.dec || {}; if (Object.values(G.realign.dec).includes("yes")) { toast("You've already accepted an invitation."); return; } acceptInvite(k); G.realign.dec[k] = "yes"; save(); render(); return; }
  if (a === "decline") { G.realign.dec = G.realign.dec || {}; G.realign.dec[k] = "no"; save(); render(); return; }
  if (a === "realignDone") { realignDone(); save(); render(); scrollTo({top: 0}); return; }
- if (a === "dpick") { const c = G.dep.choice[+k] || (G.dep.choice[+k] = {}); c.raise = +k2 || 0; save(); render(); return; }
+ if (a === "dpick") { const dc = G.dep.dchoice || (G.dep.dchoice = {}), c = dc[+k] || (dc[+k] = {}); c.raise = +k2 || 0; save(); render(); return; }
+ if (a === "draftDecDone") { resolveDraftDecisions(); save(); render(); scrollTo({top: 0}); return; }
  if (a === "rpick") { const c = G.dep.choice[+k] || (G.dep.choice[+k] = {}); if (k2 === "raise") { const p = P(); c.raise = c.raise ? 0 : Math.max(0, Math.round((marketValue(p) * 0.95 - (p.pay || 0)) / 1000) * 1000); } else c.promise = c.promise ? 0 : 1; save(); render(); return; }
  if (a === "depDone") { resolveDepartures(); save(); render(); scrollTo({top: 0}); return; }
  if (a === "pf") { UI.pf = +k; render(); return; }
@@ -6650,11 +6962,10 @@ function act(a, k, k2, el) {
  if (a === "release") { const p = P(), t = T(G.me.tid); removeFromTeam(p, t); delete G.P[p.id]; closeModal(); save(); render(); toast(`${pName(p)} released`); return; }
  if (a === "toDevelop") { if (T(G.me.tid).ros.length > rosterLimit(G.year + 1)) { toast(`Release players first: the limit is ${rosterLimit(G.year + 1)}.`); return; } runDraft(); G.phase = "draft"; save(); render(); scrollTo({top: 0}); return; }
  if (a === "develop") { develop(); newAcademicYear(); save(); render(); scrollTo({top: 0}); return; }
- if (a === "toBudget") { toBudget(); advanceProject(); save(); render(); scrollTo({top: 0}); return; }
+ if (a === "toBudget") { toBudget(); save(); render(); scrollTo({top: 0}); return; }
  if (a === "fin") { G.fin[k] = +k2; G.fin.recb = [0.2, 0.45, 0.7, 0.95][G.fin.rec]; save(); render(); return; }
  if (a === "askpool") { const t = T(G.me.tid); if (R() < poolAskOdds()) { const add = Math.round(t.pool * 0.15 / 1e4) * 1e4; t.pool += add; G.fin.asked = `Approved: +${money(add)}.`; } else { G.me.sec = clamp(G.me.sec - 2, 0, 100); G.fin.asked = "Turned down. The AD wasn't pleased. You can ask again next summer."; } G.fin.askedY = G.year; save(); render(); return; }
  if (a === "hire") { const c = G.staffPool[+k]; if (!c) return; G.staff[c.role] = c; G.staffPool.splice(+k, 1); if (c.alum) { G.alumStaff = (G.alumStaff || []).filter(x => x.n !== c.n); addNews(`${c.n} joins your staff as ${STAFF_ROLES[c.role].toLowerCase()}. He played for ${c.alum.played}.`, ""); } save(); render(); toast(`${c.n} hired`); return; }
- if (a === "project") { const p = PROJECTS.find(x => x.k === k), c = p.cost[confTier(T(G.me.tid).conf)]; G.fin.project = {k, pay: Math.round(c * 0.25 / p.yrs / 1e4) * 1e4, left: p.yrs}; save(); render(); return; }
  if (a === "lobby") { const c = [0, 250000, 120000, 60000, 30000][confTier(T(G.me.tid).conf)]; G.me.lobby = (G.me.lobby || 0) + 6; G.fin.evOps = (G.fin.evOps || 0) + c; toast("Your AD made some calls"); save(); render(); return; }
  if (a === "toSchedule") { toSchedule(); save(); render(); scrollTo({top: 0}); return; }
  if (a === "spick") { if ((G.ncOffers.rounds[k] || [])[0] && G.ncOffers.rounds[k][0].lock) return; G.ncOffers.pick[k] = +k2; save(); render(); return; }
@@ -6662,7 +6973,6 @@ function act(a, k, k2, el) {
  if (a === "schedDone") { commitSchedule(); toSummer(); save(); render(); scrollTo({top: 0}); return; }
  if (a === "summer") { summerStep(); save(); render(); scrollTo({top: 0}); return; }
 }
-function advanceProject() { const f = G.fin; if (!f.project) return; f.project.left--; if (f.project.left <= 0) { const p = PROJECTS.find(x => x.k === f.project.k), t = T(G.me.tid); t.fac = clamp(t.fac + p.fac, 5, 99); t.fans = clamp(t.fans + (p.fans || 0), 5, 99); if (p.cap) t.cap = Math.round(t.cap * (1 + p.cap) / 100) * 100; addNews(`The ${p.lbl.toLowerCase()} is finished.`, "big"); f.project = null; } }
 function simWeek() {
  const w0 = G.wk; let n = 0;
  while (G.phase === "season" && G.wk === w0 && !G.ev && n++ < 12) { const g = pend() || advanceToMyGame(); if (g) simMine(g); else break; }
