@@ -1468,9 +1468,9 @@ function applyStrat(F, s, g, team) {
 // A side holds per-game state for one team.
 function makeSide(team, strat, plan) {
  plan = plan || teamPlan(team);
- const ps = team.ros.map(id => G.P[id]).filter(p => healthy(p) && (plan.min[p.id] || 0) > 0);
+ const ps = team.ros.map(id => G.P[id]).filter(p => healthy(p) && !p.dtdG && (plan.min[p.id] || 0) > 0);
  // keep a couple of emergency bench options
- const extra = team.ros.map(id => G.P[id]).filter(p => healthy(p) && !ps.includes(p)).slice(0, 3);
+ const extra = team.ros.map(id => G.P[id]).filter(p => healthy(p) && !p.dtdG && !ps.includes(p)).slice(0, 3);
  const all = ps.concat(extra);
  const n = all.length;
  strat = strat || stratOf(team);
@@ -1996,6 +1996,7 @@ function finishGame(g, gs) {
  h.stk = hw ? Math.max(1, (h.stk || 0) + 1) : Math.min(-1, (h.stk || 0) - 1); a.stk = !hw ? Math.max(1, (a.stk || 0) + 1) : Math.min(-1, (a.stk || 0) - 1);
  const mine = isMe(g.h) || isMe(g.a);
  if (mine) g.box = [];
+ for (const t of [h, a]) if (t) for (const id of t.ros) { const p = G.P[id]; if (p && p.dtd) { p.dtd = 0; p.dtdG = 0; } } // game-time decisions are made
  gs.s.forEach((sd, si) => {
   const keepShots = gs.track && sd.sz && sd.team.id === (G.me ? G.me.tid : -1);
   sd.ps.forEach((p, i) => {
@@ -2004,19 +2005,61 @@ function finishGame(g, gs) {
    if (!p.s) p.s = emptyStats();
    if (sec > 0) { p.s[0]++; if (sd.start.includes(p.id)) p.s[1]++; p.s[2] += sec / 60; for (let k = 3; k < 17; k++) p.s[k] += b[k]; }
    if (mine) g.box.push([si, p.id, Math.round(sec / 60), ...Array.from(b).slice(3)]);
-   if (sec > 60 && R() < injuryRisk(p, sd.team)) injure(p, sd.team);
+   if ((!gs.injLive || gs.injRest) && sec > 60 && R() < injuryRisk(p, sd.team, sec * (gs.injLive ? gs.injRest : 1))) injure(p, sd.team); // a coached game rolls its injuries as it's played
   });
  });
  if (!g.neu && g.a >= 0) { h.home++; }
  if (!isSide(g)) addTeamTotals(gs);
  if (mine) afterMyGame(g, gs);
 }
-function injuryRisk(p, t) { let r = 0.0032 * traitInj(p); if (isMe(t.id) && G.fin) r *= [1.15, 1, 0.8][G.fin.med] * (G.fin.charter ? 1 : 1.08) * practiceInjuryMult(); if (p.r[12] < 45) r *= 1.2; return r; }
-const INJ = [["sprained ankle", 1, 2], ["hamstring strain", 1, 3], ["concussion protocol", 1, 2], ["knee sprain", 2, 5], ["broken hand", 4, 7], ["stress fracture", 5, 9], ["torn ACL", 30, 30]];
-function injure(p, t) {
- const k = wpick([0, 1, 2, 3, 4, 5, 6], [40, 20, 10, 14, 7, 6, 3]); const [nm, a, b] = INJ[k];
- p.inj = ri(a, b); p.injn = nm; if (p.inj >= 30) p.ise = 1;
- if (isMe(t.id)) addNews(`${pName(p)} (${POS[p.pos]}) is out with a ${nm}: ${p.inj >= 30 ? "out for the season" : "about " + p.inj + " week" + (p.inj > 1 ? "s" : "")}.`, "inj");
+// ---------- injuries ----------
+// About five injuries per team per season between games and practice. Most are minor: a day-to-day knock makes him a
+// game-time decision for the next game; others cost weeks; a few end the season. Risk grows with minutes, a fragile
+// make-up, poor conditioning and the weeks right after a return; good sports medicine lowers it and speeds healing.
+const INJ = [["sore knee", 0, 0, 16], ["bruised hip", 0, 0, 10], ["back spasms", 0, 1, 8], ["sprained ankle", 1, 2, 22], ["hamstring strain", 1, 3, 12], ["concussion protocol", 1, 2, 7],
+ ["groin strain", 1, 3, 6], ["knee sprain", 2, 5, 7], ["broken hand", 4, 7, 4], ["stress fracture", 5, 9, 3], ["torn meniscus", 4, 8, 2], ["torn ACL", 30, 30, 1.5], ["torn Achilles", 30, 30, 0.6]];
+function medK(t) { return isMe(t.id) && G.fin ? [1.15, 1, 0.8][G.fin.med] * (G.fin.charter ? 1 : 1.08) * practiceInjuryMult() : 1; }
+function injuryRisk(p, t, sec) { let r = 0.02 * ((sec || 1800) / 1800) * traitInj(p) * medK(t); if (p.r[12] < 45) r *= 1.2; if (p.rinj > 0) r *= 1.8; return r; }
+function injure(p, t, where) {
+ const k = wpick(INJ.map((x, i) => i), INJ.map(x => x[3])); const [nm, a, b] = INJ[k], w = ri(a, b);
+ p.injn = nm; p.injw = w;
+ if (isMe(t.id)) { G.injLog = (G.injLog || []).concat([{id: p.id, n: pName(p), nm, w, y: G.year, wk: G.wk, where: where || "game"}]).slice(-150); }
+ if (w === 0) { // day to day: a game-time decision next time out
+  p.dtd = 1; p.dtdG = R() < 0.5 ? 1 : 0;
+  if (isMe(t.id)) addNews(`${pName(p)} (${POS[p.pos]}) has a ${nm}${where === "practice" ? " from practice" : ""}. He's day to day: a game-time decision for the next game.`, "inj");
+  return;
+ }
+ p.inj = Math.max(p.inj || 0, w); p.dtd = 0; p.dtdG = 0; if (p.inj >= 30) p.ise = 1;
+ if (isMe(t.id)) addNews(`${pName(p)} (${POS[p.pos]}) is out with a ${nm}${where === "practice" ? " suffered in practice" : ""}: ${p.inj >= 30 ? "out for the season" : "about " + p.inj + " week" + (p.inj > 1 ? "s" : "")}.`, "inj");
+}
+// once a week: healing, returns, practice knocks
+function injuryWeek() {
+ const meId = G.me.tid, back = [];
+ for (const t of G.teams) {
+  const mk = medK(t), mine = t.id === meId;
+  for (const id of t.ros) {
+   const p = G.P[id]; if (!p) continue;
+   if (p.rinj > 0) p.rinj--;
+   if (p.dtd) { p.dtd = 0; p.dtdG = 0; }
+   if (p.inj > 0) {
+    p.inj -= 1 + (mine && G.fin && G.fin.med === 2 && p.inj > 1 && R() < 0.2 ? 1 : 0); // top sports medicine sometimes gets him back early
+    if (p.inj <= 0) { p.inj = 0; p.rinj = 3; if (mine && (p.injw || 0) >= 1 && p.injw < 30) back.push(pShort(p)); }
+   } else if (!p.sus && R() < 0.0025 * traitInj(p) * mk) injure(p, t, "practice");
+  }
+ }
+ if (back.length) addNews(`Back from injury: ${back.join(", ")}.`, "inj");
+}
+// a status line for any player who isn't fully healthy
+function injTag(p) {
+ if (!p) return "";
+ if (p.inj > 0) return `<span class="pill bad" title="${esc(p.injn || "Injured")}">${p.inj >= 30 || p.ise && p.inj > 12 ? "Out for season" : `Out ${p.inj} wk${p.inj > 1 ? "s" : ""}`}</span>`;
+ if (p.dtd) return `<span class="pill a" title="${esc(p.injn || "Day to day")}">Questionable</span>`;
+ return "";
+}
+function injLine(p) { return p.inj > 0 ? `${p.injn || "injury"}, ${p.inj >= 30 ? "out for the season" : `back around ${weekDate(Math.min(NWEEKS, G.wk + p.inj))}`}` : p.dtd ? `${p.injn || "a knock"}, game-time decision` : ""; }
+function injuryReport(t) {
+ const L = t.ros.map(id => G.P[id]).filter(p => p && (p.inj > 0 || p.dtd)).sort((a, b) => b.inj - a.inj);
+ return L;
 }
 // ---------- standings and ratings ----------
 function d1Games(tid) { return G.sched.filter(g => g.done && g.a >= 0 && (g.h === tid || g.a === tid)); }
@@ -2316,6 +2359,7 @@ function recruitScore(p, tid) {
  if (mine && p.ppt) s += p.pref.pt * 28 * trustK();
  if (mine && p.neg) s -= Math.min(8, p.neg * 2);
  if (mine && pbFits(p)) s += 3; // he likes how you play
+ if (mine && p.lt !== undefined && G.rc && G.rc.rw - p.lt <= 1) s += 3; // you were the last school in his living room
  return s;
 }
 // a full class (three over the limit) takes no more commitments; cached because every prospect asks every week
@@ -2349,14 +2393,24 @@ function recruitWeek(dead, boost) {
   if (p.cm < 0 && rc.rw >= p.dw) {
    const od = commitOdds(p), ids = Object.keys(od).map(Number); if (!ids.length) continue;
    const pickT = wpick(ids, ids.map(i => od[i])); commit(p, pickT);
-  } else if (p.cm >= 0 && !mineC && R() < 0.035) { // soft verbal elsewhere: may flip if someone is clearly ahead
-   const cur = recruitScore(p, p.cm), od = Object.keys(p.int).map(Number).concat(p.off > 0 ? [G.me.tid] : []);
-   let best = -1, bs = cur + 8; for (const tid of od) { if (tid === p.cm || T(tid).ncm >= T(tid).ccap || (isMe(tid) && !myRoom(p))) continue; const s = recruitScore(p, tid); if (s > bs) { bs = s; best = tid; } }
-   if (best >= 0) commit(p, best);
+  } else if (p.cm >= 0 && !mineC) {
+   const push = latePush(p);
+   if (push && p.off > 0 && myRoom(p) && T(G.me.tid).ncm < T(G.me.tid).ccap) { // you're working on a kid committed elsewhere
+    const gap = recruitScore(p, G.me.tid) - recruitScore(p, p.cm);
+    if (R() < Math.min(0.15, 0.02 + 0.012 * push) * flipK(gap)) { const from = p.cm; commit(p, G.me.tid); logR(p, G.me.tid, `flipped from ${T(from).n}`); }
+   } else if (R() < 0.035) { // soft verbal elsewhere: may flip if someone is clearly ahead
+    const cur = recruitScore(p, p.cm), od = Object.keys(p.int).map(Number).concat(p.off > 0 ? [G.me.tid] : []);
+    let best = -1, bs = cur + 8; for (const tid of od) { if (tid === p.cm || T(tid).ncm >= T(tid).ccap || (isMe(tid) && !myRoom(p))) continue; const s = recruitScore(p, tid); if (s > bs) { bs = s; best = tid; } }
+    if (best >= 0) commit(p, best);
+   }
   }
  }
  if (rc.rw === ES_WEEK) signingDay(false);
 }
+// how hard you've worked on him this week (each call or visit counts; an official visit counts three)
+function latePush(p) { const tw = G.rec && G.rec.tw && G.rec.tw[p.id]; if (!tw) return 0; return (tw.call || 0) + (tw.asst || 0) * 1.5 + (tw.hc || 0) * 2.5 + (tw.ov || 0) * 3; }
+// a flip is likelier the closer you are in his eyes; being a little behind still leaves a chance
+function flipK(gap) { return 1 / (1 + Math.exp(-(gap + 2) / 3)); }
 function flipCandidate(p) {
  const cur = recruitScore(p, p.cm), ids = Object.keys(p.int).map(Number).concat(p.off > 0 ? [G.me.tid] : []);
  let best = -1, bs = cur + 3; for (const tid of ids) { if (tid === p.cm || T(tid).ncm >= T(tid).ccap || (isMe(tid) && !myRoom(p))) continue; const s = recruitScore(p, tid); if (s > bs) { bs = s; best = tid; } }
@@ -2382,6 +2436,8 @@ function signingDay(final) {
  for (const id of rc.list) {
   const p = G.P[id]; if (!p || p.sg) continue;
   if (p.cm < 0 && final) { const od = commitOdds(p), ids = Object.keys(od).map(Number); if (ids.length) commit(p, wpick(ids, ids.map(i => od[i]))); if (p.cm >= 0 && !isMe(p.cm) && (p.off > 0 || (G.rec && G.rec.board.includes(p.id)))) G.springLost.push([p.id, p.cm]); }
+  else if (p.cm >= 0 && !isMe(p.cm) && p.off > 0 && p.lt !== undefined && rc.rw - p.lt <= 2 && myRoom(p) && R() < 0.25 * flipK(recruitScore(p, G.me.tid) - recruitScore(p, p.cm))) { // a late push pays off on signing day
+   const from = p.cm; commit(p, G.me.tid); G.flips.push([p.id, from, G.me.tid]); addNews(`Signing-day flip: ${p.stars}-star ${pName(p)} flipped from ${T(from).n} to ${T(G.me.tid).n}.`, "rec"); }
   else if (p.cm >= 0 && !isMe(p.cm) && p.stars >= 3 && R() < 0.4) { const alt = flipCandidate(p); if (alt >= 0) { const from = p.cm; commit(p, alt); if (isMe(from) || isMe(alt) || p.stars >= 4) G.flips.push([p.id, from, alt]); if (isMe(from) || isMe(alt)) addNews(`Signing-day flip: ${p.stars}-star ${pName(p)} flipped from ${T(from).n} to ${T(alt).n}.`, isMe(alt) ? "rec" : "bad"); } }
   if (p.cm >= 0) { p.sg = 1; if (isMe(p.cm)) mine.push(p); }
  }
@@ -2401,6 +2457,20 @@ const RACT = {
  ov: {lbl: "Official visit", c: 0, e: 15, cash: 1},
  neg: {lbl: "Negative recruit", c: 8},
 };
+// What one action adds to a prospect's interest in you. Interest is harder to add the more he already has; repeat
+// calls in the same week fade; a second assistant visit in a week counts half; a head-coach visit lands harder with
+// a recruit who cares about the head coach; an official visit is worth more with better facilities.
+const CALL_FADE = [1, 0.65, 0.4, 0.25, 0.15];
+function recTouch(p) { return (G.rec.tw && G.rec.tw[p.id]) || {}; }
+function recEff(p, act) {
+ const a = RACT[act]; if (!a || !a.e) return 0;
+ const tw = recTouch(p); let e = a.e / (1 + p.ue / 45);
+ if (act === "call") e *= CALL_FADE[Math.min(4, tw.call || 0)];
+ if (act === "asst") e *= tw.asst ? 0.5 : 1;
+ if (act === "hc") e *= 0.8 + (p.pref ? p.pref.coach || 0.11 : 0.11) * 2.5;
+ if (act === "ov") e *= 0.6 + T(G.me.tid).fac / 120;
+ return e;
+}
 function topRival(p) { let best = -1, bs = -1e9; for (const k in p.int) { const tid = +k; if (isMe(tid)) continue; const s = recruitScore(p, tid); if (s > bs) { bs = s; best = tid; } } return best; }
 function logR(p, tid, txt) { p.lg = (p.lg || []).concat([[G.rc.rw, tid, txt]]).slice(-6); }
 function battleWeek(p) { // the top rival schools on a prospect you're chasing make visible moves
@@ -2429,6 +2499,7 @@ function doRecruit(id, act) {
  const p = G.P[id], a = RACT[act], R2 = G.rec; if (!p || p.sg) return "He has signed already.";
  if (a.c > R2.rp) return "Not enough recruiting points this week.";
  if (act === "hc" && (R2.hc || 0) >= 2) return "Only two head-coach visits per week.";
+ if (act === "hc" && recTouch(p).hc) return "You already visited him this week.";
  if (act === "ov") { if (p.ov) return "He already took his official visit."; if ((R2.ov || 0) >= 2) return "Two official visits per week max."; if (G.fin) G.fin.spentRec = (G.fin.spentRec || 0) + ovCost(); p.ov = 1; R2.ov = (R2.ov || 0) + 1; }
  R2.rp -= a.c;
  if (act === "scout") { p.sc = 2; return ""; }
@@ -2436,25 +2507,36 @@ function doRecruit(id, act) {
   if (R() < 0.6) { p.int[lead] = Math.max(0, p.int[lead] - 6); logR(p, -1, `you raised doubts about ${T(lead).n}`); return "✓It worked: he has doubts about " + T(lead).n + "."; }
   p.ue = Math.max(0, p.ue - 4); G.me.rep = clamp(G.me.rep - 1, 5, 99); logR(p, -1, "he didn't like you knocking another school"); return "It backfired: he didn't like you knocking another school."; }
  if (act === "hc") R2.hc = (R2.hc || 0) + 1;
- const dim = 1 / (1 + p.ue / 45);
- p.ue += a.e * dim * (act === "ov" ? (0.6 + T(G.me.tid).fac / 120) : 1);
+ p.ue += recEff(p, act); if (G.rc) p.lt = G.rc.rw;
+ const tw = (R2.tw || (R2.tw = {}))[id] || (R2.tw[id] = {}); tw[act] = (tw[act] || 0) + 1;
  if (!R2.board.includes(id)) R2.board.push(id);
  return "";
 }
+// Spend the rest of the week's points where they do the most good per point: calls, assistant visits, head-coach
+// visits and, for a top target on the fence, an official visit if the budget has room.
 function autoRecruit() {
- const R2 = G.rec, c = RACT.call.c, done = {}; if (!G.rc || R2.rp < c) return {n: 0, by: done};
+ const R2 = G.rec, done = {}, me = T(G.me.tid); if (!G.rc || R2.rp < RACT.call.c) return {n: 0, by: done, acts: {}};
  const cands = [...new Set(R2.board.concat(G.rc.list.filter(id => { const p = G.P[id]; return p && p.off > 0; })))].map(id => G.P[id]).filter(p => p && !p.sg && p.cm < 0 && p.off > 0 && myRoom(p));
- if (!cands.length) return {n: 0, by: done};
+ if (!cands.length) return {n: 0, by: done, acts: {}};
  const val = p => [0, 0, 1, 2.2, 4.5, 8][p.stars] * (fillsNeed(p) ? 1.25 : 1) * (G.rc.rw >= p.dw - 2 ? 1.25 : 1) * (p.dw === 99 ? 0.85 : 1);
  const odds = (p, ue) => { const o = p.ue; p.ue = ue; const v = commitOdds(p)[G.me.tid] || 0; p.ue = o; return v; };
- let n = 0;
- while (R2.rp >= c && n < 200) {
-  let best = null, bg = 1e-4;
-  for (const p of cands) { const add = RACT.call.e / (1 + p.ue / 45), g = val(p) * (odds(p, p.ue + add) - odds(p, p.ue)); if (g > bg) { bg = g; best = p; } }
-  if (!best || doRecruit(best.id, "call")) break;
-  done[best.id] = (done[best.id] || 0) + 1; n++;
+ const ovOk = () => (R2.ov || 0) < 2 && (!G.fin || opsTotal(G.fin, me) + ovCost() <= me.ops);
+ let n = 0; const acts = {};
+ while (R2.rp >= RACT.call.c && n < 200) {
+  let best = null, bs = 1e-5;
+  for (const p of cands) {
+   const now = odds(p, p.ue), v = val(p);
+   for (const k of ["call", "asst", "hc", "ov"]) {
+    const a = RACT[k];
+    if (a.c > R2.rp || (k === "hc" && ((R2.hc || 0) >= 2 || recTouch(p).hc)) || (k === "ov" && (p.ov || !ovOk() || p.stars < 3))) continue;
+    const g = v * (odds(p, p.ue + recEff(p, k)) - now), cost = k === "ov" ? 6 : a.c; // an official visit costs money, not points
+    if (g / cost > bs) { bs = g / cost; best = [p, k]; }
+   }
+  }
+  if (!best || doRecruit(best[0].id, best[1])) break;
+  done[best[0].id] = (done[best[0].id] || 0) + 1; acts[best[1]] = (acts[best[1]] || 0) + 1; n++;
  }
- return {n, by: done};
+ return {n, by: done, acts};
 }
 function myClassCount() { return G.rc ? G.rc.list.filter(id => G.P[id] && G.P[id].cm === G.me.tid).length : 0; }
 // From the portal until signing day the roster has already turned over: departures are gone, class years have
@@ -3336,7 +3418,7 @@ const EVENTS = [
    {l: "Give him space", p: 0.4, ok: {frmor: 5}, bad: {frmor: -15}}]},
  {k: "collective", w: c => G.wk >= 4 ? 0.6 : 0, t: "The collective is running low",
   txt: c => `Your NIL collective's director says donations are down and next year's commitments are at risk.`,
-  o: [{l: "Do a donor tour", d: "Half your recruiting time next week.", p: 0.8, ok: c => ({pool: M$(c, 500000), rpHalf: 1}), bad: {rpHalf: 1}},
+  o: [{l: "Do a donor tour", d: c => deadWeek(G.wk + 1) ? "Costs half your recruiting time in the first week contact reopens after the dead period." : "Half your recruiting time next week.", p: 0.8, ok: c => ({pool: M$(c, 500000), rpHalf: 1}), bad: {rpHalf: 1}},
    {l: "Ask the AD for an advance", p: 0.6, ok: c => ({pool: M$(c, 300000), sec: -2}), bad: {sec: -4}},
    {l: "Ride it out", p: 0.5, ok: {}, bad: c => ({pool: -M$(c, 400000)})}]},
  {k: "arena", w: c => G.wk >= 3 && G.wk <= 12 ? 0.35 : 0, t: "Arena renovation vote",
@@ -3701,6 +3783,7 @@ function acceptExtension() { const e = G.review && G.review.ext; if (!e || e.don
 function poachStaff(open) {
  G.poach = [];
  for (const role in G.staff) {
+  if (role !== "assoc") continue; // head-coaching jobs go to associate head coaches, not position or specialist assistants
   const s = G.staff[role]; if (s.r < 68) continue;
   const fit = open.filter(id => confTier(T(id).conf) >= (s.r >= 85 ? 1 : 2) && !G.poach.some(x => x.tid === id)); if (!fit.length) continue;
   if (R() < 0.25 + (s.r - 68) / 60) { const tid = pick(fit); G.poach.push({role, tid, n: s.n, r: s.r, dec: null}); }
@@ -4251,6 +4334,7 @@ function scoutReport(oppId) {
   ${top.length ? `<div><h2 class="ttl">Players to watch</h2><div class="small">${top.map(p => `<b>${esc(pShort(p))}</b> ${POS[p.pos]} ${rt(ovr(p))}${p.s && p.s[0] ? `, ${f1(p.s[3] / p.s[0])} pts, ${f1((p.s[10] + p.s[11]) / p.s[0])} reb` : ""}`).join("<br>")}</div></div>` : ""}
   ${km ? `<div class="card flat"><h2 class="ttl">Key matchup</h2><div class="small"><b>${esc(pShort(km.theirs))}</b> (${POS[km.theirs.pos]}, scoring ${km.off}) vs your <b>${esc(pShort(km.mine))}</b> (${km.big ? "interior" : "perimeter"} D ${km.def}). <span class="${km.edge > 4 ? "bad" : km.edge < -4 ? "good" : "muted"}">${km.edge > 4 ? "Edge: them. Consider taking him away." : km.edge < -4 ? "Edge: you." : "Even."}</span></div></div>` : ""}
   ${last.length ? `<div class="small muted">Last ${last.length}: ${last.map(g => { const w = g.h === oppId ? g.hs > g.as : g.as > g.hs; return (w ? "W" : "L") + " " + esc(abbr(T(g.h === oppId ? g.a : g.h).n)); }).join(", ")}</div>` : ""}
+  ${injuryReport(o).length ? `<div class="small"><b>Injury report:</b> ${injuryReport(o).map(p => `${esc(pShort(p))} (${POS[p.pos]}, ${esc(injLine(p))})`).join("; ")}</div>` : ""}
   ${tac >= 70 ? `<div class="small"><b>Tendency</b> (from your tactics assistant): when they trail at the half, they ${predictedAdjust(o)}.</div>` : `<div class="small muted">A tactics assistant rated 70+ would also pick up their halftime tendencies.</div>`}</section>`;
 }
 
@@ -4469,7 +4553,8 @@ function promote(fromRole, toRole) {
 function staffDepartures() {
  if (!G.staff) return;
  const t = T(G.me.tid), tier = confTier(t.conf);
- for (const role in G.staff) { const s = G.staff[role]; if (s.offer) { addNews(`${s.n} left to become an assistant elsewhere.`, ""); G.staff[role] = staffMember(role, tier, Math.max(30, s.r - 14)); } }
+ G.staffLeft = [];
+ for (const role in G.staff) { const s = G.staff[role]; if (s.offer) { addNews(`${s.n} left to become an assistant elsewhere.`, ""); G.staff[role] = staffMember(role, tier, Math.max(30, s.r - 14)); G.staffLeft.push({n: s.n, role, r: s.r, repl: G.staff[role].n, rr: G.staff[role].r}); } }
 }
 
 // ---------- the job market for a coach with a name ----------
@@ -4649,9 +4734,10 @@ function endRound() {
 function weekEnd() {
  if (coachMode()) autoBoardWeek(); // Coach mode: the staff works the phones
  repairWorld(); peWeek(); computeRatings(); updatePoll(); if (G.wk >= 1) bkRecord(G.wk + 1); checkMilestones();
- for (const id in G.P) { const p = G.P[id]; if (p.tid >= 0 && p.inj > 0) p.inj--; }
+ injuryWeek();
  const dead = deadWeek(G.wk); practiceWeek(); moraleWeek(); recruitWeek(dead, dead ? 1 : OPEN_BOOST); maybeOpenCase(); G.learn = Math.max(0, (G.learn || 0) - 0.12);
- G.rec.rp = deadWeek(G.wk + 1) ? 0 : Math.round(rpPerWeek() * OPEN_BOOST * (G.rec.half ? 0.5 : 1)); G.rec.half = 0; G.rec.hc = 0; G.rec.ov = 0;
+ // a donor tour taken during the dead period costs recruiting time in the first week contact reopens
+ G.rec.rp = deadWeek(G.wk + 1) ? 0 : Math.round(rpPerWeek() * OPEN_BOOST * (G.rec.half ? 0.5 : 1)); if (!deadWeek(G.wk + 1)) G.rec.half = 0; G.rec.hc = 0; G.rec.ov = 0; G.rec.tw = {};
  if (G.wk + 1 === DEAD_WEEKS[0]) addNews("Recruiting dead period: no calls or visits until the last four weeks of the regular season. Recruits can still commit.", "rec");
  if (G.wk + 1 === DEAD_WEEKS[1] + 1) addNews("The dead period is over: recruiting contact reopens for the stretch run.", "rec");
  rulesWeek(); G.wk++;
@@ -4828,7 +4914,7 @@ function toDevelop() { develop(); newAcademicYear(); G.phase = "develop"; }
 function toBudget() { staffDepartures(); G.phase = "budget"; const t = T(G.me.tid); programMoney(t); t.pool = Math.round(t.pool * (1 + clamp(((G.me.seasons.slice(-1)[0] || {}).w - 16) / 60, -0.1, 0.25)) * (G.me.poolBonus || 1) / 1e4) * 1e4; G.fin.spentRec = 0; G.fin.asked = ""; G.fin.askedY = 0; G.fin.evOps = G.fin.fine || 0; G.fin.fine = 0; G.fin.gate = 0; G.fin.att = 0; G.fin.hg = 0; G.fin.guar = 0; G.fin.guarPaid = 0; G.fin.tfeeRev = 0; G.fin.buyIn = 0; G.fin.buyOut = 0; G.staffPool = Object.keys(STAFF_ROLES).flatMap(r => [0, 1].map(k => staffMember(r, confTier(t.conf), 40 + t.pres * 0.35 + k * 7 - 4 - (r === "ga" ? 22 : r === "video" ? 14 : r === "ops" ? 8 : r === "assoc" ? -4 : 0)))); G.staffPool = alumCandidates(confTier(t.conf)).concat(G.staffPool); if (G.fin.exitFee) { G.fin.evOps = G.fin.exitFee; G.fin.exitFee = 0; } }
 function toSchedule() { G.phase = "schedule"; G.ncOffers = scheduleOffers(); G.userNC = []; G.mteChoice = undefined; }
 function toSummer() { proRulings(); G.phase = "summer"; genClass(0); G.summerLeft = 3; G.rec.rp = rpPerWeek(); }
-function summerStep() { recruitWeek(); G.summerLeft--; G.rec.rp = rpPerWeek(); G.rec.hc = 0; G.rec.ov = 0; if (G.summerLeft <= 0) { startSeason(); setGoal(); mediaPicks(); G.phase = "preseason"; addNews(`${seasonLbl(G.year)} begins. The AD's goal: ${G.goal.lbl.charAt(0).toLowerCase() + G.goal.lbl.slice(1)}.`, "big"); } }
+function summerStep() { recruitWeek(); G.summerLeft--; G.rec.rp = rpPerWeek(); G.rec.hc = 0; G.rec.ov = 0; G.rec.tw = {}; if (G.summerLeft <= 0) { startSeason(); setGoal(); mediaPicks(); G.phase = "preseason"; addNews(`${seasonLbl(G.year)} begins. The AD's goal: ${G.goal.lbl.charAt(0).toLowerCase() + G.goal.lbl.slice(1)}.`, "big"); } }
 // ---------- non-conference scheduling ----------
 function scheduleOffers() {
  const me = T(G.me.tid), lv = teamLevel(me), tier = confTier(me.conf);
@@ -5014,7 +5100,7 @@ function autoBoardWeek() {
 // ===== The offseason board =====
 // One checklist for the offseason. Stages that need nothing from you run on their own and leave a one-line note;
 // in Coach mode the staff also handles the business stages.
-const OFF_STAGES = [["review", "Season review"], ["jobs", "Coaching carousel"], ["realign", "Conference changes"], ["draftdec", "NBA draft decisions"], ["departures", "Transfer decisions"], ["portal", "Transfer portal"], ["signing", "Spring signing day"], ["draft", "NBA draft night"], ["develop", "Summer workouts"], ["budget", "Budget"], ["schedule", "Non-conference schedule"], ["summer", "Summer recruiting"]];
+const OFF_STAGES = [["review", "Season review"], ["jobs", "Coaching carousel"], ["realign", "Conference changes"], ["draftdec", "NBA draft decisions"], ["departures", "Transfer decisions"], ["portal", "Transfer portal"], ["signing", "Spring signing day"], ["draft", "NBA draft night"], ["develop", "Summer workouts"], ["budget", "Budget and staff"], ["schedule", "Non-conference schedule"], ["summer", "Summer recruiting"]];
 const STAFF_STAGES = ["draftdec", "departures", "portal", "develop", "budget", "schedule", "summer"];
 function offInit() { if (!G.off || !G.off.log) G.off = {y: G.year, log: {}, cur: G.phase}; return G.off; }
 // a school well below your program's level isn't a real option unless you've been fired
@@ -5046,7 +5132,7 @@ function offAuto(P) {
   const n = (G.signedLog || []).length; runDraft(); G.phase = "draft"; return `${n} freshm${n === 1 ? "an" : "en"} signed${rel.length ? `; released ${rel.join(", ")} to get to the limit` : ""}.`; }
  if (P === "draft") { const mine = G.draft && G.draft.y === G.year ? G.draft.picks.filter(x => x.mine) : []; G.phase = "develop"; G.devlog = null; return mine.length ? `Draft night: ${mine.map(x => `${x.n} (pick ${x.pk})`).join(", ")}.` : "Draft night: none of your players were picked."; }
  if (P === "develop") { develop(); newAcademicYear(); const L = G.devlog || [], up = L.length ? sum(L.map(x => x[2] - x[1])) / L.length : 0; toBudget(); return `Summer workouts: your players gained ${f1(up)} points on average.`; }
- if (P === "budget") { const s = autoBudget(); toSchedule(); return s; }
+ if (P === "budget") { const h = autoStaff(), s = autoBudget(); toSchedule(); return h ? h + " " + s : s; }
  if (P === "schedule") { const s = autoSchedule(); commitSchedule(); toSummer(); return s; }
  if (P === "summer") { const c0 = myClassCount(); let guard = 0; while (G.phase === "summer" && guard++ < 6) { autoBoardWeek(); summerStep(); } return `Summer recruiting: ${myClassCount() - c0} new commitments.`; }
  return null;
@@ -5080,16 +5166,23 @@ function offBoard() {
   <ol class="ob-l">${rows}</ol></details></section>`;
 }
 // ===== Needs you: the short list on Home =====
+// items you've acted on go quiet: G.ndq maps an item key to [the week it went quiet until, the value it went quiet at]
+function ndWeek() { return G.year * 100 + (G.phase === "season" ? G.wk : G.phase === "preseason" ? 0 : 40); }
+function ndQuiet(key, v) { const q = (G.ndq || {})[key]; if (!q) return false; if (ndWeek() >= q[0]) return false; if (v !== undefined && q[1] !== undefined && v < q[1] - 10) return false; return true; }
+function ndSnooze(key, weeks, v) { G.ndq = G.ndq || {}; for (const k in G.ndq) if (G.ndq[k][0] < ndWeek()) delete G.ndq[k]; G.ndq[key] = [ndWeek() + weeks, v]; }
 function needsYou() {
  const me = T(G.me.tid), L = [];
  if (G.ev) L.push({t: "Answer the story above", d: "The week can't go on until you do.", hot: 1});
  if (G.case) L.push({t: "The NCAA has questions", d: "See the compliance case above.", hot: 1});
  if (!coachMode() && G.rec && G.rec.rp >= 3 && G.rc && !inDeadPeriod()) L.push({t: `${G.rec.rp} recruiting points to spend`, d: "Points don't carry over to next week.", b: [["autorec", "Spend them automatically"], ["tab", "Recruiting", "rec"]]});
  if ((G.me.cp || 0) > 0) L.push({t: `${G.me.cp} coach point${G.me.cp > 1 ? "s" : ""} to spend`, d: "Offense, defense, recruiting or development.", b: [["dashgo", "Spend", "prog"]]});
- const hurt = me.ros.map(id => G.P[id]).filter(p => p.inj > 0).sort((a, b) => ovr(b) - ovr(a)).slice(0, 2).filter(p => ovr(p) >= (me.ros.map(id => ovr(G.P[id])).sort((a, b) => b - a)[4] || 0));
- for (const p of hurt) L.push({t: `${pShort(p)} is hurt`, d: `Out about ${p.inj} week${p.inj > 1 ? "s" : ""}. Check your rotation.`, b: [["dashgo", "Rotation", "team", "rotation"]]});
- const sad = me.ros.map(id => G.P[id]).filter(p => (p.mor || 70) < 40 && ovr(p) >= 60).sort((a, b) => (a.mor || 70) - (b.mor || 70)).slice(0, 2);
- for (const p of sad) L.push({t: `${pShort(p)} is unhappy`, d: `Morale ${Math.round(p.mor)}. A meeting might help.`, b: [["player", "See him", String(p.id)]]});
+ const top8 = me.ros.map(id => ovr(G.P[id])).sort((a, b) => b - a)[7] || 0;
+ const hurt = me.ros.map(id => G.P[id]).filter(p => (p.inj > 0 || p.dtd) && ovr(p) >= top8 && !ndQuiet("inj:" + p.id + ":" + (p.injn || "") + ":" + (p.inj > 0 ? "out" : "q"))).sort((a, b) => ovr(b) - ovr(a)).slice(0, 3);
+ for (const p of hurt) L.push({t: p.inj > 0 ? `${pShort(p)} is out` : `${pShort(p)} is questionable`, d: `${injLine(p)[0].toUpperCase() + injLine(p).slice(1)}. Check your rotation.`, b: [["ndsee", "Rotation", String(p.id), "inj"]]});
+ // an unhappy player stays on the list until you act: open his card or meet with him, and he goes quiet for four
+ // weeks (sooner if his morale keeps sliding); after a meeting this year there's nothing more to do until next season
+ const sad = me.ros.map(id => G.P[id]).filter(p => (p.mor || 70) < 40 && ovr(p) >= 60 && p.meet !== G.year && !ndQuiet("mor:" + p.id, p.mor)).sort((a, b) => (a.mor || 70) - (b.mor || 70)).slice(0, 2);
+ for (const p of sad) L.push({t: `${pShort(p)} is unhappy`, d: `Morale ${Math.round(p.mor)}. A meeting might help.`, b: [["ndsee", "See him", String(p.id), "mor"]]});
  return L;
 }
 function needsCard() {
@@ -5105,7 +5198,67 @@ function needsCard() {
 function ovrTrend(p) { const last = p.car && p.car.length ? p.car[p.car.length - 1][6] : null; return last === null || last === undefined ? 0 : ovr(p) - last; }
 function trendArrow(p) { const d = ovrTrend(p); return d >= 1 ? `<span class="tr up" title="Up ${d} since last season">▲${d}</span>` : d <= -1 ? `<span class="tr dn" title="Down ${-d} since last season">▼${-d}</span>` : ""; }
 function rosterLite(ps) {
- return `<div class="list lite">${ps.map(p => `<div class="li click${newTag(p) ? " fresh" : ""}" data-act="player" data-k="${p.id}">${posTag(p)}<div class="grow"><b>${esc(pName(p))}</b>${newTag(p) ? " " + newTag(p) : ""}<small>${yrLbl(p)}${p.s && p.s[0] ? `, ${f1(p.s[2] / p.s[0])} min, ${statLine(p)}` : ""}${p.inj ? ', <span class="bad">hurt</span>' : ""}${(p.mor || 70) < 40 ? ', <span class="bad">unhappy</span>' : ""}</small></div><div class="r">${rt(ovr(p))}${trendArrow(p)}</div></div>`).join("")}</div>`;
+ return `<div class="list lite">${ps.map(p => `<div class="li click${newTag(p) ? " fresh" : ""}" data-act="player" data-k="${p.id}">${posTag(p)}<div class="grow"><b>${esc(pName(p))}</b>${newTag(p) ? " " + newTag(p) : ""}<small>${yrLbl(p)}${p.s && p.s[0] ? `, ${f1(p.s[2] / p.s[0])} min, ${statLine(p)}` : ""}${p.inj || p.dtd ? " " + injTag(p) : ""}${(p.mor || 70) < 40 ? ', <span class="bad">unhappy</span>' : ""}</small></div><div class="r">${rt(ovr(p))}${trendArrow(p)}</div></div>`).join("")}</div>`;
+}
+
+// ===== Injury report =====
+function injCard(t) {
+ const L = injuryReport(t), past = (G.injLog || []).filter(x => x.y === G.year && !L.some(p => p.id === x.id)).slice(-4).reverse();
+ if (!L.length && !past.length) return "";
+ return `<section class="card inj"><h2 class="ttl">Injury report</h2>${L.length ? `<div class="list">${L.map(p => `<div class="li click" data-act="player" data-k="${p.id}">${posTag(p)}<div class="grow"><b>${esc(pName(p))}</b><small>${esc(injLine(p))}</small></div>${injTag(p)}</div>`).join("")}</div>` : '<p class="small muted">Everyone is healthy.</p>'}
+  ${past.length ? `<div class="small muted">Earlier this season: ${past.map(x => `${esc(x.n)} (${esc(x.nm)}${x.w ? `, ${x.w} wk${x.w > 1 ? "s" : ""}` : ", day to day"})`).join("; ")}</div>` : ""}
+  <div class="small muted">Sports medicine is ${["basic", "solid", "top-tier"][G.fin ? G.fin.med : 1]}${G.fin && G.fin.med === 2 ? ": players sometimes come back a week early" : ""}. Change it under Program, Budget.</div></section>`;
+}
+
+// ===== Your recruiting class, on the portal screen =====
+// Next season's roster as it stands: who's coming back, the high-school recruits committed to you, the ones still
+// holding your offer, and the transfers you've signed or have offers out to, against the roster limit.
+function portalClassCard() {
+ const me = T(G.me.tid), P = G.portal, lim = rosterLimit(G.year + 1);
+ const rc = G.rc ? G.rc.list.map(id => G.P[id]).filter(Boolean) : [];
+ const coming = rc.filter(p => p.cm === me.id).sort((a, b) => b.stars - a.stars || ovr(b) - ovr(a));
+ const deciding = rc.filter(p => p.cm < 0 && !p.sg && p.off > 0).sort((a, b) => b.stars - a.stars);
+ const ret = me.ros.map(id => G.P[id]).filter(Boolean), offs = Object.keys(P.offers).map(id => G.P[id]).filter(Boolean);
+ const now = ret.length + coming.length, open = lim - now, odds = p => (commitOdds(p)[me.id] || 0);
+ const likely = Math.round(sum(deciding.map(odds)));
+ const byPos = [0, 1, 2, 3, 4].map(k => ret.filter(p => p.pos === k).length + coming.filter(p => p.pos === k).length);
+ const row = (p, tag) => `<div class="li click" data-act="prospect" data-k="${p.id}">${posTag(p)}<div class="grow"><b>${esc(pName(p))}</b> ${stars(p.stars)}<small>${tag}</small></div>${rt(ovr(p))}</div>`;
+ return `<section class="card pcls"><div class="between"><h2 class="ttl">Next season's roster</h2><span class="small muted">Limit ${lim}, up to ${OVERSIGN} over while you sort it out</span></div>
+  <div class="kpis" style="--cn:4">${kpi(ret.length, "On the roster")}${kpi(coming.length, "Recruits committed")}${kpi(deciding.length, "Recruits deciding")}${kpi(open >= 0 ? open : "+" + -open, open >= 0 ? "Open spots" : "Over the limit")}</div>
+  <p class="small">${coming.length ? `${coming.length} high-school recruit${coming.length > 1 ? "s are" : " is"} committed${coming.some(p => p.sg) ? ` (${coming.filter(p => p.sg).length} already signed)` : ""}. ` : "No high-school recruits are committed yet. "}${deciding.length ? `${deciding.length} more hold${deciding.length === 1 ? "s" : ""} your offer and decide by signing day; at your current odds expect about ${likely} of them. ` : ""}${offs.length ? `You have ${offs.length} portal offer${offs.length > 1 ? "s" : ""} out. ` : ""}${open - likely - offs.length < 0 ? `<b>If they all say yes you'd be ${likely + offs.length - open} over the limit.</b>` : ""}</p>
+  <div class="small muted">Next season by position, counting commits: ${POS.map((l, k) => byPos[k] <= 1 ? `<b class="bad">${l} ${byPos[k]}</b>` : `${l} ${byPos[k]}`).join(" · ")}${byPos.some(n => n <= 1) ? ". Thin spots in red." : ""}</div>
+  ${coming.length || deciding.length ? `<details class="more"><summary class="small link">See the recruits</summary><div class="list">${coming.map(p => row(p, p.sg ? "Signed" : "Committed")).join("")}${deciding.map(p => row(p, `Still deciding: ${pct(odds(p))} to pick you, ${money(p.off)} offer`)).join("")}</div></details>` : ""}</section>`;
+}
+
+// ===== Staff hires in the budget step =====
+function moneyS(x) { return Math.abs(x) >= 1e6 ? `$${(x / 1e6).toFixed(1)}M` : `$${Math.round(x / 1000)}K`; }
+function opsRoom() { const t = T(G.me.tid); return t.ops - opsTotal(G.fin, t); }
+function staffTeaser() {
+ const L = G.staffLeft || [], best = staffUpgrades().slice(0, 2), pay = sum(Object.values(G.staff).map(s => s.sal));
+ return `<section class="card flat"><div class="between"><h2 class="ttl">Staff</h2>${btn("bsub", "Hire and promote", {k: "staff", c: "sm"})}</div>
+  <p class="small">${L.length ? `${L.map(x => `${esc(x.n)} (${esc(STAFF_ROLES[x.role].toLowerCase())}) left; ${esc(x.repl)} (${x.rr}) is filling in.`).join(" ")} ` : "Your whole staff is back. "}Staff salaries come to ${money(pay)} of your operating budget.${best.length ? ` Best upgrades on the market: ${best.map(u => `${esc(u.c.n)} for ${esc(STAFF_ROLES[u.c.role].toLowerCase())} (${u.c.r}, now ${G.staff[u.c.role].r})`).join("; ")}.` : ""}</p></section>`;
+}
+// candidates who'd be better than the person in the job now, best first
+function staffUpgrades() { return (G.staffPool || []).map((c, i) => ({c, i, gain: c.r - G.staff[c.role].r, cost: c.sal - G.staff[c.role].sal})).filter(u => u.gain >= 3).sort((a, b) => b.gain - a.gain); }
+function staffHireView() {
+ const t = T(G.me.tid), room = opsRoom(), L = G.staffLeft || [], H2 = (G.staffHired || []).filter(x => x.y === G.year);
+ return `<section class="card"><h2 class="ttl">Staff for next season</h2>
+  <div class="kpis car-k" style="--cn:3">${kpi(moneyS(sum(Object.values(G.staff).map(s => s.sal))), "Staff salaries")}${kpi(moneyS(Math.abs(room)), room >= 0 ? "Budget room" : "Over budget")}${kpi(staffUpgrades().length, "Upgrades available")}</div>
+  ${L.length ? `<div class="small"><b>Gone:</b> ${L.map(x => `${esc(x.n)} (${esc(STAFF_ROLES[x.role].toLowerCase())}, ${x.r}) left for another job. ${esc(x.repl)} (${x.rr}) is filling in until you hire.`).join(" ")}</div>` : ""}
+  ${H2.length ? `<div class="small"><b>Hired:</b> ${H2.map(x => `${esc(x.n)} as ${esc(STAFF_ROLES[x.role].toLowerCase())}`).join(", ")}.</div>` : ""}
+  <div class="small muted">A hire's salary replaces the old one in your operating budget. Each candidate shows what he'd add or save.</div></section>
+  ${staffView().replace(/<b class="num">(\d+)<\/b><span class="small num">(\$[^<]+)<\/span>(<button[^>]*data-act="hire" data-k="(\d+)")/g, (m, r, sal, b, i) => { const c = G.staffPool[+i]; const d = c ? c.sal - G.staff[c.role].sal : 0; return `<b class="num">${r}</b><span class="small num">${sal}<br><span class="${d > 0 ? (d > room ? "bad" : "") : "good"}">${d >= 0 ? "+" : "−"}${money(Math.abs(d))}</span></span>${b}`; })}`;
+}
+// Coach mode: the staff fills its own holes and takes clear upgrades the budget can carry
+function autoStaff() {
+ const out = [];
+ for (const u of staffUpgrades()) {
+  const cur = G.staff[u.c.role]; if (!cur || u.c.role === undefined) continue;
+  if (u.c.r - cur.r < 4 || u.cost > Math.max(0, opsRoom())) continue;
+  G.staff[u.c.role] = u.c; out.push(`${u.c.n} (${STAFF_ROLES[u.c.role].toLowerCase()}, ${u.c.r})`);
+  G.staffPool = G.staffPool.filter(c => c !== u.c);
+ }
+ return out.length ? `Hired ${out.join(", ")}.` : "";
 }
 
 /* ============ UI frame: top bar, progress, tabs, call-to-action, shared widgets ============ */
@@ -5198,7 +5351,7 @@ function phaseLabel() {
  if (P === "ctourn") return `Conference tournaments, day ${G.ct.day + 1}`;
  if (P === "selection") return "Selection Sunday";
  if (P === "ncaa") return `NCAA tournament: ${NCAA_ROUNDS[G.ncaa.round] || ""}`;
- return ({review: "Season review", jobs: "Coaching carousel", draft: "NBA draft night", realign: "Conference changes", draftdec: "NBA draft decisions", departures: "Transfer decisions", portal: `Transfer portal, window ${Math.min(3, G.portal ? G.portal.round : 1)} of 3`, signing: "Spring signing day", develop: "Summer workouts", budget: "Budget", schedule: "Non-conference scheduling", summer: "Summer recruiting", over: "Career over"})[P] || P;
+ return ({review: "Season review", jobs: "Coaching carousel", draft: "NBA draft night", realign: "Conference changes", draftdec: "NBA draft decisions", departures: "Transfer decisions", portal: `Transfer portal, window ${Math.min(3, G.portal ? G.portal.round : 1)} of 3`, signing: "Spring signing day", develop: "Summer workouts", budget: "Budget and staff", schedule: "Non-conference scheduling", summer: "Summer recruiting", over: "Career over"})[P] || P;
 }
 function ctaFor() {
  const P = G.phase;
@@ -5217,7 +5370,7 @@ function ctaFor() {
  if (P === "portal") return {l: G.portal.round >= 3 ? "Close the final portal window" : `Close portal window ${G.portal.round}`, act: "portalRound"};
  if (P === "signing") return G.signedLog ? {l: "Continue to summer workouts", act: "toDevelop", dis: T(G.me.tid).ros.length > rosterLimit(G.year + 1)} : {l: "Hold spring signing day", act: "signing"};
  if (P === "develop") return G.devlog ? {l: "Continue to the budget", act: "toBudget"} : {l: "Run summer workouts", act: "develop"};
- if (P === "budget") return {l: "Lock the budget", act: "toSchedule"};
+ if (P === "budget") return {l: "Lock the budget and staff", act: "toSchedule"};
  if (P === "schedule") return {l: "Lock the schedule", act: "schedDone"};
  if (P === "summer") return {l: G.summerLeft > 1 ? `Next recruiting period (${G.summerLeft - 1} left)` : `Start the ${seasonLbl(G.year)} season`, act: "summer"};
  return null;
@@ -5505,8 +5658,10 @@ function shotChart(sz, o) {
 /* ============ Home: the season dashboard and every offseason step ============ */
 function bidOdds(t) {
  if (!t.rt) return 0;
- const all = G.teams.slice().sort((a, b) => resumeScore(b) - resumeScore(a)), r = all.indexOf(t) + 1;
+ const all = G.teams.slice().sort((a, b) => resumeScore(b) - resumeScore(a)), rr = all.indexOf(t) + 1;
  const gp = t.w + t.l, done = clamp(gp / 30, 0.1, 1), cut = fieldSize() === 76 ? 50 : 44;
+ // a handful of games is a thin resume: early on, lean on how good the team is (its rating rank) and shift to the resume as games pile up
+ const wR = clamp(gp / 20, 0, 1), r = wR * rr + (1 - wR) * (t.rt.rk || rr);
  const at = logistic((cut - r) / (3 + 10 * (1 - done)));
  const mem = G.confs[t.conf].m.map(T), ex = mem.map(x => Math.exp(x.rt.em / 5.5)), auto = Math.exp(t.rt.em / 5.5) / sum(ex);
  return clamp(1 - (1 - at) * (1 - auto), 0.005, 0.995);
@@ -5706,7 +5861,7 @@ function rPortal() {
  return `${tipBox("portal", "The portal stays open for three windows. Make offers, then close the window: each player picks the best deal he has. Players you don't sign may still be there next window, unless someone else gets them first.")}
   <section class="card"><h2 class="ttl">Window ${P.round} of 3</h2><div class="kpis">${kpi(Math.max(0, need), "Can still sign")}${kpi(money(poolLeft), "NIL left")}${kpi(Object.keys(P.offers).length, "Offers out")}${kpi(P.mine.length, "Signed")}</div>
    ${P.log.filter(x => !/over your offer/.test(x)).length ? `<div class="small muted">${P.log.filter(x => !/over your offer/.test(x)).slice(-6).map(esc).join("<br>")}</div>` : ""}</section>
-  ${portalResults(P)}${promiseBook()}
+  ${portalClassCard()}${portalResults(P)}${promiseBook()}
   <div class="chips">${[-1, 0, 1, 2, 3, 4].concat(P.pool.some(id => G.P[id] && G.P[id].pro) ? [9] : []).map(k => `<button class="chip" data-act="pf" data-k="${k}" aria-pressed="${pf === k}">${k < 0 ? "All" : k === 9 ? "Former pros" : POS[k]}</button>`).join("")}</div>
   <section class="card"><div class="list">${list.map(p => portalRow(p, need, poolLeft)).join("") || '<div class="li small muted">No one left at this position.</div>'}</div></section>`;
 }
@@ -5759,7 +5914,12 @@ function rDevelop() {
  return `<section class="card"><h2 class="ttl">Summer workouts, ${seasonLbl(G.year)}</h2><div class="list">${G.devlog.map(([id, a, b]) => { const p = G.P[id]; if (!p) return ""; const d = b - a;
   return `<div class="li click" data-act="player" data-k="${id}">${posTag(p)}<div class="grow"><b>${esc(pName(p))}</b><small>${yrLbl(p)}, POT ${potLabel(p)}</small></div><span class="num">${a} → <b>${b}</b></span><span class="pill ${d > 0 ? "w" : d < 0 ? "l" : ""}">${sgn(d, 0)}</span></div>`; }).join("")}</div></section>`;
 }
-function rBudgetPhase() { return tipBox("budget", "Set next season's operating budget and staff. Spending more than the AD's budget costs job security at season's end; staying under it earns a little.") + budgetView(true); }
+function rBudgetPhase() {
+ const v = UI.bsub === "staff" ? "staff" : "money";
+ return tipBox("budget", "Set next season's operating budget and staff. Spending more than the AD's budget costs job security at season's end; staying under it earns a little.")
+  + `<div class="seg bsub" role="group" aria-label="Budget step">${btn("bsub", "Budget", {k: "money", pressed: v === "money"})}${btn("bsub", `Staff${(G.staffLeft || []).length ? ` (${G.staffLeft.length} left)` : ""}`, {k: "staff", pressed: v === "staff"})}</div>`
+  + (v === "staff" ? staffHireView() : budgetView(true) + staffTeaser());
+}
 function rSchedule() {
  const O = G.ncOffers, me = G.me.tid;
  const rows = Object.keys(O.rounds).map(r => { const L = O.rounds[r], pk = O.pick[r] === undefined ? Math.max(0, L.findIndex(x => x.k === "Home buy game")) : O.pick[r];
@@ -5950,6 +6110,7 @@ function dashBar() {
  const [cw, d] = calNow(), c = ctaFor(), dt = calDate(cw, d);
  return `<div class="dashbar"><div class="db-date"><b>${fmtDay(dt, true)}, ${dt.getUTCFullYear()}</b><span>${esc(phaseLabel())}</span></div>
   <nav class="db-links" aria-label="Shortcuts">${[["team", "rotation", "Rotation"], ["team", "strategy", "Strategy"], ["games", null, "Schedule"], ["rec", null, "Recruiting"], ["league", null, "Rankings"]].map(([t, s, l]) => `<button class="link small" data-act="dashgo" data-k="${t}" data-k2="${s || ""}">${l}</button>`).join("")}</nav>
+  <div class="seg db-mode" role="group" aria-label="Home view">${btn("dmore", "Simple", {k: 0, c: "sm", pressed: !dashMore()})}${btn("dmore", "Full", {k: 1, c: "sm", pressed: dashMore()})}</div>
   ${c ? `<div class="db-go">${c.sec ? btn(c.sec.act, c.sec.l, {c: "sec", k: c.sec.k, dis: c.sec.dis}) : ""}${btn(c.act, c.l, {c: "pri go", k: c.k, dis: c.dis})}</div>` : ""}</div>`;
 }
 function dashMore() { return loadJ("mg_prefs", {}).dmore === 1; }
@@ -5962,14 +6123,14 @@ function rDashboard() {
  if (P === "selection") feat.push(sideInviteCard(), selectionCard());
  const compact = !dashMore();
  if (!compact) feat.push(nextCard());
- if (compact) return `${dashBar()}<div class="dash-c">${feat.join("")}${needsCard()}${nextCard()}${G.phase === "preseason" || (G.phase === "season" && T(G.me.tid).w + T(G.me.tid).l === 0) ? mediaCard(true) : ""}${rLastGame()}<button class="btn ghost full" data-act="dmore" data-k="1">Calendar, schedule, standings and inbox</button></div>`;
+ if (compact) return `${dashBar()}<div class="dash-c">${feat.join("")}${needsCard()}${nextCard()}${G.phase === "preseason" || (G.phase === "season" && T(G.me.tid).w + T(G.me.tid).l === 0) ? mediaCard(true) : ""}${rLastGame()}<button class="btn ghost full" data-act="dmore" data-k="1">Full view: calendar, schedule, standings and inbox</button></div>`;
  return `${tipBox("dash", "Your office: the inbox on the left, the next game and the calendar in the middle, the schedule and standings on the right. Continue moves the calendar forward.")}${dashBar()}
 ${rafters()}
   <div class="dash">
    <div class="dcol c2"><div class="p-feature">${feat.join("")}</div><div class="duo">${rOppReport()}${rLastGame()}</div>${pjDash()}${G.phase === "preseason" || (G.phase === "season" && T(G.me.tid).w + T(G.me.tid).l === 0) ? mediaCard(true) : ""}${rCalendar()}</div>
    <div class="dcol c3">${rFixtures()}${rTable()}${rSnapshot()}${rDashGoal()}${rDashRec()}</div>
    <div class="dcol c1">${needsCard()}${rInbox()}</div>
-  </div><button class="btn ghost full" data-act="dmore" data-k="0">Show less</button>`;
+  </div><button class="btn ghost full" data-act="dmore" data-k="0">Back to the simple view</button>`;
 }
 
 /* ============ Projections on screen: Team > Projections, the preseason panels, honors, and the season-end check ============ */
@@ -6038,7 +6199,7 @@ function pjReview() {
 function myPlayers() { return T(G.me.tid).ros.map(id => G.P[id]); }
 function statLine(p) { const s = p.s; if (!s || !s[0]) return "-"; const g = s[0]; return `${f1(s[3] / g)} / ${f1((s[10] + s[11]) / g)} / ${f1(s[12] / g)}`; }
 function moraleIcon(m) { return m >= 75 ? '<span class="good small">Happy</span>' : m >= 50 ? '<span class="muted small">Okay</span>' : '<span class="bad small">Unhappy</span>'; }
-function statusTag(p) { return finalTag(p) + (p.rsh ? '<span class="pill">Redshirt</span>' : p.inj > 0 ? `<span class="pill l">${p.inj >= 30 ? "Out for year" : "Out " + p.inj + "w"}</span>` : p.sus > 0 ? `<span class="pill l">Susp. ${p.sus}</span>` : p.prm ? `<span class="pill c">${PROM[p.prm] ? PROM[p.prm].short : "Promised role"}</span>` : ""); }
+function statusTag(p) { return finalTag(p) + (p.rsh ? '<span class="pill">Redshirt</span>' : p.inj > 0 ? `<span class="pill l" title="${esc(p.injn || "")}">${p.inj >= 30 ? "Out for year" : "Out " + p.inj + "w"}</span>` : p.dtd ? `<span class="pill a" title="${esc(p.injn || "")}">Questionable</span>` : p.sus > 0 ? `<span class="pill l">Susp. ${p.sus}</span>` : p.prm ? `<span class="pill c">${PROM[p.prm] ? PROM[p.prm].short : "Promised role"}</span>` : ""); }
 // who is in his last season (his scholarship opens next year) and who has chosen a fifth year
 function finalTag(p) { if (p.tid !== G.me.tid || OFF_PH.includes(G.phase) && G.phase !== "summer") return ""; return p.el <= 1 && !p.rsh ? '<span class="pill">Final season</span>' : p.fifth === 1 && p.yr === 4 ? '<span class="pill">Fifth year next</span>' : ""; }
 const OFF_PH = ["review", "jobs", "draft", "realign", "draftdec", "departures", "portal", "signing", "develop", "budget", "schedule", "summer", "over"];
@@ -6055,7 +6216,7 @@ function rRoster() {
   <div class="rowx"${UI.rosV === "g" ? " hidden" : ""}>${btn("rfull", UI.rfull ? "Simple view" : "All columns", {c: "sm ghost"})}</div>
   ${UI.rosV === "g" ? scholarshipGrid() : ""}<div${UI.rosV === "g" ? " hidden" : ""} class="rostab">
   <div class="kpis">${kpi(f1(r.oe), "Adj. offense")}${kpi(f1(r.de), "Adj. defense")}${kpi(sgn(r.em), "Margin / 100")}${kpi(f1(r.t), "Tempo")}${kpi(money(payroll(t)), "Payroll")}${kpi(money(t.pool), "NIL pool")}</div>
-  ${UI.rfull ? "" : rosterLite(ps)}<div class="tw"${UI.rfull ? "" : " hidden"}><table class="tbl wide"><thead><tr><th>Player</th><th>Pos</th><th>Yr</th><th>Ht</th><th class="r">OVR</th><th class="r">POT</th><th class="r">Min</th><th class="r">Pts / Reb / Ast</th><th>Make-up</th><th>Mood</th><th class="r">NIL</th><th><span class="sr">Status</span></th></tr></thead><tbody>
+  ${injCard(t)}${UI.rfull ? "" : rosterLite(ps)}<div class="tw"${UI.rfull ? "" : " hidden"}><table class="tbl wide"><thead><tr><th>Player</th><th>Pos</th><th>Yr</th><th>Ht</th><th class="r">OVR</th><th class="r">POT</th><th class="r">Min</th><th class="r">Pts / Reb / Ast</th><th>Make-up</th><th>Mood</th><th class="r">NIL</th><th><span class="sr">Status</span></th></tr></thead><tbody>
   ${ps.map(p => `<tr class="click${newTag(p) ? " fresh" : ""}" data-act="player" data-k="${p.id}"><td><b>${esc(pName(p))}</b>${newTag(p) ? " " + newTag(p) : ""}</td><td>${POS[p.pos]}</td><td>${yrLbl(p)}</td><td>${htStr(p.ht)}</td><td class="r">${rt(ovr(p))}</td><td class="r">${rt(p.pot, potLabel(p, 1))}</td><td class="r">${p.s && p.s[0] ? f1(p.s[2] / p.s[0]) : "-"}</td><td class="r">${statLine(p)}</td><td class="trc">${traitPills(p, 2)}</td><td>${moraleIcon(p.mor || 70)}</td><td class="r">${money(p.pay || 0)}${underDeal(p) ? `<small class="muted blk">thru ${seasonLbl(p.k.to).slice(2)}</small>` : ""}</td><td>${statusTag(p)}</td></tr>`).join("")}
   </tbody></table></div>${ratingKey()}</div></section>${incomingCard(ps)}`;
 }
@@ -6150,7 +6311,7 @@ function rRotation() {
   <div class="bank-sum" id="rotsum">${rotSum(tot, nst, r)}</div>
   <div class="bank" role="group" aria-label="Minutes per player">${ps.map(p => { const m = Math.round(R2.min[p.id] || 0), st = R2.start.includes(p.id), h = healthy(p), dis = R2.auto || !h, mk = thr(p);
    return `<div class="fd${h ? "" : " off"}"><div class="fd-role">${btn("rotstart", st ? "Starter" : "Bench", {k: p.id, c: "sm", pressed: st, dis, title: st ? "Move to the bench" : "Make a starter"})}</div>
-    <div class="fd-who"><b>${esc(pShort(p))}</b><small>${POS[p.pos]}${h && isStar(p, t) ? `, <span class="${m < expectedMinutes(p, t) - 3 ? "bad" : ""}">star, wants ${expectedMinutes(p, t)}</span>` : ""}</small>${rt(ovr(p))}${!h ? " " + statusTag(p) : ""}</div>
+    <div class="fd-who"><b>${esc(pShort(p))}</b><small>${POS[p.pos]}${h && isStar(p, t) ? `, <span class="${m < expectedMinutes(p, t) - 3 ? "bad" : ""}">star, wants ${expectedMinutes(p, t)}</span>` : ""}</small>${rt(ovr(p))}${!h || p.dtd ? " " + statusTag(p) : ""}</div>
     <div class="fd-trk"><span class="fd-mark" style="left:calc(12px + (100% - 24px) * ${(mk / 40).toFixed(3)})" title="Stamina mark, ${mk} min"></span><input class="fader" type="range" min="0" max="40" step="1" value="${m}" data-fader="${p.id}" style="--v:${(m / 40 * 100).toFixed(1)}%" aria-label="Minutes for ${esc(pName(p))}" aria-valuetext="${m} minutes${m > mk ? ", past his stamina mark" : ""}"${dis ? " disabled" : ""}></div>
     <div class="fd-fig" id="fdv-${p.id}">${m}<small class="${m > mk ? "bad" : ""}">${m > mk ? "will tire" : "min"}</small></div></div>`; }).join("")}</div>
   ${!R2.auto && tot !== 200 ? `<div class="banner no" id="rotwarn">Minutes must add up to 200. The sim scales them until you fix it.</div>` : `<div id="rotwarn"></div>`}</section>`;
@@ -6466,7 +6627,7 @@ function rRecruit() {
  const cr = classRanks(), my = cr.findIndex(x => x.tid === G.me.tid) + 1;
  const sub = UI.sub === "find" ? "find" : "board";
  return `${tipBox("rec", "Spend recruiting points each week on the players you want. Interest grows with every contact; an official visit and a scholarship offer matter most. A recruit only signs with schools that offered him. Your odds show who he'd pick if he decided today.")}
-  <section class="card"><div class="between"><div><h2 class="h-disp">Recruiting</h2><p class="sub">Class of ${G.rc.y - 1}</p></div><div class="bigfig num">${G.rec.rp}<small>points this week</small></div></div>${G.rec.rp >= RACT.call.c && !inDeadPeriod() ? `<div class="rowx">${btn("autorec", `Spend the remaining ${G.rec.rp} points`, {c: "sm"})}<span class="small muted">Calls go to the uncommitted recruits you've offered, wherever they raise your odds most for the players you need. Spend some by hand first if you like.</span></div>` : ""}${inDeadPeriod() ? `<div class="banner info small">Dead period through week ${DEAD_WEEKS[1] + 1}: no calls or visits by any school. Recruits can still commit, and you can manage your offers. Contact reopens ${weekDate(DEAD_WEEKS[1] + 1)}.</div>` : G.phase === "season" ? `<div class="small muted">Contact period: weeks 1-${DEAD_WEEKS[0]} and ${DEAD_WEEKS[1] + 2}-${NWEEKS} of the regular season, with ${Math.round((OPEN_BOOST - 1) * 100)}% more points each week.</div>` : ""}
+  <section class="card"><div class="between"><div><h2 class="h-disp">Recruiting</h2><p class="sub">Class of ${G.rc.y - 1}</p></div><div class="bigfig num">${G.rec.rp}<small>points this week</small></div></div>${G.rec.rp >= RACT.call.c && !inDeadPeriod() ? `<div class="rowx">${btn("autorec", `Spend the remaining ${G.rec.rp} points`, {c: "sm"})}<span class="small muted">Your points go where they do the most good: calls, assistant visits and head-coach visits for the uncommitted recruits you've offered, plus an official visit for a top target on the fence if the budget has room. Repeat calls in the same week fade. Spend some by hand first if you like.</span></div>` : ""}${inDeadPeriod() ? `<div class="banner info small">Dead period through week ${DEAD_WEEKS[1] + 1}: no calls or visits by any school. Recruits can still commit, and you can manage your offers. Contact reopens ${weekDate(DEAD_WEEKS[1] + 1)}.</div>` : G.phase === "season" ? `<div class="small muted">Contact period: weeks 1-${DEAD_WEEKS[0]} and ${DEAD_WEEKS[1] + 2}-${NWEEKS} of the regular season, with ${Math.round((OPEN_BOOST - 1) * 100)}% more points each week.</div>` : ""}
    <div class="kpis">${kpi(nextYearRoster() + "/" + rosterLimit(G.year + 1), "Next season")}${kpi(Math.max(0, openSpots()), "Can still sign")}${kpi(myClassCount(), "Commits")}${kpi(my ? "#" + my : "-", "Class rank")}${kpi(money(myNilLeft()), "NIL room")}</div>
    <div class="small muted">Recruiting coordinator ${esc(G.staff.rec.n)} (${G.staff.rec.r}), ${rpPerWeek()} points per week, official visits cost ${money(ovCost())} from the recruiting budget. You can sign up to ${OVERSIGN} over the roster limit.</div>${overNote()}${posNeeds()}</section>
   <div class="subtabs">${[["board", `Your board (${G.rec.board.length})`], ["find", "Find prospects"]].map(([k, l]) => `<button data-act="sub" data-k="${k}" aria-pressed="${sub === k}">${l}</button>`).join("")}</div>
@@ -6590,8 +6751,9 @@ function staffView() {
  const ups = k => edit ? order.filter(r => LADDER[r] > LADDER[k] && LADDER[r] - LADDER[k] <= 3 && G.staff[k].r >= G.staff[r].r - 8).slice(0, 2).map(r => btn("promote", `Promote to ${STAFF_ROLES[r].toLowerCase()}`, {k, k2: r, c: "sm"})).join("") : "";
  const cur = order.map(k => { const s = G.staff[k]; return `<div class="li wrap stf"><div class="grow"><b>${esc(s.n)}</b>${s.alum ? ' <span class="pill a">Former player</span>' : ""}<small>${STAFF_ROLES[k]}, ${s.age || "-"} years old. ${s.alum ? `Played for ${esc(s.alum.played)}. ` : ""}${esc(ROLE_NOTE[k])}<br><span class="muted">${esc(path(s))}</span>${s.offer ? ' <span class="pill l">Has an offer elsewhere</span>' : ""}</small>${ups(k) ? `<div class="rowx">${ups(k)}</div>` : ""}</div><div class="stf-r"><b class="num">${s.r}</b><small class="muted">ceiling ${s.pot >= s.r + 8 ? "high" : s.pot >= s.r + 3 ? "some" : "reached"}</small><span class="small num">${money(s.sal)}</span></div></div>`; }).join("");
  const pool = edit && G.staffPool ? G.staffPool.map((c, i) => `<div class="li${c.alum ? " ours" : ""}"><div class="grow"><b>${esc(c.n)}</b>${c.alum ? ' <span class="pill a">Played for you</span>' : ""}<small>${c.alum ? `${esc(c.alum.played)}. ` : ""}${STAFF_ROLES[c.role]}, replaces ${esc(G.staff[c.role].n)} (${G.staff[c.role].r}). Ceiling ${c.pot >= c.r + 8 ? "high" : c.pot >= c.r + 3 ? "some" : "reached"}, ${c.age} years old.</small></div><b class="num">${c.r}</b><span class="small num">${money(c.sal)}</span>${btn("hire", "Hire", {k: i, c: "sm"})}</div>`).join("") : "";
- return `<section class="card"><h2 class="ttl">Your staff</h2><div class="list">${cur}</div><div class="small muted">Staff grow every season with your results and their own ceilings. The young ones (video, graduate assistant, operations) climb fastest; promote them when an assistant spot opens, or lose them to schools that will. Assistants rated 68 and up draw head-coaching interest.</div>${G.staffNotes && G.staffNotes.length ? `<div class="small">${G.staffNotes.map(esc).join("<br>")}</div>` : ""}</section>
-  ${edit ? `<section class="card"><h2 class="ttl">Available assistants</h2><div class="list">${pool}</div></section>` : '<p class="small muted">You can change staff during the summer budget step.</p>'}`;
+ const avail = edit ? `<section class="card"><h2 class="ttl">Available assistants</h2><div class="list">${pool}</div></section>` : "";
+ return `${avail}<section class="card"><h2 class="ttl">Your staff</h2><div class="list">${cur}</div><div class="small muted">Staff grow every season with your results and their own ceilings. The young ones (video, graduate assistant, operations) climb fastest; promote them when an assistant spot opens, or lose them to schools that will. Your associate head coach draws head-coaching offers once he's rated 68 or better; the rest of the staff can leave for assistant jobs.</div>${G.staffNotes && G.staffNotes.length ? `<div class="small">${G.staffNotes.map(esc).join("<br>")}</div>` : ""}</section>
+  ${edit ? "" : '<p class="small muted">You can hire and promote staff during the summer budget and staff step.</p>'}`;
 }
 function adView() {
  const s = G.me.seasons;
@@ -6687,6 +6849,15 @@ function momentCheck(gs) {
  const U = UI.game; if (!U || U.gs !== gs || U.auto) return null;
  const ui = U.ui, M = gs.mom || (gs.mom = {runs: 0, fin: 0, ft: {}}), sd = gs.s[ui], my = gs.pts[ui], th = gs.pts[1 - ui], m = my - th;
  const ph = gs.ph || (gs.ph = []); ph.push([gs.elapsed, gs.pts[0], gs.pts[1]]); if (ph.length > 80) ph.shift();
+ // injuries happen as the game is played
+ const dt = Math.max(0, gs.elapsed - (M.injE === undefined ? gs.elapsed : M.injE)); M.injE = gs.elapsed;
+ if (dt > 0) for (let si = 0; si < 2; si++) { const S = gs.s[si];
+  for (const j of S.on) { const p = S.ps[j]; if (!p || p.inj > 0 || !S.team || R() >= injuryRisk(p, S.team, dt)) continue;
+   injure(p, S.team, "game");
+   if (p.inj > 0) { PLOG(gs, `${pShort(p)} (${abbr(S.team.n)}) left the game: ${p.injn}.`, 1); chooseLineup(gs, S, false); sideFactors(gs, S); refreshMatchups(gs);
+    if (si === ui) { M.injP = p.id; M.injW = p.inj; return "inj"; } }
+   else PLOG(gs, `${pShort(p)} (${abbr(S.team.n)}) is shaken up (${p.injn}) but stays in.`);
+  } }
  // the last possession of a close game, with the ball
  if (gs.per >= 2 && gs.clock <= 35 && gs.clock > 3 && Math.abs(m) <= 3 && gs.ball === ui && M.fin < 2 && M.finAt !== gs.poss && (M.finT === undefined || M.finT - gs.clock > 8)) { M.fin++; M.finAt = gs.poss; M.finT = gs.clock; return "final"; }
  // up three on defense with seconds left
@@ -6701,6 +6872,13 @@ function momentCheck(gs) {
  // under-12 media timeout in the second half of a game that's still in reach
  if (gs.per === 2 && gs.clock <= 720 && gs.clock > 600 && !M.u12 && Math.abs(m) <= 12) { M.u12 = 1; return "u12"; }
  return null;
+}
+function injOptions(gs, ui) {
+ const M = gs.mom || {}, p = G.P[M.injP]; if (!p) return [{l: "Next man up", d: "", eff: {}}];
+ if ((M.injW || 0) <= 3 && !/ACL|Achilles|fracture|broken/.test(p.injn || "")) return [
+  {l: "He's done for tonight", d: `Let the trainers handle it. He's out about ${M.injW} week${M.injW > 1 ? "s" : ""}.`, eff: {}},
+  {l: "Let him try to play through it", d: "He goes back in. If it gets worse he'll miss two to four weeks more.", eff: {}, ptt: 1}];
+ return [{l: "Next man up", d: p.inj >= 30 ? "He's out for the season." : `He'll miss about ${p.inj} weeks.`, eff: {}}];
 }
 function runOptions(gs, ui) {
  const U = UI.game, zone = G.strat.def === 3, left = U.to === undefined ? 4 : U.to;
@@ -6752,6 +6930,7 @@ function momentTitle(gs, op) {
  if (U.dec === "run") { const n = M.run ? M.run[0] : 0, an = n === 8 || n === 11 || n === 18 || (n >= 80 && n < 90); return `${esc(abbr(op.n))} is on ${an ? "an" : "a"} ${M.run ? M.run[0] + "-" + M.run[1] : ""} run`; }
  if (U.dec === "foul") { const p = gs.s[U.ui].ps[M.ftI]; return `${esc(pShort(p))} picks up his second foul`; }
  if (U.dec === "u12") return "Under-12 media timeout";
+ if (U.dec === "inj") { const p = G.P[M.injP]; return p ? `${esc(pShort(p))} goes down: ${esc(p.injn || "injury")}` : "Injury"; }
  if (U.dec === "final") { const m = gs.pts[U.ui] - gs.pts[1 - U.ui]; return `${Math.ceil(gs.clock)} seconds left, ${m === 0 ? "tied" : m > 0 ? "up " + m : "down " + -m}: your ball`; }
  if (U.dec === "foul3") return `Up three, ${Math.ceil(gs.clock)} seconds left, their ball`;
  return "Timeout";
@@ -6840,7 +7019,7 @@ function gameCoach() {
  const U = UI.game, g = G.sched[U.gid], ui = sideOf(g);
  const gs = engineTry(() => { const gs = startGs(g, true); makeTweak(U.opts[U.pick], ui)(gs, gs.s[ui]); for (const sd of gs.s) sideFactors(gs, sd); refreshMatchups(gs); return gs; });
  if (!gs) { gameQuick(); return; }
- U.gs = gs; U.stage = "live"; U.ui = ui; U.to = 4;
+ U.gs = gs; U.stage = "live"; U.ui = ui; U.to = 4; gs.injLive = 1;
  try { liveNext(); } catch (e) { noteSimError(e); gameQuick(); }
 }
 // play on until the next moment that needs the coach, or the final horn
@@ -6854,6 +7033,7 @@ function liveNext() {
   if (r === "run") { U.dec = "run"; U.cpuMsg = ""; U.opts = runOptions(gs, ui); break; }
   if (r === "foul") { U.dec = "foul"; U.cpuMsg = ""; U.opts = foulOptions(gs, ui); break; }
   if (r === "u12") { U.dec = "u12"; U.cpuMsg = ""; U.opts = u12Options(gs, ui); break; }
+  if (r === "inj") { U.dec = "inj"; U.cpuMsg = ""; U.opts = injOptions(gs, ui); break; }
   if (r === "final") { U.dec = "final"; U.cpuMsg = ""; U.opts = finalOptions(gs, ui); break; }
   if (r === "foul3") { U.dec = "foul3"; U.cpuMsg = ""; U.opts = foul3Options(gs, ui); break; }
   if (gs.done) break;
@@ -6862,13 +7042,15 @@ function liveNext() {
  if (!gs.done) runGame(gs, "end");
  gameFinish();
 }
-function gameSimRest() { const U = UI.game; if (!U || !U.gs) return; U.auto = 1; try { liveNext(); } catch (e) { noteSimError(e); gameQuick(); } }
+// Sim the rest: the remaining part of the game rolls its injuries at the end
+function gameSimRest() { const U = UI.game; if (!U || !U.gs) return; U.auto = 1; U.gs.injRest = Math.max(0, 1 - U.gs.elapsed / 2400); try { liveNext(); } catch (e) { noteSimError(e); gameQuick(); } }
 function gameDecide(i) { try { gameDecide0(i); } catch (e) { noteSimError(e); gameQuick(); } }
 function gameDecide0(i) {
  const U = UI.game, g = G.sched[U.gid], ui = sideOf(g), gs = U.gs, sd = gs.s[ui], o = U.opts[i];
  if (o.dis) return;
  if (U.dec === "late" && U.lateFx) undoAdj(sd, U.lateFx.eff, U.lateFx.k);
  makeTweak(o, ui)(gs, sd); for (const x of gs.s) sideFactors(gs, x); refreshMatchups(gs);
+ if (o.ptt) { const p = G.P[(gs.mom || {}).injP]; if (p) { p.ptt = p.inj; p.inj = 0; } o.line = 1; } // playing through it: back on the floor, settle up after the game
  if (o.line) { chooseLineup(gs, sd, false); sideFactors(gs, sd); refreshMatchups(gs); } // a foul-trouble call changes who's on the floor now
  if (o.to) U.to = Math.max(0, (U.to === undefined ? 4 : U.to) - 1);
  if (U.dec === "late") U.lateFx = {eff: o.eff || {}, k: callMult()};
@@ -6892,6 +7074,9 @@ function gameQuick() {
 }
 function gameFinish() {
  const U = UI.game, g = G.sched[U.gid];
+ for (const id of T(G.me.tid).ros) { const p = G.P[id]; if (!p || !p.ptt) continue; const w = p.ptt; delete p.ptt;
+  if (R() < 0.4) { p.inj = w + ri(2, 4); p.injn = "aggravated " + (p.injn || "injury"); addNews(`${pName(p)} made his ${p.injn.replace("aggravated ", "")} worse playing through it: out about ${p.inj} weeks.`, "inj"); }
+  else { p.inj = w; addNews(`${pName(p)} finished the game on his ${p.injn || "injury"}. He's still out about ${w} week${w > 1 ? "s" : ""}.`, "inj"); } }
  finishMyGame(g, U.gs); G.pend = null; U.dec = null;
  const won = (isMe(g.h) ? g.hs > g.as : g.as > g.hs);
  toast(won ? "Win!" : "Loss");
@@ -7043,7 +7228,7 @@ function poachCard() {
  return `<section class="card hot"><h2 class="ttl">Your staff is being courted</h2>${G.poach.map(x => { const t = T(x.tid);
   return `<div class="card flat"><b>${esc(x.n)}</b> <span class="muted small">(${esc(STAFF_ROLES[x.role])}, ${x.r})</span><div class="small">${esc(t.n)} wants him as head coach.</div>
    ${x.dec ? `<div class="banner ${x.dec === "kept" ? "ok" : "info"} small">${x.dec === "kept" ? "He's staying, with a 40% raise." : "He's taking the job. He joins your coaching tree."}</div>` : `<div class="seg">${btn("poach", "Give him your blessing", {k: x.role, k2: "go", c: "sm"})}${btn("poach", `Counter with a 40% raise (${pct(poachOdds(x))})`, {k: x.role, k2: "keep", c: "sm"})}</div>`}</div>`; }).join("")}
-  <div class="small muted">Assistants who leave become head coaches running your system. Their success adds to your reputation.</div></section>`;
+  <div class="small muted">Only your associate head coach gets head-coaching offers. If he leaves, he runs your system at his new school. Their success adds to your reputation.</div></section>`;
 }
 function counterCard() {
  const c = G.counter; if (!c) return "";
@@ -7234,6 +7419,9 @@ function liveShotCard(gs, ui, me, op) {
 }
 
 /* ============ UI: stats hub, game logs, rivals, scouting ============ */
+// leader categories: [key, label, value per player, format] (lived with the old practice screen until it was removed)
+const LEAD_CATS = [["pts", "Points", p => p.s[3] / p.s[0], f1], ["reb", "Rebounds", p => (p.s[10] + p.s[11]) / p.s[0], f1], ["ast", "Assists", p => p.s[12] / p.s[0], f1], ["stl", "Steals", p => p.s[13] / p.s[0], f1], ["blk", "Blocks", p => p.s[14] / p.s[0], f1],
+ ["fg", "FG%", p => p.s[5] >= p.s[0] * 5 ? p.s[4] / p.s[5] : -1, x => pct(x, 1)], ["tp", "3P%", p => p.s[7] >= p.s[0] * 2.5 ? p.s[6] / p.s[7] : -1, x => pct(x, 1)], ["ft", "FT%", p => p.s[9] >= p.s[0] * 2 ? p.s[8] / p.s[9] : -1, x => pct(x, 1)]];
 function rStats() {
  const cat = UI.lcat || "pts", c = LEAD_CATS.find(x => x[0] === cat), me = T(G.me.tid);
  const elig = Object.values(G.P).filter(p => p.tid >= 0 && p.s && p.s[0] >= Math.max(3, (T(p.tid).w + T(p.tid).l) * 0.5));
@@ -7453,6 +7641,7 @@ function mMenu() {
  return `${sheetHead("Menu")}<div class="stack">
   ${G && G.me ? `<p class="small muted">${saveStatus()}</p>` + btn("saveNow", "Save now", {}) : ""}${btn("how", "How it works", {})}${btn("hallview", "Hall of fame and badges", {})}${G && G.me ? btn("dlnow", "Download a backup file", {}) : ""}${btn("backup", "Backup code and restore", {})}
   ${btn("pref", `Animations: ${pr.anim === "off" ? "off" : "on"}`, {k: "anim"})}${btn("pref", `Tips: ${pr.tips === false ? "off" : "on"}`, {k: "tips"})}
+  ${G && G.me ? btn("dmore", dashMore() ? "Home screen: full view (switch to simple)" : "Home screen: simple view (switch to full)", {k: dashMore() ? 0 : 1}) : ""}
   ${G && G.me ? btn("cmode", coachMode() ? "Mode: Coach mode (staff runs the business side)" : "Mode: GM mode (you make every call)", {}) : ""}
   ${G && G.me ? btn("confirm", "Start over…", {k: "restart"}) : ""}</div>
   <p class="tiny muted">A fictional simulation. Team names and statistics come from public data (Barttorvik T-Rank); players, coaches and events are invented and are not claims about real people.</p>`;
@@ -7472,11 +7661,12 @@ function mHow() {
  <p><b>Rosters.</b> Every program gets 15 invented players whose ratings, weighted by minutes and shot share, reproduce that team's real numbers. Better shooters take more threes, ball-handlers decide turnovers, bigs decide rebounding and rim protection. When you change minutes, the lineup or the scheme, those numbers move.</p>
  <p><b>Games.</b> A possession-by-possession engine plays every game: about 67 possessions a side, turnovers, shooting fouls, threes, offensive rebounds, assists, blocks and end-of-game fouling. Home court is worth about 3.3 points. When you coach a game, it stops at halftime and at each minute of a close finish, and also when the moment calls for it: the other team goes on a run (call one of your four timeouts, change defenses or ride it out), a starter picks up his second foul in the first half (sit him, give him four minutes or keep him in), the under-12 media timeout of the second half, and the last possession of a close game (hold for the last shot, isolation, pick-and-roll, a set play for a three, or fouling up three). Every choice shows its win chance, and Sim the rest finishes the game. The rules committee is weighing a switch from halves to four 10-minute quarters; if a vote passes in a rules-change year, the next season plays quarters, with team fouls resetting every quarter and two shots on every bonus trip. Across thousands of test games the typical team scores about 73 points on 58 shots, 23 of them threes, and luck alone swings a result by about 10.5 points either way.</p>
  <p><b>Ratings and selection.</b> The game rates teams the way T-Rank does (adjusted efficiency margin) and tracks wins above bubble. After week 5 the NET rankings come out: adjusted net efficiency blended with a results index, and quadrant records are cut by the opponent's NET rank and the site. The committee takes the conference champions plus the best at-large resumes: 68 teams through 2026, 76 from 2027 with a 12-game Opening Round for the lowest at-large and automatic qualifiers. Teams left out can play on. The College Basketball Crown, in Las Vegas, takes the top two from the Big Ten, Big 12 and Big East plus wild cards, and pays NIL prizes: $50K for a quarterfinal win, $100K for a semifinal win, $300K for the title. From 2027 the NIT has 24 teams: the best team left from each of the top 10 conferences, one more each for the ACC and SEC, regular-season champions inside the NET top 125, then at-large teams. The top eight seeds get byes, the better seed hosts, and the final is in Detroit. You can accept an invitation or decline it.</p>
- <p><b>Recruiting and the portal.</b> Each class has about 1,400 prospects rated two to five stars. They weigh playing time, prestige, NIL money, distance from home, coach, facilities, winning, and conference differently. Recruiting points buy calls and visits; only schools that offer can sign him. Every prospect has a national rank and a rank at his position (Top 50, Top 100 and Top 200 badges). The spend button puts your remaining points into calls, the most interest per point, wherever they raise your odds most with the uncommitted recruits you've offered. A recruit who commits to you stays committed: he stops listening to other schools. The transfer portal opens after the title game for 15 days (three windows here). Players leave for more minutes, more money or a bigger stage, and the NBA draft takes the best. The offseason handles them in two stages: first the NBA decisions, then the portal. Winning and a good locker room keep players: an elite team with good chemistry loses at most three or four to the portal in a year, plus anyone whose promise was broken.</p>
+ <p><b>Recruiting and the portal.</b> Each class has about 1,400 prospects rated two to five stars. They weigh playing time, prestige, NIL money, distance from home, coach, facilities, winning, and conference differently. Recruiting points buy calls and visits; only schools that offer can sign him. Every prospect has a national rank and a rank at his position (Top 50, Top 100 and Top 200 badges). Calls are the cheapest contact, but repeat calls to the same recruit in a week fade (each one does less), a second assistant visit in a week counts half, and a head-coach visit lands harder with a recruit who cares about the head coach. The spend button mixes calls, assistant visits, head-coach visits and, for a top target on the fence when the budget has room, an official visit, wherever each point does the most for the uncommitted recruits you've offered. Recruits weigh the most recent contact: a school that was in his living room this week or last gets a bump. A late push on a recruit committed elsewhere can flip him, in the weeks before signing day or on signing day itself; the closer you are in his eyes, the better your chances, and even a little behind leaves a chance. A recruit who commits to you stays committed: he stops listening to other schools. The transfer portal opens after the title game for 15 days (three windows here). Players leave for more minutes, more money or a bigger stage, and the NBA draft takes the best. The offseason handles them in two stages: first the NBA decisions, then the portal. Winning and a good locker room keep players: an elite team with good chemistry loses at most three or four to the portal in a year, plus anyone whose promise was broken.</p>
  <p><b>Money.</b> Schools can share up to $21.3M with athletes in 2026-27. Your basketball share plus the collective is your NIL pool. The operating budget pays staff, recruiting, travel and support. Revenue comes from tickets, donors, conference media money and NCAA tournament units (about $350K a year for six years per game played, split across the conference). Since 2025-26, players sign revenue-share deals. A one-year deal runs through next season. A two-year deal comes with a buyout: if the player transfers before it ends, his new school pays yours, and the money counts against the new school's pool. Players under a buyout are less likely to leave, and at transfer decisions you can offer a two-year deal at 105% of a player's value. A talent fee on tickets (5%, 10% or 15%) sends that money to player pay as tickets sell; crowds shrink a little and the fan base cools each season it's on. All dollar figures are estimates.</p>
  <p><b>Your job.</b> The AD sets a goal each preseason from your projection. Results, staying on budget, controversies and recruiting move your job security. Win and other programs call; lose and you may be fired. Strong programs get invited to stronger conferences.</p>
  <p><b>Playbook identity.</b> The offensive system you run becomes the program's identity. Each straight season with the same one adds mastery, up to four seasons, worth about a point and a half per 100 possessions at the top; a new system starts over. Players and prospects whose skills suit your system (the top quarter at their position) are tagged, and they rate your program higher for it.</p>
  <p><b>Coaches.</b> Every head coach has an identity: pace, shot profile, offense, rebounding approach and defense. Computer-run programs get theirs from the team's real style in the data (tempo, three-point rate, turnover and foul rates), so a team that played slow, physical pack-line defense in real life still does. You inherit your predecessor's scheme. Opposing benches adjust at halftime and under four minutes, and scouting reports tell you what to expect.</p>
+ <p><b>Injuries.</b> Teams average about five injuries a season between games and practice. Most are minor: a day-to-day knock makes him a game-time decision for the next game (he sits about half the time). Others cost one to nine weeks, and about one team in nine loses a player for the season to a torn ACL or Achilles. Risk grows with minutes, a fragile make-up, poor conditioning and the weeks right after a return; good sports medicine and charter travel lower it, and top-tier sports medicine sometimes gets a player back a week early. In a game you coach, injuries happen as it's played: if one of yours goes down with a minor injury you can let him try to play through it, with a 40% chance he makes it worse. The roster page has an injury report, and the scouting report lists who the other team is missing.</p>
  <p><b>Weekly life.</b> Your players get a little better every week of the season, more with a strong development assistant and hard workers. Rivalry games draw louder crowds and count extra with fans and the AD. Developments around the program offer choices with stated odds.</p>
  <p><b>Promises, redshirts and compliance.</b> Promises of minutes or a starting job are checked after the season; keeping them builds trust, which makes future promises more convincing, and breaking them sends players to the portal. Before 2027-28 you can redshirt a player who hasn't played; long injuries can earn a medical hardship waiver. Risky choices can bring an NCAA inquiry, which ends in penalties from a fine up to scholarship cuts, a postseason ban or a show-cause order.</p>
  <p><b>The people above you.</b> Your athletic director and university president each have a priority (winning now, the bottom line, a clean program or patient building) that weights the season review. They change over time.</p>
@@ -7595,7 +7785,7 @@ function act(a, k, k2, el) {
  if (a === "board") { if (!G.rec.board.includes(+k)) G.rec.board.push(+k); save(); render(); toast("Added to your board"); return; }
  if (a === "unboard") { G.rec.board = G.rec.board.filter(x => x !== +k); save(); render(); return; }
  if (a === "cpspend") { if (spendCoachPoint(k)) { save(); render(); toast(`${SKILLS[k]} ${sk(k)}`); } return; }
- if (a === "autorec") { const r = autoRecruit(); if (!r.n) toast("Nothing to spend on: offer some uncommitted recruits first"); else { const top = Object.entries(r.by).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id, c]) => `${pShort(G.P[id])} ${c}`).join(", "); toast(`${r.n} call${r.n > 1 ? "s" : ""}: ${top}${Object.keys(r.by).length > 3 ? ", …" : ""}`); } save(); if (UI.modal) renderModal(); render(); return; }
+ if (a === "autorec") { const r = autoRecruit(); if (!r.n) toast("Nothing to spend on: offer some uncommitted recruits first"); else { const top = Object.entries(r.by).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id, c]) => `${pShort(G.P[id])} ${c}`).join(", "); const L = {call: ["call", "calls"], asst: ["assistant visit", "assistant visits"], hc: ["head-coach visit", "head-coach visits"], ov: ["official visit", "official visits"]}; const what = Object.entries(r.acts).map(([k, c]) => `${c} ${L[k][c > 1 ? 1 : 0]}`).join(", "); toast(`${what}. Most to ${top}${Object.keys(r.by).length > 3 ? ", …" : ""}`); } save(); if (UI.modal) renderModal(); render(); return; }
  if (a === "ract") { const err = doRecruit(+k, k2); if (err) toast(err.replace(/^✓/, "")); else toast(RACT[k2].lbl + " done"); save(); if (UI.modal) renderModal(); render(); return; }
  if (a === "prospect") { openModal({k: "prospect", id: +k}); return; }
  if (a === "offer") { openModal({k: "offer", id: +k}); return; }
@@ -7623,7 +7813,11 @@ function act(a, k, k2, el) {
  if (a === "dpick") { const dc = G.dep.dchoice || (G.dep.dchoice = {}), c = dc[+k] || (dc[+k] = {}); c.raise = +k2 || 0; save(); render(); return; }
  if (a === "draftDecDone") { resolveDraftDecisions(); offAdvance(); save(); render(); scrollTo({top: 0}); return; }
  if (a === "rfull") { UI.rfull = !UI.rfull; render(); return; }
- if (a === "dmore") { const pr = loadJ("mg_prefs", {}); pr.dmore = +k; saveJ("mg_prefs", pr); render(); scrollTo({top: 0}); return; }
+ if (a === "ndsee") { const p = G.P[+k]; if (!p) return;
+  if (k2 === "mor") { ndSnooze("mor:" + p.id, 4, p.mor); save(); openModal({k: "player", id: p.id}); render(); return; }
+  if (k2 === "inj") { ndSnooze("inj:" + p.id + ":" + (p.injn || "") + ":" + (p.inj > 0 ? "out" : "q"), 60); save(); UI.tab = "team"; UI.sub = "rotation"; render(); scrollTo({top: 0}); return; } }
+ if (a === "bsub") { UI.bsub = k; render(); scrollTo({top: 0}); return; }
+ if (a === "dmore") { const pr = loadJ("mg_prefs", {}); pr.dmore = +k; saveJ("mg_prefs", pr); if (UI.modal && UI.modal.k === "menu") closeModal(); render(); scrollTo({top: 0}); return; }
  if (a === "cmode") { G.cm = G.cm ? 0 : 1; toast(G.cm ? "Coach mode: your staff runs the business side" : "GM mode: every call is yours"); if (G.cm) offAdvance(); save(); render(); if (UI.modal) renderModal(); return; }
  if (a === "sideAns") { sideAnswer(k); save(); render(); return; }
  if (a === "rpick") { const c = G.dep.choice[+k] || (G.dep.choice[+k] = {}); if (k2 === "raise") { const p = P(); c.raise = c.raise ? 0 : Math.max(0, Math.round((marketValue(p) * 0.95 - (p.pay || 0)) / 1000) * 1000); c.extOn = 0; c.ext = 0; } else if (k2 === "ext") { const p = P(); c.extOn = c.extOn ? 0 : 1; c.ext = c.extOn ? extendAmt(p) : 0; if (c.extOn) c.raise = 0; } else c.promise = c.promise ? 0 : 1; save(); render(); return; }
@@ -7640,7 +7834,7 @@ function act(a, k, k2, el) {
  if (a === "toBudget") { toBudget(); offAdvance(); save(); render(); scrollTo({top: 0}); return; }
  if (a === "fin") { G.fin[k] = +k2; G.fin.recb = [0.2, 0.45, 0.7, 0.95][G.fin.rec]; save(); render(); return; }
  if (a === "askpool") { const t = T(G.me.tid); if (R() < poolAskOdds()) { const add = Math.round(t.pool * 0.15 / 1e4) * 1e4; t.pool += add; G.fin.asked = `Approved: +${money(add)}.`; } else { G.me.sec = clamp(G.me.sec - 2, 0, 100); G.fin.asked = "Turned down. The AD wasn't pleased. You can ask again next summer."; } G.fin.askedY = G.year; save(); render(); return; }
- if (a === "hire") { const c = G.staffPool[+k]; if (!c) return; G.staff[c.role] = c; G.staffPool.splice(+k, 1); if (c.alum) { G.alumStaff = (G.alumStaff || []).filter(x => x.n !== c.n); addNews(`${c.n} joins your staff as ${STAFF_ROLES[c.role].toLowerCase()}. He played for ${c.alum.played}.`, ""); } save(); render(); toast(`${c.n} hired`); return; }
+ if (a === "hire") { const c = G.staffPool[+k]; if (!c) return; const was = G.staff[c.role]; G.staff[c.role] = c; G.staffPool.splice(+k, 1); G.staffHired = (G.staffHired || []).concat([{n: c.n, role: c.role, r: c.r, was: was ? was.n : "", y: G.year}]).slice(-20); if (c.alum) { G.alumStaff = (G.alumStaff || []).filter(x => x.n !== c.n); addNews(`${c.n} joins your staff as ${STAFF_ROLES[c.role].toLowerCase()}. He played for ${c.alum.played}.`, ""); } save(); render(); toast(`${c.n} hired`); return; }
  if (a === "lobby") { const c = [0, 250000, 120000, 60000, 30000][confTier(T(G.me.tid).conf)]; G.me.lobby = (G.me.lobby || 0) + 6; G.fin.evOps = (G.fin.evOps || 0) + c; toast("Your AD made some calls"); save(); render(); return; }
  if (a === "toSchedule") { toSchedule(); offAdvance(); save(); render(); scrollTo({top: 0}); return; }
  if (a === "spick") { if ((G.ncOffers.rounds[k] || [])[0] && G.ncOffers.rounds[k][0].lock) return; G.ncOffers.pick[k] = +k2; save(); render(); return; }
