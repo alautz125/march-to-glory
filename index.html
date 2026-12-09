@@ -1116,6 +1116,27 @@ html[data-anim="off"] .cele-net .held { animation: none; opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .cele-net .held { animation: none; opacity: 1; } }
 .fbg.open { border-style: dashed; background: transparent; }
 .fbg.open .fbr + .fbr { border-top-style: dashed; }
+
+/* ===================== v23: smoother play ===================== */
+.cta-in .btn.more { flex: 0 0 auto; width: var(--ctah); padding: 0; display: grid; place-items: center; }
+.cta-in .btn.more svg { width: 22px; height: 22px; }
+.wir .wrs { display: flex; flex-wrap: wrap; gap: var(--space-2xs); margin-block: var(--space-xs); }
+.wr { display: inline-flex; gap: 5px; align-items: baseline; padding: 4px 9px; border-radius: var(--radius-pill); font-size: var(--text-sm); background: var(--color-paper-2); border: 1px solid var(--color-rule); cursor: pointer; }
+.wr b { font-variant-numeric: tabular-nums; } .wr.w b { color: var(--color-win); } .wr.l b { color: var(--color-loss); }
+.wnews { margin: var(--space-3xs) 0 var(--space-xs); padding-left: 1.1em; font-size: var(--text-sm); display: grid; gap: 2px; }
+.wir h3 { margin: var(--space-xs) 0 0; }
+.tgl { display: flex; align-items: center; gap: var(--space-xs); margin-top: var(--space-sm); font-size: var(--text-sm); }
+.tgl input { width: 18px; height: 18px; accent-color: var(--color-accent); }
+.glt { text-decoration: underline dotted color-mix(in oklab, currentColor 55%, transparent); text-underline-offset: 3px; cursor: help; }
+th.glt .th-sort { text-decoration: inherit; }
+#glpop { position: fixed; z-index: var(--z-tooltip); display: grid; gap: 2px; padding: var(--space-sm); border-radius: var(--radius-part); background: var(--color-ink); color: var(--color-paper); box-shadow: 0 8px 24px rgb(0 0 0 / 0.25); font-size: var(--text-sm); }
+#glpop b { font: 600 var(--text-md)/1.1 var(--font-display); } #glpop span { opacity: 0.8; font-size: var(--text-xs); } #glpop p { margin: 4px 0 2px; line-height: 1.35; }
+#glpop .link { justify-self: start; color: inherit; }
+.keys .li { gap: var(--space-sm); } kbd { display: inline-block; min-width: 4.8em; padding: 2px 7px; border-radius: 5px; border: 1px solid var(--color-rule); border-bottom-width: 2px; background: var(--color-paper-2); font: 600 var(--text-xs)/1.5 var(--font-outlier); text-align: center; }
+.slot.cur { background: color-mix(in oklab, var(--color-accent-soft) 60%, transparent); border-radius: var(--radius-part); }
+.slot .rowx { gap: var(--space-2xs); }
+.cta-in:has(.more) .btn.sec:not(.more) { padding-inline: var(--space-md); }
+.cta-in:has(.more) .btn.pri { font-size: var(--text-sm); text-wrap: balance; line-height: 1.2; }
 </style>
 </head>
 <body>
@@ -4893,7 +4914,7 @@ function weekEnd() {
  G.rec.rp = deadWeek(G.wk + 1) ? 0 : Math.round(rpPerWeek() * OPEN_BOOST * (G.rec.half ? 0.5 : 1)); if (!deadWeek(G.wk + 1)) G.rec.half = 0; G.rec.hc = 0; G.rec.ov = 0; G.rec.tw = {};
  if (G.wk + 1 === DEAD_WEEKS[0]) addNews("Recruiting dead period: no calls or visits until the last four weeks of the regular season. Recruits can still commit.", "rec");
  if (G.wk + 1 === DEAD_WEEKS[1] + 1) addNews("The dead period is over: recruiting contact reopens for the stretch run.", "rec");
- rulesWeek(); G.wk++;
+ rulesWeek(); wirRecord(); G.wk++;
  G.weekStop = 1;
  if (G.wk >= NWEEKS) { startConfTourneys(); G.weekStop = 0; return; }
  maybeEvent();
@@ -5757,6 +5778,236 @@ function themeCard(g, me) {
   <div class="chips">${o.map(([k, lb]) => `<button class="chip" data-act="theme" data-k="${k}" aria-pressed="${k === th}">${esc(lb)}</button>`).join("")}</div><p class="small muted">The students' call, with your input. It's for the look of the night: it doesn't change the odds.</p></section>`;
 }
 
+/* ============ Smoother play: sim ahead, the week in review, the glossary, keyboard shortcuts, careers ============ */
+
+// ---------- which games matter ----------
+function quad1(g) {
+ const me = G.me.tid, o = oppOf(g); if (!o || o.id === undefined || g.a < 0) return false;
+ const r = netRank(o) || (o.rt ? o.rt.rk : 999), site = g.neu ? "n" : isMe(g.h) ? "h" : "a";
+ return (site === "h" && r <= 30) || (site === "n" && r <= 50) || (site === "a" && r <= 75);
+}
+function gameMatters(g) {
+ if (!g) return ""; if (g.k === "ct" || g.k === "ncaa" || isSide(g)) return "Postseason game";
+ if (g.a < 0) return ""; const me = T(G.me.tid), o = oppOf(g);
+ if (g.rv) return `Rivalry game vs ${o.n}`;
+ const ork = pollRank(o.id); if (ork) return `vs No. ${ork} ${o.n}`;
+ const od = G.wk >= 2 ? bidOdds(me) : 0.5; if (od > 0.12 && od < 0.88 && quad1(g)) return `A Quad 1 chance vs ${o.n}`;
+ if (g.k === "conf" && G.wk >= NWEEKS - 4) { const st = confStandings(me.conf), i = st.findIndex(t => t.id === me.id), j = st.findIndex(t => t.id === o.id); if (i >= 0 && i < 3 && j >= 0 && j < 3) return `A title-race game vs ${o.n}`; }
+ if (g.sn) return "Senior Night";
+ return "";
+}
+function nextBigGame() { return G.sched.filter(g => !g.done && (isMe(g.h) || isMe(g.a)) && g.r < REG_ROUNDS).sort((a, b) => a.r - b.r).find(g => gameMatters(g)) || null; }
+
+// ---------- sim ahead: stops when something needs you ----------
+function stopSnap() { const me = T(G.me.tid), top8 = me.ros.map(id => ovr(G.P[id])).sort((a, b) => b - a)[7] || 0; return {top8, out: new Set(me.ros.filter(id => G.P[id].inj > 0)), sad: new Set(me.ros.filter(id => (G.P[id].mor || 70) < 40)), cs: !!G.case}; }
+function stopCheck(b) {
+ const me = T(G.me.tid);
+ if (G.ev) return "a story needs your answer";
+ if (G.case && !b.cs) return "the NCAA opened a compliance case";
+ const hurt = me.ros.map(id => G.P[id]).find(p => p.inj > 0 && !b.out.has(p.id) && ovr(p) >= b.top8);
+ if (hurt) return `${pName(hurt)} is hurt: ${injLine(hurt)}`;
+ const sad = me.ros.map(id => G.P[id]).find(p => (p.mor || 70) < 40 && !b.sad.has(p.id) && ovr(p) >= b.top8);
+ if (sad) return `${pName(sad)} is unhappy (morale ${Math.round(sad.mor)})`;
+ return "";
+}
+const SIM_T = {week: "One week", next: "To my next big game", conf: "To conference play", ct: "To the conference tournament", sel: "To Selection Sunday"};
+function simTo(t, opt) {
+ opt = opt || {}; let reason = "", weeks = 0, games = 0, recSpent = 0; const b = stopSnap(), w00 = G.wk, myG = () => G.sched.filter(g => g.done && (isMe(g.h) || isMe(g.a))).length, g0 = myG();
+ for (let guard = 0; guard < 120; guard++) {
+  if (G.ev) { reason = "a story needs your answer"; break; }
+  if (G.phase === "season") {
+   if (t === "conf" && G.wk >= 6) break;
+   if (t === "week" && G.wk > w00) break;
+   if (t === "next") { const g = pend() || nextMyGame(); if (g && gameMatters(g)) break; }
+   if (opt.rec && !coachMode() && G.rec && G.rec.rp > 0 && !inDeadPeriod()) { const r = autoRecruit(); recSpent += r.n || 0; }
+   const w0 = G.wk; simWeek(); if (G.wk > w0) weeks++;
+   const s = stopCheck(b); if (s) { reason = s; break; }
+   if (G.phase === "season" && G.wk === w0 && !G.ev) break; // nothing moved: don't spin
+   continue;
+  }
+  if (G.phase === "ctourn") {
+   if (t === "ct" || t === "conf" || t === "week") break;
+   if (t === "next" && (ctMyGameToday() || pend())) break;
+   const q = pend(); if (q) { simMine(q); continue; }
+   const g = ctPlayDay(); if (g) simMine(g);
+   continue;
+  }
+  break;
+ }
+ return {reason, weeks, games: myG() - g0, recSpent};
+}
+function simAheadSheet() {
+ const P = G.phase, nb = P === "season" ? nextBigGame() : null, pr = loadJ("mg_prefs", {}), rec = pr.simrec !== false;
+ const opt = (k, l, d, dis) => `<button class="opt" data-act="simgo" data-k="${k}"${dis ? " disabled" : ""}><b>${esc(l)}</b><small>${d}</small></button>`;
+ const L = [];
+ if (P === "season") {
+  L.push(opt("week", "One week", `Plays week ${G.wk + 1}: ${G.sched.filter(g => !g.done && (isMe(g.h) || isMe(g.a)) && weekOf(g.r) === G.wk).length} of your games.`));
+  L.push(opt("next", "To my next big game", nb ? `Stops before ${esc(gameMatters(nb))}, week ${weekOf(nb.r) + 1}. Big games are rivals, ranked teams, Quad 1 chances while you're on the bubble, and late title-race games.` : "No big games left on the schedule as things stand: this sims to the conference tournament.", false));
+  if (G.wk < 6) L.push(opt("conf", "To conference play", `Sims the rest of the non-conference schedule (through week 6).`));
+  L.push(opt("ct", "To the conference tournament", `Sims the rest of the regular season, ${NWEEKS - G.wk} week${NWEEKS - G.wk === 1 ? "" : "s"}.`));
+ }
+ if (P === "season" || P === "ctourn") L.push(opt("sel", "To Selection Sunday", P === "ctourn" ? "Plays out the conference tournaments, your games included." : "The regular season and the conference tournaments, your games included."));
+ if (P === "ctourn" && ctAlive()) L.splice(0, 0, opt("next", "To my next tournament game", "Sims the other conferences' games until you play."));
+ return `${sheetHead("Sim ahead", "Stops early if something needs you")}<div class="stack">${L.join("")}</div>
+  ${!coachMode() ? `<label class="tgl"><input type="checkbox" data-act="simrec"${rec ? " checked" : ""}> Let the staff spend recruiting points along the way</label>` : ""}
+  <p class="small muted">It stops early for a story that needs your answer, a key player's injury, a starter turning unhappy, or an NCAA case. Your Home screen shows what happened in the week in review.</p>`;
+}
+function simGo(t) {
+ const pr = loadJ("mg_prefs", {}); G.lastEv = null; wirMark();
+ const r = simTo(t, {rec: pr.simrec !== false});
+ UI.simStopEv = !!G.ev; UI.simStop = r.reason ? `Stopped early: ${r.reason}.` : t === "next" && G.phase === "season" && (pend() || nextMyGame()) ? `Up next: ${gameMatters(pend() || nextMyGame())}.` : "";
+ closeModal(); save(); UI.tab = "home"; render(); scrollTo({top: 0});
+ toast(r.reason ? `Stopped: ${r.reason}` : `Simmed ${r.games} game${r.games === 1 ? "" : "s"}${r.recSpent ? `; staff spent ${r.recSpent} recruiting points` : ""}`);
+}
+
+// ---------- the week in review ----------
+function wirRecord() {
+ if (!G.me) return; const me = T(G.me.tid), w = G.wk, rs = WEEKS[w] || [], pi = G.polls.length - 1;
+ const games = G.sched.filter(g => g.done && rs.includes(g.r) && (isMe(g.h) || isMe(g.a))).map(g => { const h = isMe(g.h); return {o: h ? g.a : g.h, loc: g.neu ? "n" : h ? "h" : "a", my: h ? g.hs : g.as, th: h ? g.as : g.hs, id: g.id}; });
+ const ups = G.sched.filter(g => g.done && rs.includes(g.r) && g.a >= 0 && g.h >= 0).map(g => { const wi = winOf(g), l = wi === g.h ? g.a : g.h, lr = pollRank(l, pi - 1), wr = pollRank(wi, pi - 1); return lr && lr <= 10 && (!wr || wr - lr >= 10) && !isMe(wi) && !isMe(l) ? {w: wi, l, lr, s: Math.max(g.hs, g.as) + "-" + Math.min(g.hs, g.as)} : null; }).filter(Boolean).sort((a, b) => a.lr - b.lr).slice(0, 3);
+ const st = confStandings(me.conf), cpos = st.findIndex(t => t.id === me.id) + 1;
+ const news = G.news.filter(n => n.y === G.year && n.w === w).slice(0, 6).map(n => n.t).filter(t => !/^(Win|Loss)\b/.test(t)).slice(0, 4);
+ const tr = G.trend && G.trend.y === G.year ? G.trend.n : [];
+ const rec = {y: G.year, w, games, ap0: pi > 0 ? pollRank(me.id, pi - 1) : 0, ap: pollRank(me.id), net0: tr[pi - 1] || 0, net: netRank(me), od: w >= 2 ? +bidOdds(me).toFixed(3) : null, cpos, cw: me.cw, cl: me.cl, rec: recStr(me), ups, news};
+ G.wirL = (G.wirL || []).filter(x => x.y === G.year && x.w !== w).concat([rec]).slice(-20);
+}
+function wirMark() { const L = (G.wirL || []).filter(x => x.y === G.year); G.wirSeen = L.length ? G.year * 100 + L[L.length - 1].w : G.wirSeen; }
+function wirCard() {
+ if (!G.me || !["season", "ctourn", "selection"].includes(G.phase)) return "";
+ if (UI.simStopEv && !G.ev) { UI.simStop = ""; UI.simStopEv = false; } // the story's been answered
+ const seen = G.wirSeen || 0, L = (G.wirL || []).filter(x => x.y === G.year && x.y * 100 + x.w > seen); if (!L.length) return UI.simStop ? `<div class="banner info small">${esc(UI.simStop)}</div>` : "";
+ const a = L[0], z = L[L.length - 1], me = T(G.me.tid), games = L.flatMap(x => x.games), od0 = L.length > 1 ? L[0].od : (G.wirL.find(x => x.y === G.year && x.w === a.w - 1) || {}).od;
+ const loc = x => x.loc === "h" ? "vs" : x.loc === "a" ? "at" : "vs", nm = id => id >= 0 && T(id) ? `${pollRank(id) ? "No. " + pollRank(id) + " " : ""}${esc(T(id).n)}` : "a non-D1 team";
+ const res = games.map(x => `<span class="wr ${x.my > x.th ? "w" : "l"}" data-act="box" data-k="${x.id}"><b>${x.my > x.th ? "W" : "L"} ${x.my}-${x.th}</b> ${loc(x)} ${nm(x.o)}</span>`).join("");
+ const apL = z.ap ? `No. ${z.ap}${a.ap0 && a.ap0 !== z.ap ? ` <span class="${z.ap < a.ap0 ? "good" : "bad"}">${z.ap < a.ap0 ? "▲" : "▼"}${Math.abs(a.ap0 - z.ap)}</span>` : !a.ap0 ? ' <span class="good">new</span>' : ""}` : a.ap0 ? `Out <span class="bad">from No. ${a.ap0}</span>` : "Unranked";
+ const netL = z.net ? `${z.net}${a.net0 && a.net0 !== z.net ? ` <span class="${z.net < a.net0 ? "good" : "bad"}">${z.net < a.net0 ? "▲" : "▼"}${Math.abs(a.net0 - z.net)}</span>` : ""}` : "-";
+ const odL = z.od !== null && z.od !== undefined ? `${pct(z.od)}${od0 !== null && od0 !== undefined && Math.round((z.od - od0) * 100) ? ` <span class="${z.od > od0 ? "good" : "bad"}">${sgn(Math.round((z.od - od0) * 100), 0)}</span>` : ""}` : "-";
+ const news = [...new Set(L.flatMap(x => x.news))].slice(0, 4), ups = L.flatMap(x => x.ups).slice(0, 3);
+ const title = a.w === z.w ? `Week ${z.w + 1} in review` : `Weeks ${a.w + 1}-${z.w + 1} in review`;
+ return `<section class="card wir"><div class="between"><h2 class="ttl">${title}</h2>${btn("wirok", "Got it", {c: "sm"})}</div>${UI.simStop ? `<div class="banner info small">${esc(UI.simStop)}</div>` : ""}
+  ${res ? `<div class="wrs">${res}</div>` : `<p class="small muted">No games for you${a.w === z.w ? " this week" : ""}.</p>`}
+  <div class="kpis" style="--cn:4">${kpi(z.rec, `Record, ${z.cw}-${z.cl} conf.`)}${kpi(apL, "AP poll")}${kpi(netL, "NET")}${kpi(odL, "NCAA odds")}</div>
+  ${z.cpos ? `<p class="small">${z.cpos === 1 ? "First" : ordinal(z.cpos)} in the ${esc(confName(me.conf, G.year))}.</p>` : ""}
+  ${news.length ? `<h3 class="small muted">Around the program</h3><ul class="wnews">${news.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+  ${ups.length ? `<h3 class="small muted">Around the country</h3><ul class="wnews">${ups.map(u => `<li>No. ${u.lr} ${esc(T(u.l).n)} lost to ${esc(T(u.w).n)}, ${u.s}.</li>`).join("")}</ul>` : ""}</section>`;
+}
+function ordinal(n) { const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+
+// ---------- the glossary: tap an abbreviation ----------
+const GLOSS = {
+ NET: ["NCAA Evaluation Tool", "The selection committee's ranking. Here it blends adjusted efficiency with results (wins above bubble). It comes out after week 5."],
+ AP: ["Associated Press poll", "The weekly top 25, voted by sportswriters. It moves on wins and losses more than on margin."],
+ "AP poll": ["Associated Press poll", "The weekly top 25, voted by sportswriters. It moves on wins and losses more than on margin."],
+ OVR: ["Overall rating", "A player's current ability on a 1-99 scale, from his individual ratings weighted by position."],
+ Overall: ["Overall rating", "A player's current ability on a 1-99 scale, from his individual ratings weighted by position."],
+ POT: ["Potential", "The overall rating he could reach with good development. Exact numbers need scouting; otherwise you see a range."],
+ Potential: ["Potential", "The overall rating he could reach with good development. Exact numbers need scouting; otherwise you see a range."],
+ WAB: ["Wins above bubble", "How many more games you've won than a bubble team would have against your schedule. The committee's favorite resume number."],
+ Q1: ["Quadrant 1", "Wins against the best opponents by NET and site: home vs. 1-30, neutral vs. 1-50, away vs. 1-75."], "Quad 1": ["Quadrant 1", "Wins against the best opponents by NET and site: home vs. 1-30, neutral vs. 1-50, away vs. 1-75."],
+ "Quad 1 chances": ["Quadrant 1 games", "Games that would count as Quad 1: home vs. NET 1-30, neutral vs. 1-50, away vs. 1-75."],
+ Q2: ["Quadrant 2", "Home vs. NET 31-75, neutral vs. 51-100, away vs. 76-135."], "Quad 2 chances": ["Quadrant 2 games", "Home vs. NET 31-75, neutral vs. 51-100, away vs. 76-135."],
+ Q3: ["Quadrant 3", "Home vs. NET 76-160, neutral vs. 101-200, away vs. 136-240."], Q4: ["Quadrant 4", "Everything below Quadrant 3. A loss here hurts a resume."],
+ NIL: ["Name, image and likeness", "What players are paid: revenue sharing from the school plus collective and endorsement money. It comes out of your player pool."],
+ "NIL pool": ["Player pool", "The money you can spend on players this year: revenue sharing plus collective funds."], "NIL deal": ["NIL deal", "What he's paid this season from your player pool."],
+ "eFG%": ["Effective field goal percentage", "Field goal percentage with threes worth 1.5 twos: (FG + 0.5 x 3PM) / FGA."],
+ "FG%": ["Field goal percentage", "Made shots divided by attempts, twos and threes together."], "3P%": ["Three-point percentage", "Made threes divided by three-point attempts."], "FT%": ["Free throw percentage", "Made free throws divided by attempts."],
+ "3P": ["Three-pointers", "Threes made and attempted."], FG: ["Field goals", "Shots made and attempted."], TO: ["Turnovers", "Possessions lost without a shot: steals, travels, offensive fouls, shot-clock violations."],
+ Stl: ["Steals", "Turnovers forced by taking the ball."], Blk: ["Blocks", "Shots blocked."], Reb: ["Rebounds", "Missed shots grabbed, offensive and defensive."], Ast: ["Assists", "Passes that lead directly to a made basket."], Min: ["Minutes", "Minutes played, per game unless it says otherwise."],
+ Tempo: ["Tempo", "Possessions per 40 minutes. About 68 is average in Division I."], Pace: ["Pace", "Possessions per 40 minutes. About 68 is average in Division I."],
+ "Adj. offense": ["Adjusted offensive efficiency", "Points scored per 100 possessions, adjusted for opponents and site. Higher is better."], "Adj. defense": ["Adjusted defensive efficiency", "Points allowed per 100 possessions, adjusted for opponents and site. Lower is better."],
+ AdjOE: ["Adjusted offensive efficiency", "Points scored per 100 possessions, adjusted for opponents and site. Higher is better."], AdjDE: ["Adjusted defensive efficiency", "Points allowed per 100 possessions, adjusted for opponents and site. Lower is better."],
+ Margin: ["Adjusted efficiency margin", "Adjusted offense minus adjusted defense: how many points per 100 possessions better than an average team you'd be."],
+ F4: ["Final Four", "The national semifinals: the last four teams in the NCAA tournament."], Rtg: ["Rating", "The power rating's rank or value, from adjusted efficiency margin."],
+ "NCAA odds": ["NCAA tournament odds", "Your chance of making the field, from where you'd land in the bracket if the season ended now plus the games left."],
+ Seed: ["NCAA seed", "Your line in the bracket, 1 to 16. Higher seeds get easier early games."], WR: ["WAB rank", "Rank by wins above bubble."],
+ GP: ["Games played", "Games he appeared in."], G: ["Games", "Games played."], Pts: ["Points", "Points scored, per game unless it says otherwise."]
+};
+function glossMark(root) {
+ if (!root) return;
+ root.querySelectorAll("th, .kpi > span").forEach(el => { if (el.dataset.gl !== undefined) return; const t = (el.dataset.lbl || el.textContent || "").trim(); if (GLOSS[t]) { el.dataset.gl = t; el.classList.add("glt"); } else el.dataset.gl = ""; });
+ root.querySelectorAll('[data-gl=""]').forEach(el => el.removeAttribute("data-gl"));
+}
+function glHide() { const p = document.getElementById("glpop"); if (p) p.remove(); }
+function glShow(el, k) {
+ glHide(); const g = GLOSS[k]; if (!g) return;
+ const p = document.createElement("div"); p.id = "glpop"; p.setAttribute("role", "tooltip");
+ p.innerHTML = `<b>${esc(k)}</b><span>${esc(g[0])}</span><p>${esc(g[1])}</p><button class="link small" data-act="glossary">All terms</button>`;
+ document.body.appendChild(p);
+ const r = el.getBoundingClientRect(), w = Math.min(300, innerWidth - 24), x = clamp(r.left + r.width / 2 - w / 2, 12, innerWidth - w - 12), below = r.bottom + 8, ph = p.offsetHeight || 120;
+ p.style.width = w + "px"; p.style.left = x + "px"; p.style.top = (below + ph > innerHeight - 12 ? Math.max(12, r.top - ph - 8) : below) + "px";
+}
+document.addEventListener("click", e => {
+ const el = e.target.closest && e.target.closest("[data-gl]");
+ if (!el) { if (!(e.target.closest && e.target.closest("#glpop"))) glHide(); return; }
+ const k = el.dataset.gl; if (!k) return;
+ if (el.tagName === "TH") { const seen = loadJ("mg_gl", {}); if (seen[k]) { glHide(); return; } seen[k] = 1; saveJ("mg_gl", seen); } // a header sorts; its definition shows the first time
+ glShow(el, k);
+});
+window.addEventListener("scroll", glHide, {passive: true});
+function mGlossary() {
+ const keys = [...new Set(Object.values(GLOSS).map(g => g[0]))], seen = new Set(), rows = [];
+ for (const [k, g] of Object.entries(GLOSS).sort((a, b) => a[0].localeCompare(b[0]))) { if (seen.has(g[0] + g[1])) continue; seen.add(g[0] + g[1]); rows.push(`<div class="li"><div class="grow"><b>${esc(k)}</b> <span class="muted">${esc(g[0])}</span><small>${esc(g[1])}</small></div></div>`); }
+ return `${sheetHead("Glossary", `${keys.length} terms. Tap a dotted-underlined label anywhere to see its definition.`)}<div class="list">${rows.join("")}</div>`;
+}
+
+// ---------- keyboard shortcuts on desktop ----------
+const KEYS = [["1-6", "Home, Team, Games, Recruit, Program, League"], ["N or Enter", "The main button (next game, sim, continue)"], ["W", "Sim one week"], ["A", "Sim ahead"], ["M", "Menu"], ["G", "Glossary"], ["?", "This list"], ["Esc", "Close a sheet"]];
+const KEYS_GAME = [["1-5", "Pick a call or game plan"], ["C", "Coach the game (pregame)"], ["Space", "Pause or resume while watching"], ["F / V", "Fast / watch speed"], ["K", "Skip to your next call"], ["S", "Sim the rest"], ["Enter", "Back to the season after the final"]];
+function mKeys() { const row = ([k, d]) => `<div class="li"><kbd>${esc(k)}</kbd><span class="grow small">${esc(d)}</span></div>`; return `${sheetHead("Keyboard shortcuts")}<h3 class="small muted">Anywhere</h3><div class="list keys">${KEYS.map(row).join("")}</div><h3 class="small muted">During a game</h3><div class="list keys">${KEYS_GAME.map(row).join("")}</div>`; }
+function keyTyping(e) { const t = e.target; return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
+function clickAct(a, k) { const sel = `[data-act="${a}"]${k !== undefined ? `[data-k="${k}"]` : ""}`, b = document.querySelector(`#modal ${sel}`) || document.querySelector(sel); if (b && !b.disabled) { b.click(); return true; } return false; }
+function onKey(e) {
+ if (e.metaKey || e.ctrlKey || e.altKey || keyTyping(e)) return;
+ const k = e.key, K = k.length === 1 ? k.toLowerCase() : k, M = UI.modal;
+ if (M && M.k === "game" && UI.game) {
+  const U = UI.game;
+  if (/^[1-5]$/.test(K)) { const i = +K - 1; if (U.stage === "pre") clickAct("gplan", i); else if (U.dec) clickAct("gdec", i); e.preventDefault(); return; }
+  if (K === "c" && U.stage === "pre") { clickAct("gcoach"); return; }
+  if (K === " " && U.stage === "live" && !U.dec && !U.gs.done) { e.preventDefault(); liveSpeed(U.pause ? (liveSpd() === "skip" ? "watch" : liveSpd()) : "pause"); return; }
+  if (K === "f" && U.stage === "live") { liveSpeed("fast"); return; } if (K === "v" && U.stage === "live") { liveSpeed("watch"); return; }
+  if (K === "k") { liveSkip(); return; } if (K === "s" && U.stage === "live" && !U.gs.done) { clickAct("gsimrest") || gameSimRest(); return; }
+  if (K === "Enter" && U.gs && U.gs.done) { clickAct("gdone"); e.preventDefault(); return; }
+  return;
+ }
+ if (K === "?") { act("keys"); return; }
+ if (K === "g") { act("glossary"); return; }
+ if (M) return;
+ if (!G || !G.me) return;
+ if (/^[1-6]$/.test(K)) { go(TABS[+K - 1][0]); return; }
+ if (K === "m") { act("menu"); return; }
+ if (K === "n" || (K === "Enter" && (document.activeElement === document.body || !document.activeElement))) { const b = document.querySelector("#cta .btn.pri"); if (b && !b.disabled) { b.click(); e.preventDefault(); } return; }
+ if (K === "w" && G.phase === "season") { act("simweek"); return; }
+ if (K === "a" && (G.phase === "season" || G.phase === "ctourn")) { act("simto"); return; }
+}
+document.addEventListener("keydown", onKey);
+
+// ---------- careers: save slots ----------
+const SLOT_MAX = 5;
+function slotList() { const L = loadJ("mg_slots", null); if (L && typeof L === "object") return L; const m = loadJ("mg_save_meta", null); return m ? {0: {meta: m, at: +(loadJ("mg_save_at", 0) || 0)}} : {}; }
+function slotFree() { const L = slotList(); for (let i = 0; i < SLOT_MAX; i++) if (!L[i]) return i; return -1; }
+function mCareers() {
+ const L = slotList(), ids = Object.keys(L).map(Number).sort((a, b) => (L[b].at || 0) - (L[a].at || 0)), playing = G && G.me;
+ const ago = at => { if (!at) return ""; const m = Math.round((Date.now() - at) / 60000); return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " hr ago" : Math.round(m / 1440) + " days ago"; };
+ const rows = ids.map(i => { const s = L[i], cur = i === SLOT && playing;
+  return `<div class="li wrap slot${cur ? " cur" : ""}"><div class="grow"><b>${esc(String(s.meta || "Saved career"))}</b><small>${cur ? "Playing now · " : ""}Saved ${ago(s.at)}</small></div><div class="rowx">${cur ? "" : btn("slotplay", "Play", {k: i, c: "sm pri"})}${btn("slotdl", "Back up", {k: i, c: "sm"})}${cur ? "" : btn("slotdel", "Delete", {k: i, c: "sm"})}</div></div>`; }).join("");
+ const free = slotFree();
+ return `${sheetHead("Careers", `Up to ${SLOT_MAX} careers in this browser`)}<div class="list">${rows || '<p class="small muted">No saved careers yet.</p>'}</div>
+  <div class="rowx">${btn("slotnew", "New career", {dis: free < 0})}${playing ? btn("slotcopy", "Save a copy of this career", {dis: free < 0}) : ""}</div>
+  <p class="small muted">${free < 0 ? "All five slots are full: delete one to start or copy another. " : ""}A copy is a checkpoint: play on, and if a decision goes wrong you can go back to it. Back up downloads a career as a file you can restore on any device from Menu, Backup code and restore.</p>`;
+}
+async function slotRaw(i) { const key = slotKey(i); let raw = null; try { raw = await idbGet(key); } catch (e) { } if (!raw) { try { raw = localStorage.getItem(key); } catch (e) { } } return raw; }
+async function slotCode(i) { const raw = await slotRaw(i); if (!raw) return null; if (raw.startsWith("gz:")) return "mg1." + raw.slice(3).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); if (raw.startsWith("mg1.")) return raw; return "mg1." + (await gz(raw.slice(3))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+async function slotWrite(i, raw, meta) { let ok = false; try { await idbSet(slotKey(i), raw); ok = true; } catch (e) { } if (!ok) { try { localStorage.setItem(slotKey(i), raw); ok = true; } catch (e) { } } if (ok) { const L = slotList(); L[i] = {meta, at: Date.now()}; saveJ("mg_slots", L); } return ok; }
+async function slotDelete(i) { try { await idbReq("readwrite", st => st.delete(slotKey(i))); } catch (e) { } try { localStorage.removeItem(slotKey(i)); } catch (e) { } const L = slotList(); delete L[i]; saveJ("mg_slots", L); }
+async function slotPlay(i) {
+ if (G && G.me) { clearTimeout(saveTimer); await saveNow(); }
+ const prev = SLOT; SLOT = i; saveJ("mg_slot", i);
+ const ok = await loadSave().catch(() => false);
+ if (!ok) { SLOT = prev; saveJ("mg_slot", prev); toast("That career couldn't be read."); return; }
+ SAVE_META = (slotList()[i] || {}).meta || SAVE_META; NUMK.clear(); FACE_CACHE.clear();
+ closeModal(); UI.setup = null; UI.tab = "home"; render(); scrollTo({top: 0}); toast("Career loaded");
+}
+
 /* ============ UI frame: top bar, progress, tabs, call-to-action, shared widgets ============ */
 const ICON = {
  home: '<path d="M3.5 11 12 4.5l8.5 6.5v8.5a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
@@ -5766,6 +6017,7 @@ const ICON = {
  prog: '<path d="M4 20.5V9l8-5 8 5v11.5M9 20.5v-6h6v6M3 20.5h18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
  league: '<path d="M4 5h4v5H4zM4 14h4v5H4zM16 9.5h4v5h-4zM8 7.5h4v9H8M12 12h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
  menu: '<path d="M5 8h14M5 12h14M5 16h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+ ff: '<path d="M4 6.5v11l7.5-5.5zM12.5 6.5v11L20 12z" fill="currentColor"/>',
  close: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
  med: '<path d="M9.5 4.5h5v5h5v5h-5v5h-5v-5h-5v-5h5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
  alert: '<path d="M12 4 21 19.5H3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10v4.5M12 17v.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
@@ -5838,7 +6090,7 @@ function renderFrame() {
  const dots = {rec: G.phase === "portal" || (G.rec && G.rec.rp >= 20 && ["season", "preseason", "summer"].includes(G.phase)), home: !!G.ev};
  tabs.innerHTML = `<div class="tabs-in">${TABS.map(([k, l]) => `<button class="tab" data-act="tab" data-k="${k}" aria-pressed="${UI.tab === k}">${svg(k)}${l}${dots[k] && UI.tab !== k ? '<i class="dot"></i>' : ""}</button>`).join("")}</div>`;
  const c = ctaFor(); cta.hidden = !c;
- cta.innerHTML = c ? `<div class="cta-in">${c.sec ? btn(c.sec.act, c.sec.l, {c: "sec", k: c.sec.k, dis: c.sec.dis}) : ""}${btn(c.act, c.l, {c: "pri", k: c.k, dis: c.dis})}</div>` : "";
+ cta.innerHTML = c ? `<div class="cta-in">${c.sec ? btn(c.sec.act, c.sec.l, {c: "sec", k: c.sec.k, dis: c.sec.dis}) : ""}${btn(c.act, c.l, {c: "pri", k: c.k, dis: c.dis})}${c.more ? `<button class="btn sec more" data-act="simto" aria-label="Sim ahead" title="Sim ahead (A)"${c.dis ? " disabled" : ""}>${svg("ff")}</button>` : ""}</div>` : "";
 }
 function phaseLabel() {
  const P = G.phase;
@@ -5853,8 +6105,8 @@ function ctaFor() {
  const P = G.phase;
  if (G.ev && ["season", "preseason"].includes(P)) return UI.tab === "home" ? {l: "Respond to the story first", act: "noop", dis: true} : {l: "Respond to the story on Home", act: "tab", k: "home"};
  if (P === "preseason") return {l: "Tip off the season", act: "tipoff"};
- if (P === "season") { const g = nextMyGame(); return {l: g ? `Next game: ${locLbl(g, G.me.tid)} ${T(g.h === G.me.tid ? g.a : g.h) ? abbr(oppOf(g).n) : "opponent"}` : "Sim to next week", act: g ? "pregame" : "simweek", sec: {l: "Sim week", act: "simweek"}}; }
- if (P === "ctourn") { const mine = ctMyGameToday(); return mine ? {l: `Conference tournament: vs ${abbr(oppOf(mine).n)}`, act: "ctday"} : {l: ctAlive() ? "Next tournament day" : "Sim conference tournaments", act: "ctday", sec: ctAlive() ? null : {l: "Sim all", act: "ctall"}}; }
+ if (P === "season") { const g = nextMyGame(); return {l: g ? `Next game: ${locLbl(g, G.me.tid)} ${T(g.h === G.me.tid ? g.a : g.h) ? abbr(oppOf(g).n) : "opponent"}` : "Sim to next week", act: g ? "pregame" : "simweek", sec: {l: "Sim week", act: "simweek"}, more: 1}; }
+ if (P === "ctourn") { const mine = ctMyGameToday(); return mine ? {l: `Conference tournament: vs ${abbr(oppOf(mine).n)}`, act: "ctday", more: 1} : {l: ctAlive() ? "Next tournament day" : "Sim conference tournaments", act: "ctday", sec: ctAlive() ? null : {l: "Sim all", act: "ctall"}, more: 1}; }
  if (P === "selection") return G.side && G.side.inv && !G.side.inv.ans ? {l: "Answer your postseason invitation first", act: "noop", dis: true} : {l: "Start the NCAA tournament", act: "ncaastart"};
  if (P === "ncaa") return {l: `${myGameThisRound() || nitAlive() ? "Play" : "Sim"} the ${NCAA_ROUNDS[G.ncaa.round]}`, act: "ncaaround", sec: myAlive() || nitAlive() ? null : {l: "Sim to the end", act: "ncaaall"}};
  if (P === "review") return {l: "Continue to the offseason", act: "toJobs"};
@@ -5893,17 +6145,17 @@ function openModal(m) { UI.modal = m; renderModal(); }
 function closeModal() { UI.modal = null; $("#modal").hidden = true; $("#modal").innerHTML = ""; }
 function renderModal() {
  const m = UI.modal, el = $("#modal"); if (!m) return;
- const f = {player: mPlayer, box: mBox, game: mGame, menu: mMenu, how: mHow, hall: mHall, prospect: mProspect, offer: mOffer, confirm: mConfirm, backup: mBackup, history: mHistory, scout: mScout, share: mShare}[m.k];
+ const f = {simto: simAheadSheet, gloss: mGlossary, keys: mKeys, careers: mCareers, player: mPlayer, box: mBox, game: mGame, menu: mMenu, how: mHow, hall: mHall, prospect: mProspect, offer: mOffer, confirm: mConfirm, backup: mBackup, history: mHistory, scout: mScout, share: mShare}[m.k];
  const full = m.k === "game", old = el.querySelector(".sheet"), keep = old && el.dataset.k === m.k + (m.id || "") + (m.k === "game" && UI.game ? UI.game.stage + (UI.game.dec || "") : "") ? old.scrollTop : 0;
  el.innerHTML = `<div class="sheet${full ? " full" : ""}" role="dialog" aria-modal="true">${f(m)}</div>`;
  el.dataset.k = m.k + (m.id || "") + (m.k === "game" && UI.game ? UI.game.stage + (UI.game.dec || "") : "");
  if (keep) el.querySelector(".sheet").scrollTop = keep;
- el.hidden = false; fitKpis(el); sortableInit(el); mountNights(el);
+ el.hidden = false; fitKpis(el); sortableInit(el); mountNights(el); glossMark(el);
  if (m.k === "game") afterGameRender();
 }
 function sheetHead(title, sub) { return `<div class="sheet-h"><div class="grow"><h2 class="h-disp">${title}</h2>${sub ? `<p class="sub">${sub}</p>` : ""}</div><button class="iconbtn" data-act="close" aria-label="Close">${svg("close")}</button></div>`; }
 function fitKpis(root) { (root || document).querySelectorAll(".kpis").forEach(el => { const n = el.children.length; el.style.setProperty("--c", n <= 4 ? n : n % 4 === 0 ? 4 : n % 3 === 0 ? 3 : 4); el.style.setProperty("--cn", n === 3 ? 3 : 2); }); }
-function afterRender() { document.documentElement.dataset.anim = loadJ("mg_prefs", {}).anim === "off" ? "off" : "on"; fitKpis(); sortableInit($("#main")); mountNights(); tickNums($("#main")); bracketFocus($("#main")); celeMount(); }
+function afterRender() { document.documentElement.dataset.anim = loadJ("mg_prefs", {}).anim === "off" ? "off" : "on"; fitKpis(); sortableInit($("#main")); mountNights(); tickNums($("#main")); bracketFocus($("#main")); celeMount(); glossMark($("#main")); glossMark($("#top")); }
 
 /* ============ Sortable tables: click a header to sort, again to reverse ============
    Works on every table.tbl. The chosen column and direction are remembered per table
@@ -6607,7 +6859,7 @@ function dashBar() {
  return `<div class="dashbar"><div class="db-date"><b>${fmtDay(dt, true)}, ${dt.getUTCFullYear()}</b><span>${esc(phaseLabel())}</span></div>
   <nav class="db-links" aria-label="Shortcuts">${[["team", "rotation", "Rotation"], ["team", "strategy", "Strategy"], ["games", null, "Schedule"], ["rec", null, "Recruiting"], ["league", null, "Rankings"]].map(([t, s, l]) => `<button class="link small" data-act="dashgo" data-k="${t}" data-k2="${s || ""}">${l}</button>`).join("")}</nav>
   <div class="seg db-mode" role="group" aria-label="Home view">${btn("dmore", "Simple", {k: 0, c: "sm", pressed: !dashMore()})}${btn("dmore", "Full", {k: 1, c: "sm", pressed: dashMore()})}</div>
-  ${c ? `<div class="db-go">${c.sec ? btn(c.sec.act, c.sec.l, {c: "sec", k: c.sec.k, dis: c.sec.dis}) : ""}${btn(c.act, c.l, {c: "pri go", k: c.k, dis: c.dis})}</div>` : ""}</div>`;
+  ${c ? `<div class="db-go">${c.more ? btn("simto", "Sim ahead", {c: "sec", dis: c.dis}) : ""}${c.sec ? btn(c.sec.act, c.sec.l, {c: "sec", k: c.sec.k, dis: c.sec.dis}) : ""}${btn(c.act, c.l, {c: "pri go", k: c.k, dis: c.dis})}</div>` : ""}</div>`;
 }
 function dashMore() { return loadJ("mg_prefs", {}).dmore === 1; }
 function rDashboard() {
@@ -6619,13 +6871,13 @@ function rDashboard() {
  if (P === "selection") feat.push(sideInviteCard(), selectionCard());
  const compact = !dashMore();
  if (!compact) feat.push(nextCard());
- if (compact) return `${dashBar()}<div class="dash-c">${feat.join("")}${needsCard()}${nextCard()}${G.phase === "preseason" || (G.phase === "season" && T(G.me.tid).w + T(G.me.tid).l === 0) ? mediaCard(true) : ""}${rLastGame()}<button class="btn ghost full" data-act="dmore" data-k="1">Full view: calendar, schedule, standings and inbox</button></div>`;
+ if (compact) return `${dashBar()}<div class="dash-c">${feat.join("")}${wirCard()}${needsCard()}${nextCard()}${G.phase === "preseason" || (G.phase === "season" && T(G.me.tid).w + T(G.me.tid).l === 0) ? mediaCard(true) : ""}${rLastGame()}<button class="btn ghost full" data-act="dmore" data-k="1">Full view: calendar, schedule, standings and inbox</button></div>`;
  return `${tipBox("dash", "Your office: the inbox on the left, the next game and the calendar in the middle, the schedule and standings on the right. Continue moves the calendar forward.")}${dashBar()}
 ${rafters()}
   <div class="dash">
    <div class="dcol c2"><div class="p-feature">${feat.join("")}</div><div class="duo">${rOppReport()}${rLastGame()}</div>${pjDash()}${G.phase === "preseason" || (G.phase === "season" && T(G.me.tid).w + T(G.me.tid).l === 0) ? mediaCard(true) : ""}${rCalendar()}</div>
    <div class="dcol c3">${rFixtures()}${rTable()}${rSnapshot()}${rDashGoal()}${rDashRec()}</div>
-   <div class="dcol c1">${needsCard()}${rInbox()}</div>
+   <div class="dcol c1">${wirCard()}${needsCard()}${rInbox()}</div>
   </div><button class="btn ghost full" data-act="dmore" data-k="0">Back to the simple view</button>`;
 }
 
@@ -7634,7 +7886,7 @@ function rStart() {
  const H = loadJ("mg_hall", []);
  return `<section class="band hero"><canvas class="night" aria-hidden="true" data-seed="1" data-hzf="0.64"></canvas>
   <h1>March to Glory</h1><p>Take over any of the 365 Division I programs and build a dynasty: rosters, minutes, schemes, recruiting, the transfer portal, the budget, and the long climb through conference realignment to the national title.</p>
-  <div class="rowx">${has ? btn("continue", "Continue your career", {c: "pri"}) : ""}${btn("newgame", has ? "New career" : "Start a career", {c: has ? "" : "pri"})}</div>
+  <div class="rowx">${has ? btn("continue", "Continue your career", {c: "pri"}) : ""}${btn("newgame", has ? "New career" : "Start a career", {c: has ? "" : "pri"})}${Object.keys(slotList()).length > (has ? 1 : 0) ? btn("careers", `All careers (${Object.keys(slotList()).length})`, {}) : ""}</div>
   ${has ? `<p class="sub">Saved: ${esc(loadSaveMeta())}</p>` : ""}</section>
   <section class="card"><h2 class="ttl">Built on real data</h2><p class="small">Every team's strength and style comes from Barttorvik's T-Rank numbers for 2013 to 2026: adjusted efficiency, the four factors, tempo and shooting splits, plus each season's real NCAA tournament. The 2026-27 season adds the real conference map after 27 schools moved on July 1, 2026, and the October 19 AP preseason poll. Players and coaches are invented.</p>
   <div class="rowx">${btn("how", "How it works", {c: "sm"})}${btn("hallview", `Hall of fame${H.length ? " (" + H.length + ")" : ""}`, {c: "sm"})}${btn("backup", "Restore from a backup", {c: "sm"})}</div></section>`;
@@ -8062,6 +8314,10 @@ async function getDownloads() { if (SH.dl !== undefined) return SH.dl; try { SH.
 const SAVE_KEY = "mg_save"; // never rename: a renamed key looks like lost progress
 function loadJ(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
 function saveJ(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+// careers live in slots: slot 0 keeps the original key so older saves are simply the first career
+let SLOT = +(loadJ("mg_slot", 0) || 0);
+function slotKey(i) { return i ? SAVE_KEY + "_" + i : SAVE_KEY; }
+function metaKey(i) { return i ? "mg_save_meta_" + i : "mg_save_meta"; }
 // compact players into arrays for saving
 const PF = ["id", "f", "l", "pos", "ht", "yr", "el", "st", "stars", "r", "pot", "we", "ego", "loy", "nilm", "acad", "pay", "mor", "inj", "sus", "tid", "s", "car", "prm"];
 function packG() {
@@ -8097,9 +8353,11 @@ async function saveNow() {
   if (typeof CompressionStream !== "undefined") { try { val = "gz:" + await gz(txt); } catch (e) { } }
   const meta = `${G.me.name}, ${T(G.me.tid).n}, ${seasonLbl(G.year)}, ${phaseLabel()}`;
   let ok = false;
-  try { await idbSet(SAVE_KEY, val); await idbSet("mg_save_meta", meta); ok = true; try { localStorage.removeItem(SAVE_KEY); } catch (e) { } } catch (e) { }
-  if (!ok) { try { localStorage.setItem(SAVE_KEY, val); ok = true; } catch (e) { } }
-  try { localStorage.setItem("mg_save_meta", JSON.stringify(meta)); localStorage.setItem("mg_save_at", ok ? String(Date.now()) : "0"); } catch (e) { }
+  const key = slotKey(SLOT);
+  try { await idbSet(key, val); await idbSet(metaKey(SLOT), meta); ok = true; try { localStorage.removeItem(key); } catch (e) { } } catch (e) { }
+  if (!ok) { try { localStorage.setItem(key, val); ok = true; } catch (e) { } }
+  try { localStorage.setItem(metaKey(SLOT), JSON.stringify(meta)); localStorage.setItem("mg_save_at", ok ? String(Date.now()) : "0"); } catch (e) { }
+  if (ok) { const L = slotList(); L[SLOT] = {meta, at: Date.now()}; saveJ("mg_slots", L); }
   if (ok) SAVE_META = meta; else toast("Couldn't save in this browser. Use Menu, Backup code to keep your progress.");
  } finally { saving = false; if (saveAgain) { saveAgain = false; save(); } }
 }
@@ -8111,13 +8369,14 @@ function saveStatus() { const at = +(loadJ("mg_save_at", 0) || 0); if (!at) retu
 // ask the browser to keep this site's storage instead of clearing it when space runs low
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { }); } catch (e) { }
 async function findSave() { // boot: is there a career in this browser, in either store?
- try { if (localStorage.getItem(SAVE_KEY)) SAVE_META = loadJ("mg_save_meta", "Saved career"); } catch (e) { }
- try { const v = await idbGet(SAVE_KEY); if (v) { const m = await idbGet("mg_save_meta"); SAVE_META = m || loadJ("mg_save_meta", "Saved career"); } } catch (e) { }
+ try { if (localStorage.getItem(slotKey(SLOT))) SAVE_META = loadJ(metaKey(SLOT), "Saved career"); } catch (e) { }
+ try { const v = await idbGet(slotKey(SLOT)); if (v) { const m = await idbGet(metaKey(SLOT)); SAVE_META = m || loadJ(metaKey(SLOT), "Saved career"); } } catch (e) { }
+ if (!loadJ("mg_slots", null) && SAVE_META) saveJ("mg_slots", {[SLOT]: {meta: SAVE_META, at: +(loadJ("mg_save_at", 0) || 0)}}); // the careers list starts with the save that was already here
  return SAVE_META;
 }
 async function loadSave(raw) {
- if (!raw) { try { raw = await idbGet(SAVE_KEY); } catch (e) { raw = null; } }
- if (!raw) { try { raw = localStorage.getItem(SAVE_KEY); } catch (e) { raw = null; } }
+ if (!raw) { try { raw = await idbGet(slotKey(SLOT)); } catch (e) { raw = null; } }
+ if (!raw) { try { raw = localStorage.getItem(slotKey(SLOT)); } catch (e) { raw = null; } }
  if (!raw) return false;
  const txt = raw.startsWith("gz:") ? await gunz(raw.slice(3)) : raw.startsWith("mg1.") ? await gunz(raw.slice(4).replace(/-/g, "+").replace(/_/g, "/")) : raw.slice(3);
  G = unpackG(txt); migrate(); return true;
@@ -8162,14 +8421,15 @@ async function backupCode() { const txt = packG(); return "mg1." + (await gz(txt
 function mMenu() {
  const pr = loadJ("mg_prefs", {});
  return `${sheetHead("Menu")}<div class="stack">
-  ${G && G.me ? `<p class="small muted">${saveStatus()}</p>` + btn("saveNow", "Save now", {}) : ""}${btn("how", "How it works", {})}${btn("hallview", "Hall of fame and badges", {})}${G && G.me ? btn("dlnow", "Download a backup file", {}) : ""}${btn("backup", "Backup code and restore", {})}
+  ${G && G.me ? `<p class="small muted">${saveStatus()}</p>` + btn("saveNow", "Save now", {}) : ""}${btn("careers", "Careers and save slots", {})}${btn("how", "How it works", {})}${btn("glossary", "Glossary", {})}${window.matchMedia && matchMedia("(pointer: fine)").matches ? btn("keys", "Keyboard shortcuts", {}) : ""}${btn("hallview", "Hall of fame and badges", {})}${G && G.me ? btn("dlnow", "Download a backup file", {}) : ""}${btn("backup", "Backup code and restore", {})}
   ${btn("pref", `Animations: ${pr.anim === "off" ? "off" : "on"}`, {k: "anim"})}${btn("pref", `Tips: ${pr.tips === false ? "off" : "on"}`, {k: "tips"})}
   ${G && G.me ? btn("dmore", dashMore() ? "Home screen: full view (switch to simple)" : "Home screen: simple view (switch to full)", {k: dashMore() ? 0 : 1}) : ""}
   ${G && G.me ? btn("cmode", coachMode() ? "Mode: Coach mode (staff runs the business side)" : "Mode: GM mode (you make every call)", {}) : ""}
   ${G && G.me ? btn("confirm", "Start over…", {k: "restart"}) : ""}</div>
   <p class="tiny muted">A fictional simulation. Team names and statistics come from public data (Barttorvik T-Rank); players, coaches and events are invented and are not claims about real people.</p>`;
 }
-function mConfirm(m) { const what = {restart: ["Start a new career?", "Your current career save will be replaced when the new one starts. Your Hall of fame and badges stay."]}[m.what]; return `${sheetHead(what[0])}<p>${what[1]}</p><div class="rowx">${btn("close", "Cancel", {})}${btn("restart", "Start over", {c: "pri"})}</div>`; }
+function mConfirm(m) { if (m.what === "slotdel") { const s = slotList()[m.slot] || {}; return `${sheetHead("Delete this career?")}<p>${esc(String(s.meta || "This career"))} will be gone from this browser. A backup file you've downloaded still restores it.</p><div class="rowx">${btn("careers", "Cancel", {})}${btn("slotdelok", "Delete", {c: "pri", k: m.slot})}</div>`; }
+ const what = {restart: ["Start over?", "This career's slot is replaced when the new career starts. Your other careers, Hall of fame and badges stay. To keep this one, use Careers, New career instead."]}[m.what]; return `${sheetHead(what[0])}<p>${what[1]}</p><div class="rowx">${btn("close", "Cancel", {})}${btn("restart", "Start over", {c: "pri"})}</div>`; }
 function mBackup() { return `${sheetHead("Backup and restore")}<p class="small">Copy this code somewhere safe. It holds your whole career. Paste a code below to restore it on any device.</p>
   <textarea id="bkcode" readonly aria-label="Backup code">${UI.bk ? esc(UI.bk) : (G && G.me ? "Making a code…" : "Start a career to make a backup code.")}</textarea>
   <div class="rowx">${btn("copybk", "Copy code", {dis: !UI.bk})}${btn("dlbk", "Download backup file", {dis: !UI.bk})}</div><label class="small" for="rscode">Restore from a code or a backup file</label><textarea id="rscode" placeholder="Paste a code that starts with mg1."></textarea>
@@ -8189,6 +8449,11 @@ function mHow() {
  <p><b>Your job.</b> The AD sets a goal each preseason from your projection. Results, staying on budget, controversies and recruiting move your job security. Win and other programs call; lose and you may be fired. Strong programs get invited to stronger conferences.</p>
  <p><b>Playbook identity.</b> The offensive system you run becomes the program's identity. Each straight season with the same one adds mastery, up to four seasons, worth about a point and a half per 100 possessions at the top; a new system starts over. Players and prospects whose skills suit your system (the top quarter at their position) are tagged, and they rate your program higher for it.</p>
  <p><b>Coaches.</b> Every head coach has an identity: pace, shot profile, offense, rebounding approach and defense. Computer-run programs get theirs from the team's real style in the data (tempo, three-point rate, turnover and foul rates), so a team that played slow, physical pack-line defense in real life still does. You inherit your predecessor's scheme. Opposing benches adjust at halftime and under four minutes, and scouting reports tell you what to expect.</p>
+ <p><b>Sim ahead.</b> The fast-forward button beside the main button (or A on a keyboard) sims one week, to your next big game, to conference play, to the conference tournament or to Selection Sunday. Big games are rivals, ranked opponents, Quad 1 chances while you're on the bubble, and late title-race games. It stops early when something needs you: a story to answer, an injury to one of your top eight, a starter turning unhappy, or an NCAA case. In GM mode the staff can spend your recruiting points along the way.</p>
+ <p><b>The week in review.</b> After each week, Home sums it up: your results, the AP and NET moves, your NCAA odds, where you stand in the conference, news around the program and upsets around the country. After a longer sim it covers every week since you last looked.</p>
+ <p><b>Glossary.</b> Labels with a dotted underline explain themselves when you tap them (a table header shows its definition the first time, then just sorts). Menu, Glossary lists every term.</p>
+ <p><b>Careers and backups.</b> Keep up to five careers in this browser: Menu, Careers. Start a new one without losing the old, switch any time, or save a copy of the current career as a checkpoint before a big decision. Back up downloads any career as a file you can restore on another device.</p>
+ <p><b>Keyboard.</b> On a computer: 1-6 for the tabs, N or Enter for the main button, W to sim a week, A to sim ahead, M for the menu, G for the glossary, ? for the full list. In a game, 1-5 make a call, C coaches, Space pauses, S sims the rest.</p>
  <p><b>Watching a coached game.</b> When you coach a game, it plays out on a live court: every shot lands where it was taken, dots for makes and crosses for misses, your team at the right basket. Watch is about a minute a game, Fast about ten seconds; Pause stops the clock, and Skip jumps to your next call. The game stops for your calls the same way at any speed. Under the court, the five on the floor show fresh legs that drain with minutes; once a bar runs out, that player starts to miss more. The win-chance line under the score draws in as the game goes.</p>
  <p><b>Faces and numbers.</b> Every player has a drawn face and a jersey number (0 to 99 since 2023-24). Players who were already wearing a number at your school keep it; newcomers take their favorite open number. Retired numbers stay off the roster.</p>
  <p><b>The rafters.</b> Program, History opens on your arena's banners: national titles (real ones from NCAA records, including those from before the 2014 season data), Final Fours, conference titles, NCAA tournament trips, then everything you win in this world. A player's number is retired when he leaves as a national player of the year, a two-time All-American, an All-American on a title team, or with 1,800 points at your school.</p>
@@ -8236,11 +8501,13 @@ function act(a, k, k2, el) {
  if (a === "dlbk") { dlBackup(UI.bk); return; }
  if (a === "dlnow") { if (G && G.me) backupCode().then(c => { UI.bk = c; dlBackup(c); if (UI.tab === "home") render(); }); return; }
  if (a === "copybk") { const t = $("#bkcode"); navigator.clipboard.writeText(UI.bk).then(() => { toast("Copied"); saveJ("mg_bk_at", Date.now()); }, () => { t.select(); toast("Select the text and copy it"); }); return; }
- if (a === "restore") { const fi = $("#rsfile"); if (fi && fi.files && fi.files[0] && !($("#rscode").value || "").trim()) { fi.files[0].text().then(t => { $("#rscode").value = t.trim(); act("restore"); }, () => toast("That file couldn't be read.")); return; } const v = ($("#rscode").value || "").trim(); if (!v.startsWith("mg1.")) { toast("That isn't a March to Glory code."); return; } loadSave(v).then(() => { closeModal(); UI.setup = null; UI.tab = "home"; save(); render(); toast("Career restored"); }).catch(() => toast("That code didn't work.")); return; }
+ if (a === "restore") { const fi = $("#rsfile"); if (fi && fi.files && fi.files[0] && !($("#rscode").value || "").trim()) { fi.files[0].text().then(t => { $("#rscode").value = t.trim(); act("restore"); }, () => toast("That file couldn't be read.")); return; } const v = ($("#rscode").value || "").trim(); if (!v.startsWith("mg1.")) { toast("That isn't a March to Glory code."); return; } const L0 = slotList(); if (L0[SLOT] || (G && G.me)) { const f = slotFree(); if (f < 0) { toast("All five career slots are full. Delete one under Menu, Careers first."); return; } if (G && G.me) { clearTimeout(saveTimer); saveNow(); } SLOT = f; saveJ("mg_slot", f); } loadSave(v).then(() => { closeModal(); UI.setup = null; UI.tab = "home"; save(); render(); toast("Career restored"); }).catch(() => toast("That code didn't work.")); return; }
  if (a === "pref") { const pr = loadJ("mg_prefs", {}); if (k === "anim") pr.anim = pr.anim === "off" ? "on" : "off"; if (k === "tips") pr.tips = pr.tips === false; saveJ("mg_prefs", pr); renderModal(); afterRender(); return; }
  if (a === "tipx") { const st = loadJ("mg_tut", {}); st[k] = 1; saveJ("mg_tut", st); render(); return; }
  if (a === "confirm") { openModal({k: "confirm", what: k}); return; }
- if (a === "restart" || a === "newgame") { closeModal(); G = null; UI.setup = {step: 0, mode: "current", diff: "normal", arch: "tactician", name: ""}; UI.tab = "home"; render(); scrollTo({top: 0}); return; }
+ if (a === "newgame" || a === "slotnew") { const L = slotList(); UI.pendSlot = L[SLOT] || (G && G.me) ? slotFree() : SLOT; if (UI.pendSlot < 0) { UI.pendSlot = undefined; toast("All five career slots are full. Delete one under Menu, Careers first."); return; } if (G && G.me) { clearTimeout(saveTimer); saveNow(); } }
+ if (a === "restart") UI.pendSlot = SLOT;
+ if (a === "restart" || a === "newgame" || a === "slotnew") { closeModal(); G = null; UI.setup = {step: 0, mode: "current", diff: "normal", arch: "tactician", name: ""}; UI.tab = "home"; render(); scrollTo({top: 0}); return; }
  if (a === "saveNow") { saveNow().then(() => toast("Saved")); closeModal(); return; }
  if (a === "continue") { loadSave().then(ok => { if (ok) { UI.tab = "home"; render(); } }).catch(e => { console.error(e); toast("The save couldn't be read."); }); return; }
  if (a === "share") { openShare(k || "career"); return; }
@@ -8261,6 +8528,7 @@ function act(a, k, k2, el) {
   if (a === "sgo") {
    $("#main").innerHTML = `<section class="card"><h2 class="h-disp">Generating 5,400 players…</h2><p class="sub">Building the league</p><p class="small muted">Fitting every roster to its team's real numbers.</p></section>`;
    setTimeout(() => { try { const name = (S.name || "").trim() || "Coach " + pick(LN, Math.random);
+    if (UI.pendSlot !== undefined && UI.pendSlot >= 0) { SLOT = UI.pendSlot; saveJ("mg_slot", SLOT); UI.pendSlot = undefined; } NUMK.clear(); FACE_CACHE.clear();
     newCareer({mode: S.mode, year: S.mode === "classic" ? S.year : 2027, tid: S.tid, diff: S.diff, arch: S.arch, name, seed: (Math.random() * 4294967296) >>> 0}); G.cm = S.cm ? 1 : 0;
     UI.setup = null; UI.tab = "home"; UI.sub = null; save(); render(); scrollTo({top: 0}); } catch (e) { console.error(e); toast("Something went wrong building the league."); } }, 40);
    return;
@@ -8270,14 +8538,26 @@ function act(a, k, k2, el) {
  // ---- season ----
  if (a === "ev") { if (G.ev) { resolveEvent(+k); save(); render(); } return; }
  if (a === "tipoff") { pjFinishNow(); G.phase = "season"; G.lastEv = null; addNews(`Tip-off: ${seasonLbl(G.year)} is under way.`, ""); save(); render(); return; }
- if (a === "pregame") { G.lastEv = null; const g = pend() || (G.phase === "season" ? advanceToMyGame() : null); if (g && g.a < 0) { simMine(g); toast("Beat a non-Division I opponent"); save(); render(); return; } if (g) { save(); openPregame(g); } else { save(); render(); } return; }
+ if (a === "pregame") { G.lastEv = null; wirMark(); UI.simStop = ""; const g = pend() || (G.phase === "season" ? advanceToMyGame() : null); if (g && g.a < 0) { simMine(g); toast("Beat a non-Division I opponent"); save(); render(); return; } if (g) { save(); openPregame(g); } else { save(); render(); } return; }
  if (a === "simgame") { G.lastEv = null; const g = pend() || advanceToMyGame(); if (g) simMine(g); save(); render(); return; }
- if (a === "simweek") { G.lastEv = null; simWeek(); save(); render(); return; }
+ if (a === "simweek") { G.lastEv = null; wirMark(); UI.simStop = ""; simWeek(); save(); render(); return; }
  if (a === "gplan") { UI.game.pick = +k; renderModal(); return; }
  if (a === "gcoach") { gameCoach(); return; }
  if (a === "gsim") { gameSim(); return; }
  if (a === "gsimrest") { gameSimRest(); return; }
  if (a === "wspd") { liveSpeed(k); return; }
+ if (a === "simto") { openModal({k: "simto"}); return; }
+ if (a === "simgo") { simGo(k); return; }
+ if (a === "simrec") { const pr = loadJ("mg_prefs", {}); pr.simrec = !!(el && el.checked); saveJ("mg_prefs", pr); return; }
+ if (a === "wirok") { wirMark(); UI.simStop = ""; save(); render(); return; }
+ if (a === "glossary") { glHide(); openModal({k: "gloss"}); return; }
+ if (a === "keys") { openModal({k: "keys"}); return; }
+ if (a === "careers") { openModal({k: "careers"}); return; }
+ if (a === "slotplay") { slotPlay(+k); return; }
+ if (a === "slotdel") { openModal({k: "confirm", what: "slotdel", slot: +k}); return; }
+ if (a === "slotdelok") { slotDelete(+k).then(() => { openModal({k: "careers"}); toast("Career deleted"); }); return; }
+ if (a === "slotdl") { const i = +k; (i === SLOT && G && G.me ? backupCode() : slotCode(i)).then(c => { if (!c) { toast("That career couldn't be read."); return; } dlBackup(c); }); return; }
+ if (a === "slotcopy") { const f = slotFree(); if (f < 0 || !G || !G.me) return; clearTimeout(saveTimer); saveNow().then(() => slotRaw(SLOT)).then(raw => raw ? slotWrite(f, raw, (SAVE_META || "Career") + " (copy)") : false).then(ok => { toast(ok ? "Copy saved. Play it any time from Careers." : "Couldn't save a copy here."); if (UI.modal && UI.modal.k === "careers") renderModal(); }); return; }
  if (a === "wskip") { liveSkip(); return; }
  if (a === "theme") { const g = UI.game && G.sched[UI.game.gid]; if (g) { g.th = k; save(); renderModal(); } return; }
  if (a === "cele") { G.cele = null; save(); celeMount(); render(); return; }
