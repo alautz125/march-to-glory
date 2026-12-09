@@ -1137,6 +1137,56 @@ th.glt .th-sort { text-decoration: inherit; }
 .slot .rowx { gap: var(--space-2xs); }
 .cta-in:has(.more) .btn.sec:not(.more) { padding-inline: var(--space-md); }
 .cta-in:has(.more) .btn.pri { font-size: var(--text-sm); text-wrap: balance; line-height: 1.2; }
+
+/* ===================== v24: immersion ===================== */
+.pbp div.bc { background: color-mix(in oklab, var(--color-accent-soft) 45%, transparent); font-style: italic; color: var(--color-ink-2); }
+.pbp div.bc.col { background: color-mix(in oklab, var(--color-slot) 14%, transparent); }
+.pbp div.bc .who { font: 600 var(--text-xs)/1.6 var(--font-body); font-style: normal; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.crowdm { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; margin-top: 2px; }
+.crowdm i { width: 3px; height: var(--h); border-radius: 1px; background: var(--color-rule); }
+.crowdm i.on { background: var(--color-win); }
+.crowdm.away i.on { background: var(--color-loss); }
+.crowdm small { margin-left: 4px; font-size: 10px; line-height: 1; color: var(--color-muted); white-space: nowrap; }
+.crowdm.rock i.on { animation: crowdbeat 520ms ease-in-out infinite alternate; transform-origin: bottom; }
+.crowdm.rock i:nth-child(2n).on { animation-delay: 160ms; }
+@keyframes crowdbeat { from { transform: scaleY(0.6); } to { transform: scaleY(1.15); } }
+html[data-anim="off"] .crowdm.rock i.on { animation: none; }
+.tvto { border-left: 4px solid var(--color-slot); }
+.tvto p { margin: var(--space-2xs) 0 0; font-style: italic; }
+.milf { animation: milpop 500ms cubic-bezier(.2, 1.3, .4, 1); }
+@keyframes milpop { from { transform: scale(0.92); opacity: 0; } }
+.booth { margin-top: var(--space-xs); }
+.sn-row { display: flex; gap: var(--space-sm); overflow-x: auto; padding-block: var(--space-xs); }
+.sn-p { display: grid; justify-items: center; gap: 2px; min-width: 70px; text-align: center; }
+.sn-p b { font-size: var(--text-sm); } .sn-p small { font-size: 10px; color: var(--color-muted); }
+.sn { border-left: 4px solid var(--my1, var(--color-accent)); }
+.rb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-sm); }
+.rb-l { margin: 0; padding-left: 1.3em; display: grid; gap: 3px; font-size: var(--text-sm); }
+.rb-l li { display: flex; gap: var(--space-xs); } .rb-l li span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rb-l li b { flex: none; } .rb-l .act { color: var(--color-win); font-weight: 700; }
+.pill.sm { font-size: 10px; padding: 0 5px; }
+/* the season montage */
+#montage .mt { position: fixed; inset: 0; z-index: calc(var(--z-toast) + 5); display: grid; grid-template-rows: auto 1fr auto; padding: calc(var(--space-md) + env(safe-area-inset-top, 0px)) var(--space-md) calc(var(--space-lg) + env(safe-area-inset-bottom, 0px));
+ background: radial-gradient(circle at 50% 35%, color-mix(in oklab, var(--c1) 90%, #fff) 0, var(--c1) 50%, color-mix(in oklab, var(--c1) 55%, #000) 100%); color: #fff; animation: celein 300ms ease-out; }
+.mt-bar { display: flex; gap: 4px; }
+.mt-bar i { flex: 1; height: 3px; border-radius: 2px; background: rgb(255 255 255 / 0.3); overflow: hidden; position: relative; }
+.mt-bar i.done { background: rgb(255 255 255 / 0.95); }
+.mt-bar i.now::after { content: ""; position: absolute; inset: 0; background: #fff; transform-origin: left; animation: mtfill linear forwards; }
+@keyframes mtfill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+html[data-anim="off"] .mt-bar i.now::after { animation: none; transform: scaleX(0.5); }
+.mt-skip { position: absolute; top: calc(var(--space-lg) + env(safe-area-inset-top, 0px)); right: var(--space-md); color: rgb(255 255 255 / 0.85); }
+.mt-card { align-self: center; justify-self: center; display: grid; justify-items: center; gap: var(--space-xs); max-width: 440px; text-align: center; cursor: pointer; animation: mtin 500ms cubic-bezier(.2, .9, .3, 1); }
+@keyframes mtin { from { opacity: 0; transform: translateY(18px); } }
+.mt-vis svg.face { border-radius: 24px; box-shadow: 0 10px 30px rgb(0 0 0 / 0.35); }
+.mt-vis .mono { box-shadow: 0 10px 30px rgb(0 0 0 / 0.35); }
+.mt-faces { display: flex; gap: var(--space-xs); }
+.mt-k { margin: var(--space-sm) 0 0; font: 700 var(--text-xs)/1.2 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.85; }
+.mt-h, .mt-s, .mt-k { color: #fff; }
+.mt-h { margin: 0; font: 500 clamp(2.2rem, 11vw, 3.6rem)/1.02 var(--font-display); letter-spacing: -0.025em; text-shadow: 0 2px 14px rgb(0 0 0 / 0.25); }
+.mt-card.gold .mt-h { color: #f3d27a; }
+.mt-s { margin: 0; max-width: 32ch; font-size: var(--text-md); opacity: 0.92; }
+.mt-nav { display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); }
+.mt-nav .btn:not(.pri) { background: rgb(255 255 255 / 0.15); color: #fff; border-color: rgb(255 255 255 / 0.35); }
 </style>
 </head>
 <body>
@@ -2807,7 +2857,7 @@ function seasonEnd() {
  treeSeason();
  const ss = {y: G.year, tid: me.id, team: me.n, conf: me.conf, w: me.w, l: me.l, cw: me.cw, cl: me.cl, rk: me.rt.rk, em: +me.rt.em.toFixed(1), post, seed: N.seed[me.id] || 0, ct: me.hist[me.hist.length - 1].ct, ap: pollRank(me.id), sec: G.me.sec, nit: G.nit && G.nit.champ === me.id ? 1 : 0, crown: G.crown && G.crown.champ === me.id ? 1 : 0, coy: G.awards.coy === me.id ? 1 : 0, goal: G.goal ? G.goal.lbl : "", met: rep.met};
  ss.cr = me.hist[me.hist.length - 1].cr;
- G.me.seasons.push(ss); coachGrowth(ss); staffSeason(ss); tfeeSeasonEnd(); rulesVote(); pbSeasonEnd(); G.off = {y: G.year, log: {}, cur: "review"};
+ G.me.seasons.push(ss); G.montage = {y: G.year}; coachGrowth(ss); staffSeason(ss); tfeeSeasonEnd(); rulesVote(); pbSeasonEnd(); G.off = {y: G.year, log: {}, cur: "review"};
  G.me.w += me.w; G.me.l += me.l;
  checkBadges(ss); mediaSettle(); checkMilestones();
  hallUpdate();
@@ -3042,7 +3092,7 @@ function resolveDepartures() {
   for (const id of t.ros) { const p = G.P[id]; if (p.leaving) continue; const c = isMe(t.id) ? (G.dep.choice[id] || {}) : {}, o = transferOdds(p, t, {promise: c.promise}); if (R() < o) want.push([p, o]); } // any raise is already in his pay
   const cap = portalCap(t) + want.filter(([p]) => p.broke).length;
   want.sort((a, b) => (b[0].broke ? 1 : 0) - (a[0].broke ? 1 : 0) || b[1] - a[1]);
-  for (const [p] of want.slice(0, cap)) { removeFromTeam(p, t); p.prev = t.id; p.tid = -2; G.portal.pool.push(p.id); delete p.ex; giveProfile(p, true); if (isMe(t.id)) { G.portal.log.push(`${pName(p)} entered the transfer portal.`); G.lastOut = (G.lastOut || 0) + 1; } }
+  for (const [p] of want.slice(0, cap)) { if (isMe(t.id)) rbCareer(p, t.id); removeFromTeam(p, t); p.prev = t.id; p.tid = -2; G.portal.pool.push(p.id); delete p.ex; giveProfile(p, true); if (isMe(t.id)) { G.portal.log.push(`${pName(p)} entered the transfer portal.`); G.lastOut = (G.lastOut || 0) + 1; } }
   for (const id of t.ros.slice()) { const p = G.P[id]; if (p.leaving) { removeFromTeam(p, t); p.dsch = t.id; p.tid = -9; } }
  }
  // drafted / graduated players leave the game world; everyone else moves up a class year
@@ -4017,7 +4067,7 @@ function collectAlumni() {
   const p = G.P[id]; if (p.tid !== -9 || !isMe(p.dsch)) continue;
   const yrs = p.car.filter(c => c[1] === p.dsch), last = p.car[p.car.length - 1];
   const tot = yrs.reduce((a, c) => [a[0] + c[2], a[1] + c[2] * c[3]], [0, 0]);
-  retireCheck(p, T(p.dsch));
+  retireCheck(p, T(p.dsch)); rbCareer(p, p.dsch);
   G.alumPend[p.id] = {n: pName(p), pos: p.pos, sch: p.dsch, y0: yrs.length ? yrs[0][0] : G.year, y1: G.year, gp: tot[0], ppg: tot[0] ? +(tot[1] / tot[0]).toFixed(1) : 0, goal: p.goal || "", ldr: hasT(p, "leader") ? 1 : 0, iq: p.r[11]};
   // a graduate who wants to coach comes back as a graduate assistant
   const wants = p.goal === "coach" || ((hasT(p, "coach") || hasT(p, "leader")) && p.r[11] >= 60 && R() < 0.4) || (p.goal === "five" && p.r[11] >= 66 && R() < 0.25);
@@ -4914,7 +4964,7 @@ function weekEnd() {
  G.rec.rp = deadWeek(G.wk + 1) ? 0 : Math.round(rpPerWeek() * OPEN_BOOST * (G.rec.half ? 0.5 : 1)); if (!deadWeek(G.wk + 1)) G.rec.half = 0; G.rec.hc = 0; G.rec.ov = 0; G.rec.tw = {};
  if (G.wk + 1 === DEAD_WEEKS[0]) addNews("Recruiting dead period: no calls or visits until the last four weeks of the regular season. Recruits can still commit.", "rec");
  if (G.wk + 1 === DEAD_WEEKS[1] + 1) addNews("The dead period is over: recruiting contact reopens for the stretch run.", "rec");
- rulesWeek(); wirRecord(); G.wk++;
+ rulesWeek(); wirRecord(); G.wk++; snMark();
  G.weekStop = 1;
  if (G.wk >= NWEEKS) { startConfTourneys(); G.weekStop = 0; return; }
  maybeEvent();
@@ -4948,6 +4998,7 @@ function afterMyGame(g, gs) {
  G.lastGame = g.id;
  if (won && rk === 1) badge("beat_one");
  if (won && T(me).w === 1) badge("first_win"); checkMilestones();
+ if (g.box) { rbUpdate(g); milestoneAfter(g); } snMark();
  if (g.k === "ncaa" || g.k === "ct" || isSide(g)) return;
  if (!won && rk === 0 && o.rt && T(me).rt && o.rt.rk > T(me).rt.rk + 120) addNews(`Ouch: a home-court upset by ${o.n}.`, "bad");
 }
@@ -6008,6 +6059,183 @@ async function slotPlay(i) {
  closeModal(); UI.setup = null; UI.tab = "home"; render(); scrollTo({top: 0}); toast("Career loaded");
 }
 
+/* ============ Immersion: the broadcast, live milestones, the record book, Senior Night, the season montage ============ */
+
+// ---------- the broadcast booth (invented networks and announcers) ----------
+const NETS = ["NSN", "Courtside Network", "Hardwood Sports", "College Hoops Channel", "Varsity Network", "Midcourt TV"];
+function crewFor(g) {
+ const big = g.k === "ncaa" || g.k === "ct" || isSide(g) || g.rv || pollRank(g.h) || pollRank(g.a), ni = big ? 0 : 1 + (g.h * 7 + g.a * 3) % (NETS.length - 1), r = mulberry32(ni * 977 + 13);
+ const nm = () => `${FN[Math.floor(r() * FN.length)]} ${LN[Math.floor(r() * LN.length)]}`;
+ return {net: NETS[ni], pbp: nm(), col: nm()};
+}
+function BLOG(gs, who, txt) { if (!gs.log) return; const c = gs.crew; gs.log.push({t: gs.per + ":" + Math.max(0, Math.ceil(gs.clock)), s: gs.pts[0] + "-" + gs.pts[1], x: txt, b: who === "col" ? 2 : 1, w: c ? (who === "col" ? c.col : c.pbp) : ""}); }
+const LINES = {
+ run: ["That's a {n}-0 run for {t}, and this place is coming apart.", "{t} has ripped off {n} straight. Somebody needs a stop.", "{n} unanswered for {t}. Timeout might be coming."],
+ big: ["What a play!", "Oh, that's a big-time play.", "You can't defend it any better than that and it still goes.", "Listen to this crowd!"],
+ lead: ["And we've got a new lead with {c} to go!", "Lead change! {t} back in front.", "Back and forth we go."],
+ close: ["One-possession game, under a minute. This is why you watch.", "Hold on to something.", "Every possession is gold now."],
+ half: ["At the half, {lead}. {star} leads all scorers with {pts}.", "Halftime: {lead}. {star} has {pts} to pace everybody."],
+ tv: ["We'll take a break, {c} left in the {h}. {lead}.", "Time out on the floor, {c} to play in the {h}. {lead}. {star} has {pts}.", "Media timeout. {lead} with {c} left in the {h}."],
+ crowd: ["The crowd is on its feet.", "It is LOUD in here.", "You can feel the building shake."]
+};
+function line(k, v) { const L = LINES[k]; let s = L[Math.floor(Math.random() * L.length)]; for (const x in v) s = s.split("{" + x + "}").join(v[x]); return s; }
+function leadTxt(gs) { const [a, b] = gs.pts, h = gs.s[0].team, w = gs.s[1].team; return a === b ? `all square at ${a}` : a > b ? `${h.n} leads ${a}-${b}` : `${w.n} leads ${b}-${a}`; }
+function topScorer(gs) { let best = null; gs.s.forEach(sd => sd.box.forEach((b, i) => { if (!best || b[3] > best[1]) best = [sd.ps[i], b[3]]; })); return best || [null, 0]; }
+function clockTxt(gs) { const c = Math.max(0, Math.ceil(gs.clock)); return `${Math.floor(c / 60)}:${String(c % 60).padStart(2, "0")}`; }
+// called every possession while you coach: commentary, TV timeouts, the crowd, live milestones; never changes the game
+function broadcastTick(gs, ui) {
+ if (!gs.log) return; const B = gs.bc || (gs.bc = {tv: 0, per: gs.per, run: [0, 0, 0], lastLead: 0, close: 0, half: 0, imp: gs.log.length});
+ if (B.per !== gs.per) { if (B.per === 1 && gs.per === 2 && !B.half) { B.half = 1; const t = topScorer(gs); BLOG(gs, "pbp", line("half", {lead: leadTxt(gs), star: t[0] ? pShort(t[0]) : "nobody", pts: t[1]})); } B.per = gs.per; B.tv = 0; }
+ // TV timeouts: the first dead ball under 16, 12, 8 and 4 minutes of each half (under 5 of each quarter)
+ const marks = gs.q ? [300] : [960, 720, 480, 240];
+ if (gs.per <= 2 && B.tv < marks.length && gs.clock <= marks[B.tv] && gs.clock > 30) {
+  while (B.tv < marks.length && gs.clock <= marks[B.tv]) B.tv++;
+  const t = topScorer(gs), tx = line("tv", {c: clockTxt(gs), h: gs.q ? "quarter" : gs.per === 1 ? "first half" : "second half", lead: leadTxt(gs), star: t[0] ? pShort(t[0]) : "", pts: t[1]}); BLOG(gs, "pbp", tx);
+  gs.tvAt = {k: gs.per * 10 + B.tv, c: clockTxt(gs), per: gs.per, x: tx};
+ }
+ // runs, lead changes, crunch time, big plays
+ const m = gs.pts[0] - gs.pts[1], ld = Math.sign(m);
+ if (ld && B.lastLead && ld !== B.lastLead && gs.per >= 2 && gs.clock < 300) BLOG(gs, "pbp", line("lead", {c: clockTxt(gs), t: gs.s[ld > 0 ? 0 : 1].team.n}));
+ if (ld) B.lastLead = ld;
+ const ph = gs.ph || [], old = ph.find(x => x[0] >= gs.elapsed - 200);
+ if (old) for (const si of [0, 1]) { const us = gs.pts[si] - old[si + 1], them = gs.pts[1 - si] - old[2 - si]; if (us >= 8 && them === 0 && B.run[si] !== Math.floor(old[0] / 100)) { B.run[si] = Math.floor(old[0] / 100); BLOG(gs, "col", line("run", {n: us, t: gs.s[si].team.n})); } }
+ if (gs.per >= 2 && gs.clock < 60 && Math.abs(m) <= 3 && !B.close) { B.close = 1; BLOG(gs, "col", line("close", {})); }
+ for (let i = B.imp; i < gs.log.length; i++) { const l = gs.log[i]; if (l.i && !l.b && Math.random() < 0.3) { B.imp = gs.log.length + 1; BLOG(gs, "col", line("big", {})); break; } }
+ B.imp = Math.max(B.imp, gs.log.length);
+ milestoneLive(gs, ui);
+}
+// how loud the building is: display only
+function crowdLevel(gs, g) {
+ if (g.neu) return clamp(35 + (gs.per >= 2 && gs.clock < 300 ? 25 - Math.abs(gs.pts[0] - gs.pts[1]) * 3 : 0), 15, 85);
+ const ht = T(g.h), m = gs.pts[0] - gs.pts[1], ph = gs.ph || [], old = ph.find(x => x[0] >= gs.elapsed - 180), run = old ? (gs.pts[0] - old[1]) - (gs.pts[1] - old[2]) : 0;
+ let c = 38 + (typeof attendanceFill === "function" && G.fin ? attendanceFill(ht) * 22 : 12) + (g.rv ? 12 : 0) + (pollRank(g.a) ? 8 : 0) + (g.sn ? 6 : 0);
+ c += clamp(run * 2.2, -14, 16); if (gs.per >= 2 && gs.clock < 300 && Math.abs(m) <= 6) c += 18 - Math.abs(m) * 2; if (m <= -15) c -= 22; if (m >= 20) c -= 6;
+ return Math.round(clamp(c, 8, 100));
+}
+function crowdMeter(gs, g, ui) {
+ const c = crowdLevel(gs, g), home = !g.neu, ours = home && sideOf(g) === 0, lbl = !home ? "Crowd" : ours ? "Home crowd" : "Hostile crowd", n = Math.round(c / 20);
+ return `<span class="crowdm${c >= 80 ? " rock" : ""}${home && !ours ? " away" : ""}" role="meter" aria-label="${lbl}: ${c} of 100" aria-valuenow="${c}" aria-valuemin="0" aria-valuemax="100" title="${lbl}">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? "on" : ""}" style="--h:${30 + i * 14}%"></i>`).join("")}<small>${c >= 80 ? (ours || !home ? "Rocking" : "Deafening") : lbl}</small></span>`;
+}
+
+// ---------- live milestones ----------
+const MILES = {pts: [1000, 1500, 2000, 2500], reb: [500, 750, 1000], ast: [400, 600, 800]};
+const MILE_L = {pts: "career points", reb: "career rebounds", ast: "career assists"}, MILE_NEAR = {pts: 25, reb: 12, ast: 9};
+function careerTot(p, extra) { const t = {pts: 0, reb: 0, ast: 0, g: 0}; for (const c of p.car || []) { if (c[0] >= G.year && !OFF_PH.includes(G.phase)) continue; t.g += c[2]; t.pts += c[2] * c[3]; t.reb += c[2] * c[4]; t.ast += c[2] * c[5]; } t.pts = Math.round(t.pts); t.reb = Math.round(t.reb); t.ast = Math.round(t.ast);
+ if (p.s && !OFF_PH.includes(G.phase)) { t.g += p.s[0]; t.pts += p.s[3]; t.reb += p.s[10] + p.s[11]; t.ast += p.s[12]; }
+ if (extra) { t.pts += extra[3]; t.reb += extra[10] + extra[11]; t.ast += extra[12]; } return t; }
+function nextMile(p, k, tot) { return MILES[k].find(v => v > tot[k] && !(p.mil && p.mil[k + v])); }
+function milestoneWatch(t) {
+ const out = [];
+ for (const id of t.ros) { const p = G.P[id]; if (!p || p.inj > 0) continue; const tot = careerTot(p); for (const k of ["pts", "reb", "ast"]) { const v = nextMile(p, k, tot); if (v && v - tot[k] <= MILE_NEAR[k] && tot[k] > v * 0.6) out.push({p, k, v, need: v - tot[k]}); } }
+ return out.sort((a, b) => a.need / MILE_NEAR[a.k] - b.need / MILE_NEAR[b.k]).slice(0, 3);
+}
+function milestoneWatchCard(t) { const L = milestoneWatch(t); if (!L.length) return ""; return `<section class="card flat miles"><h2 class="ttl">Milestone watch</h2><div class="list">${L.map(x => `<div class="li">${face(x.p, 34)}<div class="grow"><b>${esc(pName(x.p))}</b><small>${x.need} ${x.k === "pts" ? "point" : x.k === "reb" ? "rebound" : "assist"}${x.need === 1 ? "" : "s"} from ${x.v.toLocaleString("en-US")} ${MILE_L[x.k]}</small></div></div>`).join("")}</div></section>`; }
+function milestoneHit(p, k, v) { p.mil = p.mil || {}; p.mil[k + v] = G.year; }
+function milestoneLive(gs, ui) {
+ const sd = gs.s[ui]; if (!sd || !G.me || sd.team.id !== G.me.tid) return;
+ sd.ps.forEach((p, i) => { const b = sd.box[i]; if (!b[3] && !b[12] && !b[10] && !b[11]) return; const tot = careerTot(p, b);
+  for (const k of ["pts", "reb", "ast"]) for (const v of MILES[k]) if (tot[k] >= v && tot[k] - (k === "pts" ? b[3] : k === "reb" ? b[10] + b[11] : b[12]) < v && !(p.mil && p.mil[k + v])) {
+   milestoneHit(p, k, v); const txt = `${pName(p)} reaches ${v.toLocaleString("en-US")} ${MILE_L[k]}!`;
+   BLOG(gs, "pbp", `And there it is: ${txt.replace("!", ".")} Stand up and give him a hand.`); gs.milFlash = {t: txt, at: gs.elapsed}; addNews(`${txt}`, "big");
+  } });
+}
+function milestoneAfter(g) { // simmed games, and anything a watched game didn't catch
+ const me = T(G.me.tid); if (!g.box) return;
+ for (const r of g.box) { const p = G.P[r[1]]; if (!p || p.tid !== me.id) continue; const tot = careerTot(p);
+  const game = {pts: r[3], reb: r[10] + r[11], ast: r[12]};
+  for (const k of ["pts", "reb", "ast"]) for (const v of MILES[k]) if (tot[k] >= v && tot[k] - game[k] < v && !(p.mil && p.mil[k + v])) { milestoneHit(p, k, v); addNews(`${pName(p)} reached ${v.toLocaleString("en-US")} ${MILE_L[k]} against ${T(isMe(g.h) ? g.a : g.h) ? T(isMe(g.h) ? g.a : g.h).n : "a non-D1 team"}.`, "big"); }
+ }
+}
+
+// ---------- the record book (this world) ----------
+const REC_K = [["pts", "Points", 3, 35], ["reb", "Rebounds", -1, 18], ["ast", "Assists", 12, 12], ["tpm", "Threes", 6, 8], ["stl", "Steals", 13, 7], ["blk", "Blocks", 14, 8]];
+function rbOf(tid) { G.rb = G.rb || {}; return G.rb[tid] || (G.rb[tid] = {sg: {}, tg: {}, car: [], since: G.year}); }
+function rbUpdate(g) {
+ const me = G.me.tid, R = rbOf(me), side = isMe(g.h) ? 0 : 1, opp = side === 0 ? g.a : g.h, my = side === 0 ? g.hs : g.as, th = side === 0 ? g.as : g.hs, news = [];
+ if (!g.box) return;
+ for (const r of g.box) { if (r[0] !== side) continue; const p = G.P[r[1]]; if (!p) continue;
+  for (const [k, l, idx, notable] of REC_K) { const v = idx < 0 ? r[10] + r[11] : r[idx], cur = R.sg[k];
+   if (v > 0 && (!cur || v > cur[0])) { R.sg[k] = [v, p.id, pName(p), g.id, G.year, opp]; if (v >= notable && cur) news.push(`${pName(p)} set a ${T(me).n} record with ${v} ${l.toLowerCase()} against ${T(opp) ? T(opp).n : "a non-D1 team"} (the old mark: ${cur[0]}, ${esc(cur[2])}).`); else if (v >= notable && !cur) news.push(`${pName(p)} had ${v} ${l.toLowerCase()} against ${T(opp) ? T(opp).n : "a non-D1 team"}, a ${T(me).n} record in this world.`); } } }
+ if (!R.tg.pts || my > R.tg.pts[0]) R.tg.pts = [my, g.id, G.year, opp];
+ if (my > th && (!R.tg.mar || my - th > R.tg.mar[0])) R.tg.mar = [my - th, g.id, G.year, opp, my, th];
+ for (const t of news) { addNews(t, "big"); (G.rbNews = G.rbNews || []).push({y: G.year, t}); }
+ // a current player passing the program's career scoring leader
+ const lead = R.car.reduce((a, c) => c.pts > a ? c.pts : a, 0);
+ for (const r of g.box) { if (r[0] !== side) continue; const p = G.P[r[1]]; if (!p || p.rbl) continue; const at = rbAtSchool(p, me); if (at.pts > lead && lead >= 1000) { p.rbl = 1; const t = `${pName(p)} is now ${T(me).n}'s career scoring leader in this world, passing ${R.car.find(c => c.pts === lead).n} (${lead.toLocaleString("en-US")}).`; addNews(t, "big"); (G.rbNews = G.rbNews || []).push({y: G.year, t}); } }
+}
+function rbAtSchool(p, tid) { const t = {pts: 0, reb: 0, ast: 0, g: 0, y0: 0, y1: 0}; for (const c of p.car || []) { if (c[1] !== tid) continue; if (c[0] >= G.year && !OFF_PH.includes(G.phase)) continue; t.g += c[2]; t.pts += c[2] * c[3]; t.reb += c[2] * c[4]; t.ast += c[2] * c[5]; t.y0 = t.y0 || c[0]; t.y1 = c[0]; }
+ if (p.tid === tid && p.s && !OFF_PH.includes(G.phase)) { t.g += p.s[0]; t.pts += p.s[3]; t.reb += p.s[10] + p.s[11]; t.ast += p.s[12]; t.y0 = t.y0 || G.year; t.y1 = G.year; }
+ t.pts = Math.round(t.pts); t.reb = Math.round(t.reb); t.ast = Math.round(t.ast); return t; }
+function rbCareer(p, tid) { if (!p || !isMe(tid)) return; const R = rbOf(tid), at = rbAtSchool(p, tid); if (!at.g || R.car.some(c => c.id === p.id)) return; R.car.push({id: p.id, n: pName(p), pts: at.pts, reb: at.reb, ast: at.ast, g: at.g, y0: at.y0, y1: at.y1 || G.year}); R.car.sort((a, b) => b.pts - a.pts); if (R.car.length > 60) R.car.length = 60; }
+function recordBookCard(t) {
+ const R = (G.rb || {})[t.id]; const sub = ["car", "sg", "co"].includes(UI.rbs) ? UI.rbs : "car";
+ const seg = `<div class="seg">${[["car", "Career"], ["sg", "Single game"], ["co", "Coaches"]].map(([k, l]) => btn("rbs", l, {k, c: "sm", pressed: sub === k})).join("")}</div>`;
+ const cur = t.ros.map(id => G.P[id]).filter(Boolean).map(p => ({id: p.id, n: pName(p), act: 1, ...rbAtSchool(p, t.id)})).filter(x => x.g > 0);
+ const all = (R ? R.car : []).concat(cur.filter(c => !(R && R.car.some(x => x.id === c.id))));
+ let body = "";
+ if (sub === "car") body = [["pts", "Points"], ["reb", "Rebounds"], ["ast", "Assists"], ["g", "Games"]].map(([k, l]) => { const L = all.slice().sort((a, b) => b[k] - a[k]).filter(x => x[k] > 0).slice(0, 5); return `<div class="rb-col"><h3 class="small muted">${l}</h3>${L.length ? `<ol class="rb-l">${L.map(x => `<li><span title="${esc(x.n)}${x.act ? ", on the roster" : ""}">${esc(x.n.replace(/^(\S)\S*\s+/, "$1. "))}${x.act ? ' <i class="act" aria-label="on the roster">•</i>' : ""}</span><b class="num">${x[k].toLocaleString("en-US")}</b></li>`).join("")}</ol>` : '<p class="small muted">-</p>'}</div>`; }).join("");
+ if (sub === "sg") { const S = R ? R.sg : {}, T2 = R ? R.tg : {}; body = `<div class="list">${REC_K.map(([k, l]) => { const x = S[k]; return `<div class="li"><span class="grow"><b>${l}</b><small>${x ? `${esc(x[2])} vs ${T(x[5]) ? esc(T(x[5]).n) : "a non-D1 team"}, ${seasonLbl(x[4])}` : "Not set yet"}</small></span><b class="num">${x ? x[0] : "-"}</b></div>`; }).join("")}
+  <div class="li"><span class="grow"><b>Team points</b><small>${T2.pts ? `vs ${T(T2.pts[3]) ? esc(T(T2.pts[3]).n) : "a non-D1 team"}, ${seasonLbl(T2.pts[2])}` : "Not set yet"}</small></span><b class="num">${T2.pts ? T2.pts[0] : "-"}</b></div>
+  <div class="li"><span class="grow"><b>Biggest win</b><small>${T2.mar ? `${T2.mar[4]}-${T2.mar[5]} vs ${T(T2.mar[3]) ? esc(T(T2.mar[3]).n) : "a non-D1 team"}, ${seasonLbl(T2.mar[2])}` : "Not set yet"}</small></span><b class="num">${T2.mar ? "+" + T2.mar[0] : "-"}</b></div></div>`; }
+ if (sub === "co") { const mine = G.me.seasons.filter(s => s.tid === t.id), w = mine.reduce((a, s) => a + s.w, 0) + (isMe(t.id) && !OFF_PH.includes(G.phase) ? t.w : 0), l = mine.reduce((a, s) => a + s.l, 0) + (isMe(t.id) && !OFF_PH.includes(G.phase) ? t.l : 0);
+  body = `<div class="list"><div class="li"><span class="grow"><b>${esc(G.me.name)}</b><small>${mine.length ? `${seasonLbl(mine[0].y)} to now` : "This season"}${mine.some(s => s.post === 8) ? `, ${mine.filter(s => s.post === 8).length} national title${mine.filter(s => s.post === 8).length > 1 ? "s" : ""}` : ""}</small></span><b class="num">${w}-${l}</b></div>${(t.cHist || []).slice(-5).reverse().map(c => `<div class="li"><span class="grow">${esc(c.n)}<small>${c.y0}-${c.y1}</small></span><b class="num">${c.w}-${c.l}</b></div>`).join("")}</div>`; }
+ const news = (G.rbNews || []).filter(x => x.y >= G.year - 1).slice(-3).reverse();
+ return `<section class="card"><div class="between"><h2 class="ttl">Record book</h2>${seg}</div><div class="${sub === "car" ? "rb-grid" : ""}">${body}</div>
+  ${news.length ? `<h3 class="small muted">Recently</h3><ul class="wnews">${news.map(x => `<li>${esc(x.t)}</li>`).join("")}</ul>` : ""}
+  <p class="small muted">Records count games in this world${R ? `, from ${seasonLbl(R.since)}` : ""}. Career totals are seasons at ${esc(t.n)}; a green dot means he's still on the roster.</p></section>`;
+}
+
+// ---------- Senior Night ----------
+function seniorNightGame() { const L = G.sched.filter(g => isMe(g.h) && !g.neu && g.r < REG_ROUNDS && g.a >= 0 && g.k !== "mte"); return L.sort((a, b) => b.r - a.r)[0] || null; }
+function seniorsOf(t) { return t.ros.map(id => G.P[id]).filter(p => p && (p.el || 0) <= 1 && !p.rsh); }
+function snMark() { if (G.phase !== "season" && G.phase !== "preseason") return; const g = seniorNightGame(); if (g && !g.done && !g.sn) { for (const x of G.sched) if (x.sn && !x.done && x !== g) delete x.sn; g.sn = 1; } }
+function snApply(g) {
+ if (!g || !g.sn || G.snY === G.year) return; G.snY = G.year;
+ const me = T(G.me.tid), S = seniorsOf(me);
+ for (const id of me.ros) { const p = G.P[id]; if (!p) continue; p.mor = clamp((p.mor || 70) + (S.includes(p) ? 8 : 3), 0, 100); }
+ addNews(S.length ? `Senior Night: ${me.n} honored ${S.map(p => pName(p)).join(", ")} before the game.` : `Senior Night at ${me.n}: no seniors this year, but the crowd showed up anyway.`, "big");
+}
+function seniorNightCard(g) {
+ if (!g.sn) return ""; const S = seniorsOf(T(G.me.tid));
+ return `<section class="card flat sn"><h2 class="ttl">Senior Night</h2>${S.length ? `<div class="sn-row">${S.map(p => `<div class="sn-p">${face(p, 48)}<b>${esc(pShort(p))}</b><small>${(p.car || []).filter(c => isMe(c[1])).length + 1} season${(p.car || []).filter(c => isMe(c[1])).length ? "s" : ""} here</small></div>`).join("")}</div>` : '<p class="small muted">No seniors on the roster this year.</p>'}<p class="small muted">The last home game. Seniors walk out with their families before tip, and the team gets a one-time morale lift.</p></section>`;
+}
+
+// ---------- the season montage, before the review ----------
+function montageSlides() {
+ const me = T(G.me.tid), y = G.year, s = G.me.seasons[G.me.seasons.length - 1]; if (!s) return [];
+ const games = G.sched.filter(g => g.done && (isMe(g.h) || isMe(g.a)) && g.a >= 0).map(g => { const h = isMe(g.h), o = h ? g.a : g.h, my = h ? g.hs : g.as, th = h ? g.as : g.hs; return {g, o, my, th, won: my > th, rk: T(o).rt ? T(o).rt.rk : 300}; });
+ const wins = games.filter(x => x.won).sort((a, b) => a.rk - b.rk), losses = games.filter(x => !x.won).sort((a, b) => b.rk - a.rk);
+ let stk = 0, best = 0; for (const x of games.slice().sort((a, b) => a.g.r - b.g.r)) { stk = x.won ? stk + 1 : 0; best = Math.max(best, stk); }
+ const ros = me.ros.map(id => G.P[id]).filter(p => p && p.s && p.s[0] >= 10), star = ros.sort((a, b) => b.s[3] / b.s[0] - a.s[3] / a.s[0])[0];
+ const L = [];
+ L.push({k: seasonLbl(y), h: `${s.w}-${s.l}`, s: `${esc(me.n)}, ${s.cw}-${s.cl} in the ${esc(confName(s.conf, y))}${s.ap ? `, finished No. ${s.ap} in the AP poll` : ""}.`, c: "rec"});
+ if (wins[0]) L.push({k: "The best win", h: `${wins[0].my}-${wins[0].th}`, s: `over ${esc(T(wins[0].o).n)}${wins[0].g.k === "ncaa" ? " in the NCAA tournament" : wins[0].g.k === "ct" ? " in the conference tournament" : ""}.`, m: wins[0].o});
+ if (best >= 5) L.push({k: "The streak", h: `${best} straight`, s: "The longest winning run of the season."});
+ if (star) L.push({k: "Leading the way", h: esc(pName(star)), s: `${f1(star.s[3] / star.s[0])} points, ${f1((star.s[10] + star.s[11]) / star.s[0])} rebounds, ${f1(star.s[12] / star.s[0])} assists a game${G.awards && G.awards.aa.includes(star.id) ? ". An All-American." : "."}`, p: star.id});
+ if (losses[0] && losses[0].rk > 60) L.push({k: "The one that got away", h: `${losses[0].th}-${losses[0].my}`, s: `at the hands of ${esc(T(losses[0].o).n)}.`, m: losses[0].o});
+ L.push({k: "The postseason", h: s.post === 8 ? "National champions" : s.post ? ROUND_NAMES[s.post] : s.nit ? "NIT champions" : s.crown ? "Crown champions" : "Missed the field", s: s.post === 8 ? "Cut down the nets. Forever in the rafters." : s.post >= 6 ? "A Final Four run." : s.post ? `A No. ${s.seed} seed in the NCAA tournament.` : "Next year starts now.", c: s.post === 8 ? "gold" : ""});
+ const rec = (G.rbNews || []).filter(x => x.y === y).slice(-2); if (rec.length) L.push({k: "In the record book", h: `${rec.length} record${rec.length > 1 ? "s" : ""}`, s: esc(rec[rec.length - 1].t)});
+ const sen = seniorsOf(me); if (sen.length) L.push({k: "Thank you, seniors", h: sen.slice(0, 3).map(p => esc(pShort(p))).join(", "), s: sen.length > 3 ? `and ${sen.length - 3} more.` : "Their last season in these colors is in the books.", ps: sen.slice(0, 4).map(p => p.id)});
+ return L;
+}
+function montageHtml() {
+ const L = montageSlides(); if (!L.length) return ""; const i = clamp(UI.mti || 0, 0, L.length - 1), x = L[i], t = T(G.me.tid), col = teamCol(t.n);
+ const vis = x.p ? face(G.P[x.p], 96) : x.ps ? `<div class="mt-faces">${x.ps.map(id => face(G.P[id], 64)).join("")}</div>` : x.m >= 0 && x.m !== undefined ? mono(x.m, 72) : mono(t.id, 72);
+ return `<div class="mt" role="dialog" aria-modal="true" aria-label="Season montage" style="--c1:${hexOf(col[0])};--c2:${hexOf(col[1] || "#fff")}"><div class="mt-bar">${L.map((_, j) => `<i class="${j < i ? "done" : j === i ? "now" : ""}"${j === i ? ` style="animation-duration:${MT_MS}ms"` : ""}></i>`).join("")}</div>
+  <button class="mt-skip link" data-act="mtskip">Skip</button>
+  <div class="mt-card ${x.c || ""}" data-act="mtnext"><div class="mt-vis">${vis}</div><p class="mt-k">${x.k}</p><h2 class="mt-h">${x.h}</h2><p class="mt-s">${x.s}</p></div>
+  <div class="mt-nav">${i > 0 ? btn("mtprev", "Back", {c: "sm"}) : "<span></span>"}${i < L.length - 1 ? btn("mtnext", "Next", {c: "sm"}) : btn("mtskip", "On to the review", {c: "pri"})}</div></div>`;
+}
+const MT_MS = 3600;
+function montageMount() {
+ let el = document.getElementById("montage"); const on = G && G.me && G.montage && G.phase === "review" && !G.cele;
+ if (!on) { if (el) el.remove(); clearTimeout(UI.mtT); return; }
+ if (!el) { el = document.createElement("div"); el.id = "montage"; document.body.appendChild(el); UI.mti = 0; }
+ const k = String(UI.mti || 0); if (el.dataset.k === k) return; el.dataset.k = k; el.innerHTML = montageHtml();
+ clearTimeout(UI.mtT); const n = montageSlides().length;
+ if ((UI.mti || 0) < n - 1 && animOn()) UI.mtT = setTimeout(() => { UI.mti = (UI.mti || 0) + 1; montageMount(); }, MT_MS);
+}
+
 /* ============ UI frame: top bar, progress, tabs, call-to-action, shared widgets ============ */
 const ICON = {
  home: '<path d="M3.5 11 12 4.5l8.5 6.5v8.5a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
@@ -6155,7 +6383,7 @@ function renderModal() {
 }
 function sheetHead(title, sub) { return `<div class="sheet-h"><div class="grow"><h2 class="h-disp">${title}</h2>${sub ? `<p class="sub">${sub}</p>` : ""}</div><button class="iconbtn" data-act="close" aria-label="Close">${svg("close")}</button></div>`; }
 function fitKpis(root) { (root || document).querySelectorAll(".kpis").forEach(el => { const n = el.children.length; el.style.setProperty("--c", n <= 4 ? n : n % 4 === 0 ? 4 : n % 3 === 0 ? 3 : 4); el.style.setProperty("--cn", n === 3 ? 3 : 2); }); }
-function afterRender() { document.documentElement.dataset.anim = loadJ("mg_prefs", {}).anim === "off" ? "off" : "on"; fitKpis(); sortableInit($("#main")); mountNights(); tickNums($("#main")); bracketFocus($("#main")); celeMount(); glossMark($("#main")); glossMark($("#top")); }
+function afterRender() { document.documentElement.dataset.anim = loadJ("mg_prefs", {}).anim === "off" ? "off" : "on"; fitKpis(); sortableInit($("#main")); mountNights(); tickNums($("#main")); bracketFocus($("#main")); celeMount(); montageMount(); glossMark($("#main")); glossMark($("#top")); }
 
 /* ============ Sortable tables: click a header to sort, again to reverse ============
    Works on every table.tbl. The chosen column and direction are remembered per table
@@ -7518,7 +7746,7 @@ function histView() {
  const t = T(G.me.tid), dt = D.teams.find(x => x.n === t.n);
  const real = dt ? dt.h.slice().sort((a, b) => b[0] - a[0]) : [];
  const game = t.hist.slice().reverse();
- return `${raftersCard(t)}${trophyCase()}${milestonesCard()}${rivalsCard()}${game.length ? `<section class="card"><h2 class="ttl">In this career</h2><div class="tw"><table class="tbl"><thead><tr><th>Season</th><th>Conf</th><th class="r">W-L</th><th class="r">Margin</th><th class="r">Rank</th><th>Postseason</th></tr></thead><tbody>${game.map(h => `<tr><td>${seasonLbl(h.y)}</td><td>${esc(confName(h.conf, h.y))}</td><td class="r">${h.w}-${h.l}</td><td class="r">${sgn(h.em)}</td><td class="r">#${h.rk}</td><td>${h.post ? ROUND_NAMES[h.post] + (h.seed ? ` (${h.seed})` : "") : h.nit ? "NIT champion" : "-"}</td></tr>`).join("")}</tbody></table></div></section>` : ""}
+ return `${raftersCard(t)}${recordBookCard(t)}${trophyCase()}${milestonesCard()}${rivalsCard()}${game.length ? `<section class="card"><h2 class="ttl">In this career</h2><div class="tw"><table class="tbl"><thead><tr><th>Season</th><th>Conf</th><th class="r">W-L</th><th class="r">Margin</th><th class="r">Rank</th><th>Postseason</th></tr></thead><tbody>${game.map(h => `<tr><td>${seasonLbl(h.y)}</td><td>${esc(confName(h.conf, h.y))}</td><td class="r">${h.w}-${h.l}</td><td class="r">${sgn(h.em)}</td><td class="r">#${h.rk}</td><td>${h.post ? ROUND_NAMES[h.post] + (h.seed ? ` (${h.seed})` : "") : h.nit ? "NIT champion" : "-"}</td></tr>`).join("")}</tbody></table></div></section>` : ""}
   <section class="card"><h2 class="ttl">Real seasons, Barttorvik T-Rank data</h2>
   <div class="tw"><table class="tbl"><thead><tr><th>Season</th><th>Conf</th><th class="r">W-L</th><th class="r">AdjOE</th><th class="r">AdjDE</th><th class="r">eFG%</th><th class="r">Tempo</th><th class="r">WAB</th><th>NCAA</th></tr></thead><tbody>
   ${real.map(r => `<tr><td>${seasonLbl(r[0])}</td><td>${esc(confName(r[1], r[0]))}</td><td class="r">${r[3]}-${r[2] - r[3]}</td><td class="r">${r[4]}</td><td class="r">${r[5]}</td><td class="r">${r[6]}</td><td class="r">${r[18]}</td><td class="r">${sgn(r[19])}</td><td>${r[20] ? ROUND_SHORT[r[20]] + " (" + r[21] + ")" : "-"}</td></tr>`).join("") || '<tr><td colspan="9" class="muted">No Division I seasons in the data.</td></tr>'}</tbody></table></div>
@@ -7540,7 +7768,7 @@ function matchHead(g, meId, name) { return g.neu ? `${name}, neutral site` : g.h
 function pend() { const g = G.pend !== undefined && G.pend !== null ? G.sched[G.pend] : null; return g && !g.done ? g : null; }
 function sideOf(g) { return isMe(g.h) ? 0 : 1; }
 function stratFor(g, side) { const id = side === 0 ? g.h : g.a; return isMe(id) ? G.strat : null; }
-function startGs(g, log) { if (!g.seed) g.seed = seedFrom(); const h = T(g.h), a = T(g.a);
+function startGs(g, log) { if (!g.seed) g.seed = seedFrom(); snApply(g); const h = T(g.h), a = T(g.a);
  const gs = newGame(h, a, g.neu, {hs: stratFor(g, 0), as: stratFor(g, 1), seed: g.seed, log, track: log !== null, big: g.k === "ncaa" || g.k === "ct" || isSide(g) || !!g.rv, riv: g.rv, hb: cpuEdge(h) - (isMe(h.id) && G.flat ? 1.2 : 0), ab: cpuEdge(a) - (isMe(a.id) && G.flat ? 1.2 : 0)});
  if (G.prepEdge) addAdj(gs.s[sideOf(g)], {p2: 0.4, p2d: -0.4}, 1);
  const film = G.staff && G.staff.video ? Math.max(0, (staffR("video") - 50) / 100) : 0; // the video coordinator's scouting
@@ -7600,7 +7828,7 @@ function momentCheck(gs) {
  const U = UI.game; if (!U || U.gs !== gs || U.auto) return null;
  const ui = U.ui, M = gs.mom || (gs.mom = {runs: 0, fin: 0, ft: {}}), sd = gs.s[ui], my = gs.pts[ui], th = gs.pts[1 - ui], m = my - th;
  const ph = gs.ph || (gs.ph = []); ph.push([gs.elapsed, gs.pts[0], gs.pts[1]]); if (ph.length > 80) ph.shift();
- wpSample(gs, ui);
+ wpSample(gs, ui); broadcastTick(gs, ui);
  // injuries happen as the game is played
  const dt = Math.max(0, gs.elapsed - (M.injE === undefined ? gs.elapsed : M.injE)); M.injE = gs.elapsed;
  if (dt > 0) for (let si = 0; si < 2; si++) { const S = gs.s[si];
@@ -7706,7 +7934,7 @@ function computeOdds(gs, opts, ui, n, prev) { // prev: the late call each option
  return opts.map(o => { const tw = makeTweak(o, ui), f = prev ? (c, sd) => { undoAdj(sd, prev.eff, prev.k); tw(c, sd); } : tw; const r = mcWin(gs, n, f, ui, base); return ui === 0 ? r.p : 1 - r.p; });
 }
 function openPregame(g) {
- G.pend = g.id; if (!g.seed) g.seed = seedFrom();
+ snMark(); G.pend = g.id; if (!g.seed) g.seed = seedFrom();
  UI.game = {gid: g.id, stage: "pre", opts: pregameOptions(g), odds: null, pick: 0};
  openModal({k: "game"});
 }
@@ -7732,7 +7960,7 @@ function mGame() {
   return `${sheetHead(matchHead(g, me.id, esc(op.n)), `${g.k === "ncaa" ? NCAA_ROUNDS[G.ncaa.round] + ", No. " + G.ncaa.seed[me.id] + " vs No. " + G.ncaa.seed[op.id] : g.k === "ct" ? "Conference tournament" : g.e || (g.k === "conf" ? "Conference game" : "Non-conference game")}`)}
    <div class="band sb">${nightCanvas(100 + (g.id % 97), 0.64)}<div class="sb-row"><div class="sb-team"><span class="nm">${esc(me.n)}</span><span class="rec">${recStr(me)}, rated ${me.rt ? me.rt.rk : "-"}</span></div><div class="sb-mid"><b>${pctO(pw)}</b><span>win chance</span></div><div class="sb-team r"><span class="nm">${esc(op.n)}</span><span class="rec">${recStr(op)}, rated ${op.rt ? op.rt.rk : "-"}</span></div></div>
    <div class="wpline" role="img" aria-label="Win chance ${pctO(pw)}"><i style="width:${pw * 100}%"></i></div></div>
-   ${vsStrip(me, op, `${recStr(me)}${pollRank(me.id) ? ", AP No. " + pollRank(me.id) : ""}`, `${recStr(op)}${pollRank(op.id) ? ", AP No. " + pollRank(op.id) : ""}`)}${bigHome(g) ? themeCard(g, me) : ""}
+   ${vsStrip(me, op, `${recStr(me)}${pollRank(me.id) ? ", AP No. " + pollRank(me.id) : ""}`, `${recStr(op)}${pollRank(op.id) ? ", AP No. " + pollRank(op.id) : ""}`)}${seniorNightCard(g)}${bigHome(g) ? themeCard(g, me) : ""}${milestoneWatchCard(me)}${(() => { const c = crewFor(g); return `<p class="small muted booth">On ${esc(c.net)}: ${esc(c.pbp)} with the call, ${esc(c.col)} as the analyst.</p>`; })()}
    ${g.rv ? (() => { const r = G.riv[rivKey(me.id, op.id)], rec = rivalRec(me.id, op.id); return `<div class="banner info">Rivalry game${r && r.tr ? ` for ${esc(r.tr)}` : ""}. Your series record: ${rec[0]}-${rec[1]}. The crowd will be louder than usual.</div>`; })() : ""}
    ${scoutReport(op.id)}${oppChartCard(op, U.oppSz === undefined ? "pending" : U.oppSz)}
    <section class="card flat"><h2 class="ttl">Tale of the tape</h2><div class="tw"><table class="tbl"><thead><tr><th></th><th class="r">${esc(abbr(me.n))}</th><th class="r">${esc(abbr(op.n))}</th></tr></thead><tbody>
@@ -7746,7 +7974,7 @@ function mGame() {
  const gs = U.gs, my = gs.pts[ui], their = gs.pts[1 - ui];
  const clock = gs.done ? "Final" + (gs.ot ? (gs.ot > 1 ? ", " + gs.ot + "OT" : ", OT") : "") : perLbl(gs.per, gs.clock, gs.q);
  const wp = U.dec && U.odds ? U.odds[0] : U.wp !== undefined ? U.wp : 0.5;
- const log = (gs.log || []).slice(-14).reverse().map(l => `<div class="${l.i ? "i" : ""}"><span class="muted">${(([pp, cc]) => perLbl(+pp, +cc, gs.q))(l.t.split(":"))}</span><span class="num">${ui === 0 ? l.s : l.s.split("-").reverse().join("-")}</span><span>${esc(l.x)}</span></div>`).join("");
+ const log = (gs.log || []).slice(-16).reverse().map(l => l.b ? `<div class="bc${l.b === 2 ? " col" : ""}"><span class="muted">${(([pp, cc]) => perLbl(+pp, +cc, gs.q))(l.t.split(":"))}</span><span class="who">${esc((l.w || "").split(" ").slice(-1)[0])}</span><span>“${esc(l.x)}”</span></div>` : `<div class="${l.i ? "i" : ""}"><span class="muted">${(([pp, cc]) => perLbl(+pp, +cc, gs.q))(l.t.split(":"))}</span><span class="num">${ui === 0 ? l.s : l.s.split("-").reverse().join("-")}</span><span>${esc(l.x)}</span></div>`).join("");
  const sd = gs.s[ui], top = sd.box.map((b, i) => [sd.ps[i], b]).filter(x => x[1][3] > 0 || sd.sec[sd.ps.indexOf(x[0])] > 0).sort((a, b) => b[1][3] - a[1][3]).slice(0, 5);
  let dec = "";
  if (U.dec) dec = `<section class="card hot dec"><div class="between"><h2 class="ttl">${momentTitle(gs, op)}</h2><button class="link small" data-act="gsimrest">Sim the rest</button></div>${U.dec === "late" ? `<div class="small muted">${["Five", "Four", "Three", "Two", "One"][Math.max(0, (gs.lateI || 1) - 1)]} minute${gs.lateI === 5 ? "" : "s"} left in a close game. Each late call replaces your last one.${U.calls && U.calls.length ? " Earlier: " + esc(U.calls.slice(-2).join("; ")) + "." : ""}</div>` : momentNote(gs) ? `<div class="small muted">${esc(momentNote(gs))}</div>` : ""}${U.cpuMsg ? `<div class="small"><b>${esc(abbr(op.n))}</b> ${esc(U.cpuMsg)}.</div>` : ""}<div class="stack cmp-s">${U.opts.map((o, i) => `<button class="opt cmp" data-act="gdec" data-k="${i}" ${U.odds && !o.dis ? "" : "disabled"}><span class="cmp-t"><b>${esc(o.l)}</b><small>${esc(o.d)}</small></span><span class="fx">${U.odds ? (U.odds[i] === null ? '<span class="muted">n/a</span>' : `<b class="num">${pctO(U.odds[i])}</b><small>win</small>`) : '<span class="muted">…</span>'}</span></button>`).join("")}</div></section>`;
@@ -7758,13 +7986,13 @@ function mGame() {
   <div class="band sb sbduo" style="--c1:${cMe};--c2:${cOp}">${nightCanvas(100 + (g.id % 97), 0.64)}<div class="sb-row"><div class="sb-team"><span class="nm">${esc(me.n)}</span><span class="rec">${recStr(me)}</span></div><div class="sb-mid"><span class="clock">${clock}</span></div><div class="sb-team r"><span class="nm">${esc(op.n)}</span><span class="rec">${recStr(op)}</span></div></div>
   <div class="sb-row"><div class="sb-score" aria-label="${esc(me.n)} ${my}">${my}</div><div class="sb-mid"></div><div class="sb-score r" aria-label="${esc(op.n)} ${their}">${their}</div></div>${wpc ? `<div class="wpbox">${wpc}<div class="wpk"><span>Win chance, ${esc(abbr(me.n))}</span><span>Half</span><span>Final</span></div></div>` : `<div class="wpline" role="img" aria-label="Win chance"><i style="width:${(my > their ? 1 : 0) * 100}%"></i></div>`}</div>`
   : `<div class="sheet-h sbh" role="group" aria-label="Score" style="--c1:${cMe};--c2:${cOp}"><div class="sbm"><div class="sbm-t">${mono(me.id, 30)}<span class="nm">${esc(abbr(me.n))}</span></div><b class="sbm-s" aria-label="${esc(me.n)} ${my}" ${tk(my, pp[ui])}>${my}</b>
-   <div class="sbm-c"><span class="clock">${clock}</span><span class="wp"><b class="num">${pctO(wp)}</b> win chance</span></div>
+   <div class="sbm-c"><span class="clock">${clock}</span><span class="wp"><b class="num">${pctO(wp)}</b> win chance</span>${gs.crew ? crowdMeter(gs, g, ui) : ""}</div>
    <b class="sbm-s r" aria-label="${esc(op.n)} ${their}" ${tk(their, pp[1 - ui])}>${their}</b><div class="sbm-t r"><span class="nm">${esc(abbr(op.n))}</span>${mono(op.id, 30)}</div></div>
    ${wpc || `<div class="wpline" role="img" aria-label="Win chance ${pctO(wp)}"><i style="width:${wp * 100}%"></i></div>`}</div>`;
  const crowd = bigHome(g) ? themeCols(me, themeOf(g)) : null, span = U.tickMs ? (LIVE_SPD[liveSpd()] || [60])[0] : 0;
  const court = gs.shots ? `<section class="card flat courtc"><div class="between"><h2 class="ttl">Shot map</h2><span class="small muted">${esc(abbr(op.n))} shoot left, ${esc(abbr(me.n))} right</span></div>${courtSvg(gs, ui, {from: U.tickMs ? U.seenEl : undefined, span, dur: U.tickMs, crowd, home: g.neu ? -1 : g.h})}<div class="ct-key small muted"><span><i class="mk"></i>Make</span><span><i class="ms"></i>Miss</span></div></section>` : "";
  return `${head}
-  ${dec}${!U.dec && !gs.done ? watchBar(U) : ""}${fin}
+  ${!gs.done && U.mil ? `<div class="banner ok milf"><b>Milestone</b> ${esc(U.mil.t)}</div>` : ""}${!gs.done && U.tv && !U.dec ? `<section class="card flat tvto"><div class="between"><b>TV timeout</b><span class="small muted">${esc(U.tv.c)}, ${gs.q ? "Q" + U.tv.per : U.tv.per === 1 ? "1st half" : "2nd half"}</span></div><p class="small">“${esc(U.tv.x || "")}”</p><p class="tiny muted">${gs.crew ? `${esc(gs.crew.net)}: ${esc(gs.crew.pbp)} and ${esc(gs.crew.col)}` : ""}</p></section>` : ""}${dec}${!U.dec && !gs.done ? watchBar(U) : ""}${fin}
   ${court}${!gs.done ? onFloorCard(gs, ui) : ""}${gs.done || !gs.shots ? liveShotCard(gs, ui, me, op) : ""}
   <section class="card flat"><h2 class="ttl">Your leaders</h2><div class="small">${top.map(([p, b]) => `${esc(pShort(p))} ${b[3]} pts, ${b[10] + b[11]} reb, ${b[12]} ast${sd.pf[sd.ps.indexOf(p)] >= 4 ? ' <span class="bad">(' + sd.pf[sd.ps.indexOf(p)] + " fouls)</span>" : ""}`).join("<br>") || "-"}</div></section>
   <section class="card flat"><h2 class="ttl">Play by play</h2><div class="pbp">${log || '<div class="muted">Tip-off.</div>'}</div></section>`;
@@ -7777,7 +8005,7 @@ function gameCoach() {
  const U = UI.game, g = G.sched[U.gid], ui = sideOf(g);
  const gs = engineTry(() => { const gs = startGs(g, true); makeTweak(U.opts[U.pick], ui)(gs, gs.s[ui]); for (const sd of gs.s) sideFactors(gs, sd); refreshMatchups(gs); return gs; });
  if (!gs) { gameQuick(); return; }
- U.gs = gs; U.stage = "live"; U.ui = ui; U.to = 4; gs.injLive = 1; gs.shots = []; wpSample(gs, ui); U.seenEl = 0; U.seenWp = 1; U.prevPts = [0, 0];
+ U.gs = gs; U.stage = "live"; U.ui = ui; U.to = 4; gs.injLive = 1; gs.crew = crewFor(g); gs.shots = []; wpSample(gs, ui); U.seenEl = 0; U.seenWp = 1; U.prevPts = [0, 0];
  try { liveNext(); } catch (e) { noteSimError(e); gameQuick(); }
 }
 // play on until the next moment that needs the coach, or the final horn; when watching, hand back control every so often so the court fills in
@@ -7807,7 +8035,9 @@ function liveNext() {
 }
 function liveSeen(U) { U.seenEl = U.gs.elapsed; U.seenWp = (U.gs.wpH || []).length; U.prevPts = U.gs.pts.slice(); }
 function liveTick(ms) {
- const U = UI.game; U.wp = liveWp(U.gs, U.ui); U.tickMs = ms; renderModal(); liveSeen(U);
+ const U = UI.game, gs = U.gs; U.tv = gs.tvAt && gs.tvAt.k !== U.tvSeen ? gs.tvAt : null; if (U.tv) { U.tvSeen = gs.tvAt.k; ms += 1400; }
+ U.mil = gs.milFlash && gs.milFlash.at > (U.milSeen || -1) ? gs.milFlash : null; if (U.mil) { U.milSeen = gs.milFlash.at; ms += 900; }
+ U.wp = liveWp(gs, U.ui); U.tickMs = ms; renderModal(); liveSeen(U);
  U.timer = setTimeout(() => { U.timer = 0; if (UI.game !== U || !UI.modal || UI.modal.k !== "game" || U.gs.done || U.dec || U.pause) return; try { liveNext(); } catch (e) { noteSimError(e); gameQuick(); } }, ms);
 }
 function liveSpeed(k) {
@@ -8449,6 +8679,10 @@ function mHow() {
  <p><b>Your job.</b> The AD sets a goal each preseason from your projection. Results, staying on budget, controversies and recruiting move your job security. Win and other programs call; lose and you may be fired. Strong programs get invited to stronger conferences.</p>
  <p><b>Playbook identity.</b> The offensive system you run becomes the program's identity. Each straight season with the same one adds mastery, up to four seasons, worth about a point and a half per 100 possessions at the top; a new system starts over. Players and prospects whose skills suit your system (the top quarter at their position) are tagged, and they rate your program higher for it.</p>
  <p><b>Coaches.</b> Every head coach has an identity: pace, shot profile, offense, rebounding approach and defense. Computer-run programs get theirs from the team's real style in the data (tempo, three-point rate, turnover and foul rates), so a team that played slow, physical pack-line defense in real life still does. You inherit your predecessor's scheme. Opposing benches adjust at halftime and under four minutes, and scouting reports tell you what to expect.</p>
+ <p><b>The broadcast.</b> Coached games come with a made-up TV crew: a play-by-play voice and an analyst who call runs, lead changes, crunch time and big plays, and sum up the game at halftime and every TV timeout (under 16, 12, 8 and 4 minutes of each half). When you're watching, the picture holds for a beat at each break. The crowd meter beside the clock shows how loud the building is: your crowd at home, a hostile one on the road. It's for the feel of the game and doesn't change results.</p>
+ <p><b>Milestones and records.</b> Pregame lists players closing in on 1,000 (1,500, 2,000, 2,500) career points, 500 rebounds or 400 assists, and the booth calls the moment live. Program, History has a record book for this world: career leaders at your school, single-game records, your coaching record. Big record-breaking games make the news.</p>
+ <p><b>Senior Night.</b> Your last regular-season home game honors the players in their final season. It's a big home game for the student section, and the whole team gets a one-time morale lift (seniors more).</p>
+ <p><b>The season montage.</b> Before the review, the season plays back: your record, the best win, the streak, your leading man, the postseason, records set and the seniors moving on. Tap to go faster, or skip.</p>
  <p><b>Sim ahead.</b> The fast-forward button beside the main button (or A on a keyboard) sims one week, to your next big game, to conference play, to the conference tournament or to Selection Sunday. Big games are rivals, ranked opponents, Quad 1 chances while you're on the bubble, and late title-race games. It stops early when something needs you: a story to answer, an injury to one of your top eight, a starter turning unhappy, or an NCAA case. In GM mode the staff can spend your recruiting points along the way.</p>
  <p><b>The week in review.</b> After each week, Home sums it up: your results, the AP and NET moves, your NCAA odds, where you stand in the conference, news around the program and upsets around the country. After a longer sim it covers every week since you last looked.</p>
  <p><b>Glossary.</b> Labels with a dotted underline explain themselves when you tap them (a table header shows its definition the first time, then just sorts). Menu, Glossary lists every term.</p>
@@ -8547,6 +8781,10 @@ function act(a, k, k2, el) {
  if (a === "gsimrest") { gameSimRest(); return; }
  if (a === "wspd") { liveSpeed(k); return; }
  if (a === "simto") { openModal({k: "simto"}); return; }
+ if (a === "rbs") { UI.rbs = k; render(); return; }
+ if (a === "mtnext") { UI.mti = (UI.mti || 0) + 1; montageMount(); return; }
+ if (a === "mtprev") { UI.mti = Math.max(0, (UI.mti || 0) - 1); montageMount(); return; }
+ if (a === "mtskip") { G.montage = null; save(); montageMount(); render(); return; }
  if (a === "simgo") { simGo(k); return; }
  if (a === "simrec") { const pr = loadJ("mg_prefs", {}); pr.simrec = !!(el && el.checked); saveJ("mg_prefs", pr); return; }
  if (a === "wirok") { wirMark(); UI.simStop = ""; save(); render(); return; }
