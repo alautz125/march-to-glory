@@ -1206,7 +1206,9 @@ html[data-anim="off"] .mt-bar i.now::after { animation: none; transform: scaleX(
 .bug-sc { flex: none; min-width: 1.6em; padding: 3px 5px; border-radius: 4px; background: rgb(0 0 0 / 0.28); color: #fff; font: 700 21px/1 var(--font-body); text-align: center; font-variant-numeric: tabular-nums; }
 .bug-sc.ticking { background: var(--n2); color: var(--n1); }
 .bug-run, .bug-bonus { position: absolute; left: 8px; bottom: 2px; padding: 0 4px; border-radius: 3px; font: 700 9px/1.45 var(--font-body); letter-spacing: 0.04em; text-transform: uppercase; }
-.bug-run { background: var(--n2); color: var(--n1); animation: milpop 400ms cubic-bezier(.2, 1.3, .4, 1); }
+.bug-run { background: var(--n2); color: var(--n1); }
+.bug-run.late { animation: runpop 400ms cubic-bezier(.2, 1.3, .4, 1) var(--rd, 0ms) both; }
+@keyframes runpop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
 .bug-bonus { background: rgb(0 0 0 / 0.35); color: #fff; }
 .bug-run ~ .bug-sc, .bug-bonus ~ .bug-sc { }
 .bug-t:has(.bug-run) .bug-ab, .bug-t:has(.bug-bonus) .bug-ab { margin-top: -10px; }
@@ -1386,6 +1388,30 @@ html[data-anim="off"] .ss-tk, html[data-anim="off"] .ss-party span, html[data-an
 .sig-doc b { font-weight: 700; }
 #sigfx .sig { background: color-mix(in oklab, var(--c1) 35%, oklch(14% 0.01 80 / 0.94)); }
 .sig-stamp { top: auto; bottom: 74px; right: 22px; }
+
+/* ===================== v29: network looks, ranks, O/D, recruit ties ===================== */
+/* each network draws its own bug */
+.bug-ab small.sd { padding: 0 3px; border-radius: 3px; background: rgb(0 0 0 / 0.3); opacity: 1; }
+.bug.net1 { border-radius: 23px; } .bug.net1 .bug-net { border-right: 0; border-radius: 23px 0 0 23px; padding: 0 12px; } .bug.net1 .bug-sc { border-radius: 50px; } .bug.net1 .bug-clk { border-radius: 0 23px 23px 0; padding-right: 14px; }
+.bug.net2 { border-radius: 0; background: #151515; } .bug.net2 .bug-t { background: #151515; color: #fff; box-shadow: inset 6px 0 0 var(--tb); padding-left: 12px; } .bug.net2 .bug-sc { background: var(--n2); color: #151515; border-radius: 0; } .bug.net2 .bug-net { border-right-width: 0; border-bottom: 3px solid var(--n2); }
+.bug.net3 { grid-template-columns: auto auto minmax(0, 1fr) minmax(0, 1fr); } .bug.net3 .bug-net { order: -2; font-style: italic; } .bug.net3 .bug-clk { order: -1; border-right: 2px solid var(--n2); } .bug.net3 .bug-sc { background: var(--n2); color: var(--n1); }
+.bug.net4 { border-radius: 12px; } .bug.net4 .bug-t { background: var(--n1); color: #fff; box-shadow: inset 0 -5px 0 var(--tb); } .bug.net4 .bug-sc { background: transparent; color: var(--n2); font-size: 23px; }
+.bug.net5 { background: #f3f7f7; border: 1px solid #cfe0e0; } .bug.net5 .bug-t { background: #fff; color: #10292c; box-shadow: inset 5px 0 0 var(--tb); padding-left: 11px; } .bug.net5 .bug-t + .bug-t { border-left-color: #d9e5e5; } .bug.net5 .bug-sc { background: var(--n1); color: #fff; } .bug.net5 .bug-run { background: var(--n1); color: #fff; } .bug.net5 .bug-bonus { background: #10292c; } .bug.net5 .bug-ab small.sd { background: #e3eeee; }
+/* ratings ranks, O/D */
+sup.rks { margin-left: 2px; font-size: 0.68em; font-weight: 500; color: var(--color-muted); vertical-align: 0.5em; }
+.kpi sup.rks { font-size: 0.5em; }
+.myrt .kpi small { display: block; font-size: var(--text-xs); margin-top: 2px; }
+.rtline { margin-top: var(--space-xs); }
+.ovr-od { display: grid; justify-items: end; gap: 1px; }
+.ovr-od .od { font-size: 10.5px; color: var(--color-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pill.tie { background: color-mix(in oklab, var(--my1, var(--color-accent)) 16%, var(--color-paper)); color: var(--color-ink); border: 1px solid color-mix(in oklab, var(--my1, var(--color-accent)) 45%, transparent); }
+.tiec { border-left: 4px solid var(--my1, var(--color-accent)); }
+.lnrow { display: block; margin-top: 1px; color: var(--color-ink-2); font-variant-numeric: tabular-nums; }
+.bug-ln { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.line-f { margin: var(--space-2xs) 0 0; padding-left: 1.1em; }
+.line .kpi b { font-size: var(--text-lg); }
+.ats-r { display: block; font-size: var(--text-xs); font-weight: 400; opacity: 0.85; }
+.card.tiec { padding-left: var(--space-sm); }
 </style>
 </head>
 <body>
@@ -2402,7 +2428,7 @@ function cpuEdge(t) { return t.id === (G.me ? G.me.tid : -1) ? 0 : dif().cpu * 0
 function playGame(g, opt) {
  opt = opt || {};
  if (g.a < 0) { g.hs = 70 + ri(0, 22); g.as = 50 + ri(0, 16); g.done = 1; const t = T(g.h); t.w++; return null; }
- const h = T(g.h), a = T(g.a), mt = G.me ? G.me.tid : -1;
+ const h = T(g.h), a = T(g.a), mt = G.me ? G.me.tid : -1; if (g.h === mt || g.a === mt) lineFreeze(g);
  const mine = h.id === mt || a.id === mt;
  const gs = opt.gs || engineTry(() => { const x = newGame(h, a, g.neu, {hs: h.id === mt ? G.strat : null, as: a.id === mt ? G.strat : null, fast: !mine, hb: cpuEdge(h), ab: cpuEdge(a), seed: g.seed, riv: g.rv, big: g.k === "ncaa" || g.k === "ct" || g.k === "crown" || g.k === "nit" || !!g.rv, env: gameEnv(g, true)}); runGame(x, "end"); return x; });
  if (!gs) { quickResult(g); return null; }
@@ -2512,6 +2538,8 @@ function computeRatings() {
  const em = G.teams.map((t, i) => O[i] - Dd[i]);
  const order = em.map((e, i) => i).sort((a, b) => em[b] - em[a]);
  order.forEach((id, k) => { G.teams[id].rt = {o: O[id], d: Dd[id], em: em[id], rk: k + 1}; });
+ O.map((v, i) => i).sort((a, b) => O[b] - O[a]).forEach((id, k) => G.teams[id].rt.ork = k + 1); // offense: higher is better
+ Dd.map((v, i) => i).sort((a, b) => Dd[a] - Dd[b]).forEach((id, k) => G.teams[id].rt.drk = k + 1); // defense: lower is better
  // resume: wins above bubble and quadrant records
  const bub = em[order[Math.min(44, n - 1)]];
  for (let i = 0; i < n; i++) {
@@ -2756,6 +2784,7 @@ function genClass(startRw) {
  G.rc = {y: G.year + 1, list: list.map(p => p.id), rw: startRw || 0, done: 0};
  list.forEach(p => G.P[p.id] = p);
  rankClass();
+ if (typeof recruitTies === "function") recruitTies(); // a few kids already like you: hometown, legacy, a teammate
  G.rec = G.rec || {};
  G.rec.board = (G.rec.board || []).filter(id => G.P[id] && G.P[id].yr === 0);
  for (const t of G.teams) t.ccap = classCap(t), t.ncm = 0;
@@ -2784,6 +2813,7 @@ function recruitScore(p, tid) {
  if (mine && p.ppt) s += p.pref.pt * 28 * trustK();
  if (mine && p.neg) s -= Math.min(8, p.neg * 2);
  if (mine && pbFits(p)) s += 3; // he likes how you play
+ if (mine && p.tie && p.tie.tid === tid) s += 2; // hometown, legacy or a teammate
  if (mine && typeof realignBuzz === "function") s += realignBuzz(); // a realignment push, won or lost
  if (mine && p.lt !== undefined && G.rc && G.rc.rw - p.lt <= 1) s += 3; // you were the last school in his living room
  return s;
@@ -3046,7 +3076,7 @@ function seasonEnd() {
  for (const code in G.confs) { const st = confStandings(code); if (st[0]) crw[st[0].id] = 1; } // regular-season champions
  for (const t of G.teams) {
   const post = N.best[t.id] || 0, seed = N.seed[t.id] || 0, ctc = Object.values(G.ct.c).some(c => c.champ === t.id);
-  t.hist.push({y: G.year, conf: t.conf, w: t.w, l: t.l, cw: t.cw, cl: t.cl, em: +t.rt.em.toFixed(1), rk: t.rt.rk, post, seed, ct: ctc ? 1 : 0, cr: crw[t.id] ? 1 : 0, ap: pollRank(t.id), nit: G.nit && G.nit.champ === t.id ? 1 : 0, crown: G.crown && G.crown.champ === t.id ? 1 : 0});
+  t.hist.push({y: G.year, conf: t.conf, w: t.w, l: t.l, cw: t.cw, cl: t.cl, em: +t.rt.em.toFixed(1), rk: t.rt.rk, o: +t.rt.o.toFixed(1), d: +t.rt.d.toFixed(1), ork: t.rt.ork, drk: t.rt.drk, post, seed, ct: ctc ? 1 : 0, cr: crw[t.id] ? 1 : 0, ap: pollRank(t.id), nit: G.nit && G.nit.champ === t.id ? 1 : 0, crown: G.crown && G.crown.champ === t.id ? 1 : 0});
   if (t.hist.length > 40) t.hist.shift();
  }
  // NCAA units for conferences
@@ -3061,7 +3091,7 @@ function seasonEnd() {
  G.me.earn = (G.me.earn || 0) + G.me.sal;
  G.leadNews = rep.verdict !== "fired" && G.lead ? leadershipTurnover() : [];
  treeSeason();
- const ss = {y: G.year, tid: me.id, team: me.n, conf: me.conf, w: me.w, l: me.l, cw: me.cw, cl: me.cl, rk: me.rt.rk, em: +me.rt.em.toFixed(1), post, seed: N.seed[me.id] || 0, ct: me.hist[me.hist.length - 1].ct, ap: pollRank(me.id), sec: G.me.sec, nit: G.nit && G.nit.champ === me.id ? 1 : 0, crown: G.crown && G.crown.champ === me.id ? 1 : 0, coy: G.awards.coy === me.id ? 1 : 0, goal: G.goal ? G.goal.lbl : "", met: rep.met};
+ const ss = {y: G.year, tid: me.id, team: me.n, conf: me.conf, w: me.w, l: me.l, cw: me.cw, cl: me.cl, rk: me.rt.rk, em: +me.rt.em.toFixed(1), o: +me.rt.o.toFixed(1), d: +me.rt.d.toFixed(1), ork: me.rt.ork, drk: me.rt.drk, post, seed: N.seed[me.id] || 0, ct: me.hist[me.hist.length - 1].ct, ap: pollRank(me.id), sec: G.me.sec, nit: G.nit && G.nit.champ === me.id ? 1 : 0, crown: G.crown && G.crown.champ === me.id ? 1 : 0, coy: G.awards.coy === me.id ? 1 : 0, goal: G.goal ? G.goal.lbl : "", met: rep.met};
  ss.cr = me.hist[me.hist.length - 1].cr;
  G.me.seasons.push(ss); G.montage = {y: G.year}; springGrades(); coachGrowth(ss); staffSeason(ss); tfeeSeasonEnd(); rulesVote(); pbSeasonEnd(); G.off = {y: G.year, log: {}, cur: "review"};
  G.me.w += me.w; G.me.l += me.l;
@@ -3176,7 +3206,7 @@ function takeJob(tid, sal, j) {
  if (bo) addNews(`${t.n} paid your ${money(bo)} buyout at ${old.n}.`, "");
  t.newCoach = 1; G.rot = {auto: true}; G.strat = {...inh}; G.inh = {...inh}; G.learn = 0;
  initFinances(); initLeadership(); if (G.rc) G.rc.list.forEach(id => { const p = G.P[id]; if (p && p.cm === old.id && !p.sg) { p.cm = -1; old.ncm--; } p.ue = 0; p.off = 0; });
- G.rec.board = [];
+ G.rec.board = []; recruitTies(); // the new school has its own ties
  addNews(`${G.me.name} is the new head coach at ${t.n}.`, "big");
 }
 // ---------- conference realignment ----------
@@ -5452,7 +5482,7 @@ function pbFit(p, k) {
  return v;
 }
 function pbFits(p) { const k = G.strat ? G.strat.sys : 0; return !!k && pbFit(p, k) >= 0; }
-function pbTag(p) { return pbFits(p) ? `<span class="pill fit">Fits your ${esc(SYS[G.strat.sys].lbl.toLowerCase())}</span>` : ""; }
+function pbTag(p) { return (pbFits(p) ? `<span class="pill fit">Fits your ${esc(SYS[G.strat.sys].lbl.toLowerCase())}</span>` : "") + tieTag(p); }
 function pbCard() {
  const k = G.strat ? G.strat.sys : 0, B = pbInit(), L = pbLevel();
  if (!k) return `<div class="small muted">Playbook identity: run one of the systems below season after season to build mastery, and recruits who suit it will notice.</div>`;
@@ -5533,7 +5563,7 @@ function carReal(o) { return (G.review && G.review.verdict === "fired") || T(o.t
 function carNeedsYou() { return !!(G.review && G.review.verdict === "fired") || (G.poach || []).some(x => !x.dec) || !!(G.car && G.car.open.some(o => carReal(o) && (o.off || (carRank(o) > 0 && carRank(o) <= 3)))); }
 function realignNeedsYou() {
  const me = T(G.me.tid), M = (G.cmoves || []).filter(m => m.y === G.year);
- if (G.me.pushPlan && confTier(me.conf) === 1) return true;
+ if (G.me.pushPlan && pushAllowed()) return true;
  if (G.realign && G.realign.kick && !G.realign.kick.done) return true;
  return !!(G.realign && G.realign.invites && G.realign.invites.length) || M.some(m => isMe(m.id) || m.from === me.conf || m.to === me.conf);
 }
@@ -5603,7 +5633,7 @@ function needsYou() {
  if (G.case && !G.case.resp) L.push({t: "The NCAA has questions", d: "Respond to the compliance case.", hot: 1, b: [["casego", "Go to it"]]});
  if (!coachMode() && G.rec && G.rec.rp >= 3 && G.rc && !inDeadPeriod()) L.push({t: `${G.rec.rp} recruiting points to spend`, d: "Points don't carry over to next week.", b: [["autorec", "Spend them automatically"], ["tab", "Recruiting", "rec"]]});
  if ((G.phase === "preseason" || (G.phase === "season" && G.wk < 3)) && !captainsOf(me).length && !coachMode()) L.push({t: "Name your captains", d: "One or two leaders for the locker room.", b: [["captsheet", "Choose"]]});
- if ((G.me.cp || 0) > 0) L.push({t: `${G.me.cp} coach point${G.me.cp > 1 ? "s" : ""} to spend`, d: "Offense, defense, recruiting or development.", b: [["dashgo", "Spend", "prog"]]});
+ if (cpCanSpend()) L.push({t: `${G.me.cp} coach point${G.me.cp > 1 ? "s" : ""} to spend`, d: "Offense, defense, recruiting or development.", b: [["dashgo", "Spend", "prog"]]});
  const top8 = me.ros.map(id => ovr(G.P[id])).sort((a, b) => b - a)[7] || 0;
  const hurt = me.ros.map(id => G.P[id]).filter(p => (p.inj > 0 || p.dtd) && ovr(p) >= top8 && !ndQuiet("inj:" + p.id + ":" + (p.injn || "") + ":" + (p.inj > 0 ? "out" : "q"))).sort((a, b) => ovr(b) - ovr(a)).slice(0, 3);
  for (const p of hurt) L.push({t: p.inj > 0 ? `${pShort(p)} is out` : `${pShort(p)} is questionable`, d: `${injLine(p)[0].toUpperCase() + injLine(p).slice(1)}. Check your rotation.`, b: [["ndsee", "Rotation", String(p.id), "inj"]]});
@@ -5626,7 +5656,7 @@ function needsCard() {
 function ovrTrend(p) { const last = p.car && p.car.length ? p.car[p.car.length - 1][6] : null; return last === null || last === undefined ? 0 : ovr(p) - last; }
 function trendArrow(p) { const d = ovrTrend(p); return d >= 1 ? `<span class="tr up" title="Up ${d} since last season">▲${d}</span>` : d <= -1 ? `<span class="tr dn" title="Down ${-d} since last season">▼${-d}</span>` : ""; }
 function rosterLite(ps) {
- return `<div class="list lite">${ps.map(p => `<div class="li click${newTag(p) ? " fresh" : ""}" data-act="player" data-k="${p.id}">${face(p, 36)}${posTag(p)}<div class="grow"><b><span class="jn">${jnum(p)}</span> ${esc(pName(p))}${p.tid >= 0 && (T(p.tid).capt || []).includes(p.id) ? ' <span class="pill cap" title="Captain">C</span>' : ""}</b>${newTag(p) ? " " + newTag(p) : ""}<small>${yrLbl(p)}${p.s && p.s[0] ? `, ${f1(p.s[2] / p.s[0])} min, ${statLine(p)}` : ""}${p.inj || p.dtd ? " " + injTag(p) : ""}${(p.mor || 70) < 40 ? ', <span class="bad">unhappy</span>' : ""}</small></div><div class="r">${rt(ovr(p))}${trendArrow(p)}</div></div>`).join("")}</div>`;
+ return `<div class="list lite">${ps.map(p => `<div class="li click${newTag(p) ? " fresh" : ""}" data-act="player" data-k="${p.id}">${face(p, 36)}${posTag(p)}<div class="grow"><b><span class="jn">${jnum(p)}</span> ${esc(pName(p))}${p.tid >= 0 && (T(p.tid).capt || []).includes(p.id) ? ' <span class="pill cap" title="Captain">C</span>' : ""}</b>${newTag(p) ? " " + newTag(p) : ""}<small>${yrLbl(p)}${p.s && p.s[0] ? `, ${f1(p.s[2] / p.s[0])} min, ${statLine(p)}` : ""}${p.inj || p.dtd ? " " + injTag(p) : ""}${(p.mor || 70) < 40 ? ', <span class="bad">unhappy</span>' : ""}</small></div><div class="r ovr-od">${rt(ovr(p))}${trendArrow(p)}${odLine(p)}</div></div>`).join("")}</div>`;
 }
 
 // ===== Injury report =====
@@ -5868,7 +5898,8 @@ function tickNums(root) {
  const els = (root || document).querySelectorAll("[data-tick]"); if (!els.length) return; const on = animOn();
  els.forEach(el => { const to = +el.dataset.tick, from = +el.dataset.from; if (!on || isNaN(from) || from === to) { el.textContent = to; return; }
   const dur = +el.dataset.dur || 700, t0 = performance.now(); el.textContent = from; el.classList.add("ticking");
-  const step = now => { const k = Math.min(1, (now - t0) / dur); el.textContent = Math.round(from + (to - from) * k); if (k < 1 && el.isConnected) requestAnimationFrame(step); else el.classList.remove("ticking"); };
+  const S = el.dataset.steps ? el.dataset.steps.split(",").map(Number) : null; // a scoreboard moves basket by basket, not point by point
+  const step = now => { const k = Math.min(1, (now - t0) / dur); if (S) { const i = Math.floor(k * (S.length + 0.3)) - 1; el.textContent = i < 0 ? from : S[Math.min(i, S.length - 1)]; } else el.textContent = Math.round(from + (to - from) * k); if (k < 1 && el.isConnected) requestAnimationFrame(step); else el.classList.remove("ticking"); };
   requestAnimationFrame(step); });
 }
 
@@ -6164,6 +6195,8 @@ const GLOSS = {
  AP: ["Associated Press poll", "The weekly top 25, voted by sportswriters. It moves on wins and losses more than on margin."],
  "AP poll": ["Associated Press poll", "The weekly top 25, voted by sportswriters. It moves on wins and losses more than on margin."],
  OVR: ["Overall rating", "A player's current ability on a 1-99 scale, from his individual ratings weighted by position."],
+ OFF: ["Offense rating", "The offensive half of a player's overall: scoring inside and out, free throws, drawing fouls, passing, handling and offensive rebounding, plus some athleticism and IQ."],
+ DEF: ["Defense rating", "The defensive half of a player's overall: perimeter and interior defense and defensive rebounding, plus some athleticism and IQ."],
  Overall: ["Overall rating", "A player's current ability on a 1-99 scale, from his individual ratings weighted by position."],
  POT: ["Potential", "The overall rating he could reach with good development. Exact numbers need scouting; otherwise you see a range."],
  Potential: ["Potential", "The overall rating he could reach with good development. Exact numbers need scouting; otherwise you see a range."],
@@ -6281,7 +6314,7 @@ async function slotPlay(i) {
 // ---------- the broadcast booth (invented networks and announcers) ----------
 const NETS = ["NSN", "Courtside Network", "Hardwood Sports", "College Hoops Channel", "Varsity Network", "Midcourt TV"];
 function crewFor(g) {
- const big = g.k === "ncaa" || g.k === "ct" || isSide(g) || g.rv || pollRank(g.h) || pollRank(g.a), ni = big ? 0 : 1 + (g.h * 7 + g.a * 3) % (NETS.length - 1), r = mulberry32(ni * 977 + 13);
+ const ni = netOf(g), r = mulberry32(ni * 977 + 13);
  const nm = () => `${FN[Math.floor(r() * FN.length)]} ${LN[Math.floor(r() * LN.length)]}`;
  return {net: NETS[ni], pbp: nm(), col: nm()};
 }
@@ -6467,12 +6500,13 @@ function runNow(gs) {
 }
 function scorebug(gs, g, ui, o) {
  const ni = netIdx(g), N = NET_ST[ni], me = gs.s[ui].team, op = gs.s[1 - ui].team, run = runNow(gs);
- const side = (t, si, sc, from) => { const c = teamCol(t.n), bg = hexOf(c[0]), ink = inkOn(bg), rk = pollRank(t.id), tf = teamFoulsHalf(gs, 1 - si), onRun = run && run.si === si;
-  return `<div class="bug-t" style="--tb:${bg};--ti:${ink}"><span class="bug-ab">${rk ? `<small>${rk}</small>` : ""}${esc(abbr(t.n))}</span><b class="bug-sc" data-tick="${sc}" data-from="${from}" data-dur="${o.dur}">${sc}</b>${onRun ? `<span class="bug-run" title="Scoring run">${run.a}-${run.b} run</span>` : tf >= 7 && !gs.done ? `<span class="bug-bonus" title="Opponent has ${tf} team fouls">${tf >= 10 ? "Double bonus" : "Bonus"}</span>` : ""}</div>`; };
+ const side = (t, si, sc, from) => { const c = teamCol(t.n), bg = hexOf(c[0]), ink = inkOn(bg), seed = g && g.k === "ncaa" && G.ncaa ? G.ncaa.seed[t.id] || 0 : 0, rk = seed || pollRank(t.id), tf = teamFoulsHalf(gs, 1 - si), onRun = run && run.si === si;
+  const steps = from < sc ? [...new Set((gs.ph || []).map(x => x[si + 1]).filter(v => v > from && v <= sc))] : []; if (from < sc && steps[steps.length - 1] !== sc) steps.push(sc);
+  return `<div class="bug-t" style="--tb:${bg};--ti:${ink}"><span class="bug-ab">${rk ? `<small${seed ? ' class="sd" title="Seed"' : ""}>${rk}</small>` : ""}${esc(abbr(t.n))}</span><b class="bug-sc" data-tick="${sc}" data-from="${from}" data-dur="${o.dur}"${steps.length > 1 ? ` data-steps="${steps.join(",")}"` : ""}>${sc}</b>${onRun ? `<span class="bug-run${o.runNew ? " late" : ""}" style="--rd:${o.runNew ? o.dur || 0 : 0}ms" title="Scoring run">${run.a}-${run.b} run</span>` : tf >= 7 && !gs.done ? `<span class="bug-bonus" title="Opponent has ${tf} team fouls">${tf >= 10 ? "Double bonus" : "Bonus"}</span>` : ""}</div>`; };
  const per = gs.done ? "Final" : gs.per <= 2 ? (gs.per === 1 ? "1st" : "2nd") : "OT", clk = gs.done ? (gs.ot ? (gs.ot > 1 ? gs.ot + "OT" : "OT") : "") : clockTxt(gs);
  const to = o.to === undefined ? 4 : o.to;
  return `<div class="bug net${ni}" style="--n1:${N[1]};--n2:${N[2]}" role="group" aria-label="Score: ${esc(me.n)} ${gs.pts[ui]}, ${esc(op.n)} ${gs.pts[1 - ui]}, ${per} ${clk}"><span class="bug-net">${N[0]}</span>${side(me, ui, gs.pts[ui], o.pp[ui])}${side(op, 1 - ui, gs.pts[1 - ui], o.pp[1 - ui])}<span class="bug-clk"><b>${per}</b>${clk ? `<span>${clk}</span>` : ""}</span></div>
-  <div class="bug-sub"><span class="bug-to" title="${to} timeouts left">${[0, 1, 2, 3].map(i => `<i class="${i < to ? "on" : ""}"></i>`).join("")}<small>TO</small></span>${o.wp !== undefined ? `<span class="bug-wp"><b>${pctO(o.wp)}</b> win chance</span>` : ""}${gs.crew ? crowdMeter(gs, g, ui) : ""}</div>`;
+  <div class="bug-sub"><span class="bug-to" title="${to} timeouts left">${[0, 1, 2, 3].map(i => `<i class="${i < to ? "on" : ""}"></i>`).join("")}<small>TO</small></span>${o.wp !== undefined ? `<span class="bug-wp"><b>${pctO(o.wp)}</b> win chance</span>` : ""}${g && g.ln ? `<span class="bug-ln" title="Closing line">${spreadTxt(g, g.ln, true)} · O/U ${g.ln.o}</span>` : ""}${gs.crew ? crowdMeter(gs, g, ui) : ""}</div>`;
 }
 // ---------- player of the game ----------
 function gmSc(r) { return r[3] + 0.4 * r[4] - 0.7 * r[5] - 0.4 * (r[9] - r[8]) + 0.7 * r[10] + 0.3 * r[11] + r[13] + 0.7 * r[12] + 0.7 * r[14] - 0.4 * r[16] - r[15]; }
@@ -7068,31 +7102,33 @@ function realignBuzz() { const b = G.me && G.me.rlb; return b && b.y >= G.year ?
 function pushClout() { const me = T(G.me.tid), P = G.teams.filter(t => confTier(t.conf) === 1).map(programScore), s = programScore(me); return P.filter(x => x <= s).length / Math.max(1, P.length); }
 function pushOdds(kind) {
  const pr = pushClout(), rep = (G.me.rep - 50) / 250, ti = Math.min(3, G.me.seasons.filter(s => s.post >= 6).length) * 0.025;
+ if (kind === "reunion") return clamp(0.12 + 0.34 * pr + rep + ti + (T(G.me.tid).conf === "BE" ? 0.05 : 0), 0.05, 0.55);
  return kind === "merge" ? clamp(0.1 + 0.4 * pr + rep + ti, 0.05, 0.6) : clamp(0.05 + 0.32 * pr + rep + ti, 0.03, 0.45);
 }
-const PUSH_KICK = {merge: 0.35, split: 0.6};
+const PUSH_KICK = {merge: 0.35, split: 0.6, reunion: 0.4};
+function pushAllowed() { const me = T(G.me.tid); return confTier(me.conf) === 1 || beOk(); }
 function powerConfs() { return Object.keys(G.confs).filter(c => G.confs[c].t === 1 && G.confs[c].m.length); }
-function pushPlan() { const me = T(G.me.tid); if (confTier(me.conf) !== 1) return ""; const on = !!G.me.pushPlan;
- return `<section class="card"><h2 class="ttl">Realignment push</h2><p class="small">As a power-conference coach you can try to reshape the map: merge your league with another into a mega-conference, or lead a breakaway of the biggest brands. It's a gamble. Win and fans and recruits flock to you; lose and your league may kick you out.</p>
-  <div class="rowx">${btn("pushplan", on ? "On the offseason agenda" : "Put it on the offseason agenda", {c: "sm", pressed: on})}<span class="small muted">${on ? "You'll make your move at the Conference changes step." : "Your chances right now: " + pct(pushOdds("merge")) + " for a merger, " + pct(pushOdds("split")) + " for a breakaway."}</span></div></section>`; }
+function pushPlan() { const me = T(G.me.tid); if (!pushAllowed()) return ""; const on = !!G.me.pushPlan;
+ return `<section class="card"><h2 class="ttl">Realignment push</h2><p class="small">${confTier(me.conf) === 1 ? "As a power-conference coach you can try to reshape the map: merge your league with another into a mega-conference, or lead a breakaway of the biggest brands." : "You can't push a merger from outside the power leagues,"}${beOk() ? ` ${confTier(me.conf) === 1 ? "And as" : "but as"} a ${me.conf === "BE" ? "Big East" : "former Big East"} school you can try to bring the 2000s Big East back together.` : ""} It's a gamble. Win and fans and recruits flock to you; lose and your league may kick you out.</p>
+  <div class="rowx">${btn("pushplan", on ? "On the offseason agenda" : "Put it on the offseason agenda", {c: "sm", pressed: on})}<span class="small muted">${on ? "You'll make your move at the Conference changes step." : "Your chances right now: " + (confTier(me.conf) === 1 ? pct(pushOdds("merge")) + " for a merger, " + pct(pushOdds("split")) + " for a breakaway" + (beOk() ? ", " : "") : "") + (beOk() ? pct(pushOdds("reunion")) + " to reunite the old Big East" : "") + "."}</span></div></section>`; }
 function pushCard() {
  const me = T(G.me.tid), R2 = G.realign; if (!R2) return "";
  const P = R2.push;
  if (P) return pushResultCard(P);
- if (confTier(me.conf) !== 1 || !G.confs[me.conf]) return "";
- const others = powerConfs().filter(c => c !== me.conf), U2 = UI.push && UI.push.y === G.year ? UI.push : (UI.push = {y: G.year, kind: "merge", w: others[0], nm: 0, sure: 0});
+ if (!pushAllowed() || !G.confs[me.conf]) return "";
+ const pw = confTier(me.conf) === 1, be = beOk(), others = powerConfs().filter(c => c !== me.conf), U2 = UI.push && UI.push.y === G.year ? UI.push : (UI.push = {y: G.year, kind: pw ? "merge" : "reunion", w: others[0], nm: 0, sure: 0});
  if (!others.includes(U2.w)) U2.w = others[0];
- const kind = U2.kind === "split" || !others.length ? "split" : "merge", p = pushOdds(kind), kick = PUSH_KICK[kind];
- const names = kind === "merge" ? [confName(me.conf, G.year)].concat(MEGA_NAMES.slice(0, 2)) : MEGA_NAMES.slice(2, 5);
- const prev = kind === "merge" ? megaPreview(me.conf, U2.w) : splitPreview();
- const media = kind === "merge" ? Math.round(Math.max(confMedia(me.conf), confMedia(U2.w)) * 1.15) : Math.round(Math.max(...powerConfs().map(confMedia)) * 1.25);
+ const kind = U2.kind === "reunion" && be ? "reunion" : !pw ? "reunion" : U2.kind === "split" || !others.length ? "split" : "merge", p = pushOdds(kind), kick = PUSH_KICK[kind];
+ const names = kind === "reunion" ? ["Big East"] : kind === "merge" ? [confName(me.conf, G.year)].concat(MEGA_NAMES.slice(0, 2)) : MEGA_NAMES.slice(2, 5);
+ const prev = kind === "reunion" ? bePreview() : kind === "merge" ? megaPreview(me.conf, U2.w) : splitPreview();
+ const media = kind === "reunion" ? Math.round(Math.max(G.confs.BE ? confMedia("BE") : 0, avgOf(powerConfs().map(confMedia))) * 1.1) : kind === "merge" ? Math.round(Math.max(confMedia(me.conf), confMedia(U2.w)) * 1.15) : Math.round(Math.max(...powerConfs().map(confMedia)) * 1.25);
  return `<section class="card hot push"><h2 class="ttl">Lead a realignment push</h2>
-  <p class="small">You're in the ${esc(confName(me.conf, G.year))}, a power league. Make some calls and try to redraw the map.</p>
-  <div class="seg" role="group" aria-label="Kind of push">${btn("pushk", "Merge two leagues", {k: "merge", c: "sm", pressed: kind === "merge", dis: !others.length})}${btn("pushk", "Lead a breakaway", {k: "split", c: "sm", pressed: kind === "split"})}</div>
+  <p class="small">You're in the ${esc(confName(me.conf, G.year))}${pw ? ", a power league" : ""}. Make some calls and try to redraw the map.</p>
+  <div class="seg" role="group" aria-label="Kind of push">${pw ? btn("pushk", "Merge two leagues", {k: "merge", c: "sm", pressed: kind === "merge", dis: !others.length}) + btn("pushk", "Lead a breakaway", {k: "split", c: "sm", pressed: kind === "split"}) : ""}${be ? btn("pushk", "Reunite the Big East", {k: "reunion", c: "sm", pressed: kind === "reunion"}) : ""}</div>
   ${kind === "merge" ? `<div class="push-w"><b class="small">Merge with</b><div class="seg">${others.map(c => btn("pushw", confName(c, G.year), {k: c, c: "sm", pressed: U2.w === c})).join("")}</div></div>` : ""}
-  <div class="push-w"><b class="small">Name the new league</b><div class="seg">${names.map((n, i) => btn("pushn", n, {k: i, c: "sm", pressed: (U2.nm || 0) === i})).join("")}</div></div>
+  ${kind === "reunion" ? "" : `<div class="push-w"><b class="small">Name the new league</b><div class="seg">${names.map((n, i) => btn("pushn", n, {k: i, c: "sm", pressed: (U2.nm || 0) === i})).join("")}</div></div>`}
   <div class="kpis">${kpi(pct(p), "Chance it works")}${kpi(pct(kick), "If it fails: kicked out")}${kpi(prev.n, "Members")}${kpi(money(media), "Media / school")}</div>
-  <p class="small muted">${kind === "merge" ? `The best ${prev.n} programs from both leagues form one mega-conference${prev.left ? `; the other ${prev.left} stay behind in the ${esc(confName(U2.w, G.year))}` : ""}.` : `You and the ${prev.n - 1} strongest brands in power basketball leave your leagues for a new one.`} Members include ${esc(nmList(prev.top.map(id => T(id).n)))}. Success: more fans, more donors, a bump with recruits. Failure: the presidents remember. ${pct(kick)} of the time they vote you out, and you'll have to find a new league, which costs you fans and recruits.</p>
+  <p class="small muted">${kind === "reunion" ? `Syracuse, Georgetown, Villanova, UConn, Louisville, Pitt and the rest, back in one league${prev.back.length ? `: ${prev.back.length} school${prev.back.length === 1 ? "" : "s"} would have to leave their current conferences` : ""}. ${prev.n} members in all.` : kind === "merge" ? `The best ${prev.n} programs from both leagues form one mega-conference${prev.left ? `; the other ${prev.left} stay behind in the ${esc(confName(U2.w, G.year))}` : ""}.` : `You and the ${prev.n - 1} strongest brands in power basketball leave your leagues for a new one.`} Members include ${esc(nmList(prev.top.map(id => T(id).n)))}. Success: more fans, more donors, a bump with recruits. Failure: the presidents remember. ${pct(kick)} of the time they vote you out, and you'll have to find a new league, which costs you fans and recruits.</p>
   ${U2.sure ? `<div class="banner no">This can't be undone. ${pct(p)} it works; ${pct((1 - p) * kick)} overall that you're kicked out of the ${esc(confName(me.conf, G.year))}.</div><div class="rowx">${btn("pushgo", "Yes, make the calls", {c: "pri"})}${btn("pushk", "Not yet", {k: kind, c: "sm"})}</div>` : btn("pushsure", "Make the push", {c: "pri"})}</section>`;
 }
 function megaPreview(a, b) { const me = G.me.tid, pool = G.confs[a].m.concat(G.confs[b] ? G.confs[b].m : []).sort((x, y) => programScore(T(y)) - programScore(T(x))), n = pool.length;
@@ -7118,17 +7154,19 @@ function breakaway(nm) {
  return pv;
 }
 function pushGo() {
- const me = T(G.me.tid), U2 = UI.push, R2 = G.realign; if (!U2 || !R2 || R2.push || confTier(me.conf) !== 1) return;
- const kind = U2.kind === "split" ? "split" : "merge", from = me.conf, p = pushOdds(kind), ok = R() < p;
- const names = kind === "merge" ? [confName(from, G.year)].concat(MEGA_NAMES.slice(0, 2)) : MEGA_NAMES.slice(2, 5), nm = names[U2.nm || 0] || names[0];
+ const me = T(G.me.tid), U2 = UI.push, R2 = G.realign; if (!U2 || !R2 || R2.push || !pushAllowed()) return;
+ const kind = U2.kind === "reunion" && beOk() ? "reunion" : confTier(me.conf) !== 1 ? "reunion" : U2.kind === "split" ? "split" : "merge", from = me.conf, p = pushOdds(kind), ok = R() < p;
+ if (kind === "reunion" && !beOk()) return;
+ const names = kind === "reunion" ? ["Big East"] : kind === "merge" ? [confName(from, G.year)].concat(MEGA_NAMES.slice(0, 2)) : MEGA_NAMES.slice(2, 5), nm = names[U2.nm || 0] || names[0];
  const res = {kind, ok, y: G.year, from, w: U2.w, nm, p};
  G.me.pushPlan = 0;
  if (ok) {
-  const pv = kind === "merge" ? megaMerge(from, U2.w, nm) : breakaway(nm);
+  const pv = kind === "reunion" ? beReunion() : kind === "merge" ? megaMerge(from, U2.w, nm) : breakaway(nm);
   res.n = pv.n; res.code = me.conf;
   me.fans = clamp(me.fans + 5, 5, 99); me.pres = clamp(me.pres + 2, 5, 99); me.donors = Math.round(me.donors * 1.08); G.me.rep = clamp(G.me.rep + 4, 5, 99); G.me.sec = clamp(G.me.sec + 3, 0, 100);
   G.me.rlb = {y: G.year + 1, k: 3}; badge("kingmaker");
-  addNews(kind === "merge" ? `Realignment earthquake: the ${confName(from, G.year)} and the ${confName(U2.w, G.year)} merge into the ${nm}, ${pv.n} schools strong. ${me.n}'s ${G.me.name} led the talks.` : `Breakaway: ${me.n} and ${pv.n - 1} of the biggest brands in college basketball leave their leagues to form the ${nm}.`, "big");
+  if (kind === "reunion") me.fans = clamp(me.fans + 2, 5, 99); // nostalgia sells
+  addNews(kind === "reunion" ? `The old Big East is back. ${me.n}'s ${G.me.name} brought ${pv.back.length} schools home, and the league is ${pv.n} strong again.` : kind === "merge" ? `Realignment earthquake: the ${confName(from, G.year)} and the ${confName(U2.w, G.year)} merge into the ${nm}, ${pv.n} schools strong. ${me.n}'s ${G.me.name} led the talks.` : `Breakaway: ${me.n} and ${pv.n - 1} of the biggest brands in college basketball leave their leagues to form the ${nm}.`, "big");
  } else {
   res.kick = R() < PUSH_KICK[kind];
   if (res.kick) {
@@ -7157,7 +7195,7 @@ function kickJoin(code) {
 function pushLanding() { const K = G.realign && G.realign.kick; if (K && !K.done && K.offers.length) kickJoin(K.offers[0].code); G.me.pushPlan = 0; }
 function pushResultCard(P) {
  const me = T(G.me.tid), K = G.realign.kick;
- const head = P.ok ? `<section class="card push ok"><h2 class="ttl">You did it: the ${esc(P.nm)}</h2><p class="small">${P.kind === "merge" ? `The ${esc(confName(P.w, G.year))} and your league are one. ${P.n} schools, one TV deal.` : `${P.n} of the biggest brands, one new league.`} Fans are buzzing, donors are calling and recruits are paying attention (a bump in every recruit's interest through next season).</p></section>`
+ const head = P.ok ? `<section class="card push ok"><h2 class="ttl">You did it: the ${esc(P.nm)}</h2><p class="small">${P.kind === "reunion" ? `The 2000s Big East, back together. ${P.n} schools, the Garden in March, and old rivalries renewed.` : P.kind === "merge" ? `The ${esc(confName(P.w, G.year))} and your league are one. ${P.n} schools, one TV deal.` : `${P.n} of the biggest brands, one new league.`} Fans are buzzing, donors are calling and recruits are paying attention (a bump in every recruit's interest through next season).</p></section>`
   : `<section class="card push no"><h2 class="ttl">The push failed</h2><p class="small">${P.kick ? `The ${esc(confName(P.from, G.year))} presidents voted ${esc(me.n)} out. Fans are angry and recruits have noticed.` : `The presidents shut it down. You keep your seat at the table, but they'll remember.`}</p></section>`;
  if (!K) return head;
  return head + `<section class="card hot"><h2 class="ttl">Find a new home</h2><p class="small">${K.done ? `You're joining the ${esc(confName(K.done, G.year))}.` : "These leagues will take you. If you continue without choosing, you take the first offer."}</p>
@@ -7322,6 +7360,121 @@ document.addEventListener("keydown", e => {
  else if (e.key === "ArrowLeft") { e.preventDefault(); e.stopImmediatePropagation(); act("ssprev"); }
  else if (e.key === "Escape") { e.stopImmediatePropagation(); act("ssskip"); }
 }, true);
+
+/* ============ Update H: player O/D ratings, TV networks, recruit ties, the Big East reunion ============ */
+
+// ---------- offense and defense ratings for every player, on the same scale as overall ----------
+const OD_O = [0, 1, 2, 3, 4, 5, 6], OD_D = [7, 8, 9];
+function odRt(p, idx) { const w = OVRW[p.pos]; let s = 0, ws = 0; for (const i of idx) { s += w[i] * p.r[i]; ws += w[i]; } for (const i of [10, 11]) { s += w[i] * 0.5 * p.r[i]; ws += w[i] * 0.5; } return clamp(Math.round(50 + 1.22 * (s / ws - 50)), 25, 99); }
+function offR(p) { return odRt(p, OD_O); }
+function defR(p) { return odRt(p, OD_D); }
+function odLine(p) { return `<small class="od" title="Offense / defense">O ${offR(p)} · D ${defR(p)}</small>`; }
+
+// ---------- TV networks: conferences have their own deals, big games go national ----------
+const CONF_NET = {SEC: [0, 2, 3], B10: [4, 3, 0], B12: [2, 5, 0], ACC: [3, 0, 2], BE: [5, 1, 0], P12: [2, 1], Amer: [1, 5], MWC: [5, 1], WCC: [1, 2], A10: [3, 1]}; // each league's TV partners
+function confNet(code, hh) { const L = CONF_NET[code]; if (L) return L[(hh || 0) % L.length]; let h = 0; for (const ch of String(code)) h = (h * 31 + ch.charCodeAt(0)) % 997; return 1 + h % 5; }
+function netOf(g) {
+ const hh = (g.h * 7 + Math.max(0, g.a) * 3 + (g.id || 0)) % 997;
+ if (g.k === "ncaa") return g.r >= 154 ? 0 : [0, 3, 2, 0, 5, 4][hh % 6];
+ if (isSide(g)) return [2, 5, 1][hh % 3];
+ const h = T(g.h), a = g.a >= 0 ? T(g.a) : h, rk = (pollRank(g.h) ? 1 : 0) + (g.a >= 0 && pollRank(g.a) ? 1 : 0);
+ if (g.k === "ct") return confNet(h.conf, 0);
+ if (g.rv || rk === 2) return [0, 2, 0, 3][hh % 4]; // marquee games go national
+ if (h.conf === a.conf) return confNet(h.conf, hh);
+ return rk ? [0, 2, 3, 1][hh % 4] : 1 + hh % 5;
+}
+
+// ---------- coach points: only nag when there's something to buy ----------
+function cpCanSpend() { return (G.me.cp || 0) > 0 && CP_SK.some(k => cpGain(k)); }
+
+// ---------- recruits with a built-in tie to your school ----------
+const TIE_TXT = {
+ legacy: (p, t) => [`Legacy`, `His ${p.tie.who} ${p.tie.who === "father" ? "played" : "went to school"} at ${t.n}. He grew up wearing the gear.`],
+ home: (p, t) => [`Hometown`, p.st === t.st ? `He grew up ${p.tie.mi < 60 ? "just down the road" : "in-state"} and has followed ${t.n} since he was a kid.` : `He grew up a short drive from campus and watched ${t.n} on TV every winter.`],
+ mate: (p, t) => { const m = G.P[p.tie.pid]; return [`Teammate`, m && m.tid === t.id ? `He played high school ball with ${pName(m)}, who's on your roster now.` : `He played high school ball with a former ${t.n} player.`]; },
+};
+function tieOf(p) { return p && p.tie && G.me && p.tie.tid === G.me.tid ? p.tie : null; }
+function tieTag(p) { const x = tieOf(p); return x ? `<span class="pill tie" title="${esc(TIE_TXT[x.k](p, T(G.me.tid))[1])}">${TIE_TXT[x.k](p, T(G.me.tid))[0]}</span>` : ""; }
+function tieCard(p) { const x = tieOf(p); if (!x) return ""; const [h, d] = TIE_TXT[x.k](p, T(G.me.tid)); return `<section class="card flat tiec"><b>${h}: already interested</b><p class="small">${esc(d)} He starts with real interest in your program before you've made a call.</p></section>`; }
+function recruitTies() {
+ if (!G.me || !G.rc) return;
+ const t = T(G.me.tid), L = G.rc.list.map(id => G.P[id]).filter(p => p && p.cm < 0 && !p.tie), mates = t.ros.map(id => G.P[id]).filter(Boolean);
+ let n = 0; const cap = {legacy: 4, home: 6, mate: 4}, got = {legacy: 0, home: 0, mate: 0};
+ for (const p of shuffle(L.slice())) {
+  const mi = milesBetween(p.st, t.st), r = R(), up = p.stars >= 4 ? 2 : 1; let k = null, extra = {}; // better players are a little likelier to be the ones you hear about
+  if (r < 0.004 * up && got.legacy < cap.legacy) { k = "legacy"; extra.who = R() < 0.6 ? "father" : R() < 0.5 ? "mother" : "uncle"; }
+  else if (p.st !== "INTL" && mi <= 250 && got.home < cap.home && r < (p.st === t.st ? 0.25 : 0.03) * up) { k = "home"; extra.mi = mi; }
+  else if (got.mate < cap.mate) { const m = p.st !== "INTL" && mates.filter(x => x.st === p.st && x.yr <= 2); if (m && m.length && r < 0.08 * up) { k = "mate"; extra.pid = m[Math.floor(R() * m.length)].id; } }
+  if (!k) continue; got[k]++;
+  p.tie = {k, tid: t.id, ...extra}; p.ue = Math.max(p.ue || 0, {legacy: 18, home: 11, mate: 14}[k] + R() * 4); n++;
+ }
+ return n;
+}
+
+// ---------- the Big East reunion ----------
+const BE_OLD = ["Cincinnati", "Connecticut", "DePaul", "Georgetown", "Louisville", "Marquette", "Notre Dame", "Pittsburgh", "Providence", "Rutgers", "St. John's", "Seton Hall", "South Florida", "Syracuse", "Villanova", "West Virginia"];
+const BE_ALSO = ["Boston College", "Miami FL", "Virginia Tech"]; // in the league through the early 2000s
+function beOk() { const me = T(G.me.tid); return BE_OLD.includes(me.n) || BE_ALSO.includes(me.n) || me.conf === "BE"; }
+function bePreview() {
+ const me = T(G.me.tid), cur = G.confs.BE ? G.confs.BE.m : [], old = G.teams.filter(t => BE_OLD.includes(t.n)).map(t => t.id);
+ const keep = [...new Set(cur.concat(old).concat([me.id]))], back = keep.filter(id => T(id).conf !== "BE" && id !== me.id);
+ return {keep, n: keep.length, back, top: back.slice().sort((a, b) => programScore(T(b)) - programScore(T(a))).slice(0, 4)};
+}
+function beReunion() {
+ const pv = bePreview(), media = Math.round(Math.max(G.confs.BE ? confMedia("BE") : 0, avgOf(powerConfs().map(confMedia))) * 1.1);
+ if (!G.confs.BE) { G.confs.BE = {n: "Big East", t: 1, m: []}; }
+ for (const id of pv.keep) if (T(id).conf !== "BE") moveConf(id, "BE", false, "reunion");
+ G.confs.BE.t = 1; G.confs.BE.mm = media; if (G.cnames && G.cnames.BE) delete G.cnames.BE;
+ for (const c of Object.keys(G.confs)) if (!G.confs[c].m.length) delete G.confs[c];
+ return pv;
+}
+
+// ---------- your team's own efficiency ranks ----------
+function myRtCard(me) {
+ const r = me.rt; if (!r || !r.ork) return "";
+ const n = G.teams.length, tile = (v, k, l, sub) => `<div class="kpi"><b class="num">${v}</b><span>${l}</span><small class="${k <= 25 ? "good" : k > n * 0.6 ? "bad" : "muted"}">No. ${k} ${sub}</small></div>`;
+ return `<section class="card myrt"><h2 class="ttl">${esc(me.n)} by the numbers</h2><div class="kpis">${tile(f1(r.o), r.ork, "Adj. offense", "in offense")}${tile(f1(r.d), r.drk, "Adj. defense", "in defense")}${tile(sgn(r.em), r.rk, "Margin", "overall")}${r.net ? tile("#" + r.net, r.net, "NET", "in the NET") : ""}</div><p class="small muted">Offense is points scored per 100 possessions and defense is points allowed (lower is better), both against an average team on a neutral floor.</p></section>`;
+}
+
+// ---------- betting lines: point spread, over/under and moneyline ----------
+// The line starts from both teams' current ratings (injured players already out of the rotation), then adds
+// this building's home court (or the neutral-site crowd split), travel and rest, and the opponent's edge.
+const half = x => Math.round(x * 2) / 2;
+function lineOf(g) {
+ if (!g || g.a < 0 || g.h < 0) return null; if (g.ln) return g.ln;
+ if (g.done) return null;
+ const key = G.year + ":" + G.wk + ":" + G.phase + ":" + (G.ncaa ? G.ncaa.round : ""); if (!UI.lnC || UI.lnC.k !== key) UI.lnC = {k: key, m: {}}; if (UI.lnC.m[g.id]) return UI.lnC.m[g.id];
+ const h = T(g.h), a = T(g.a), mt = G.me ? G.me.tid : -1, rh = teamRatings(h, null, h.id === mt ? G.strat : null), ra = teamRatings(a, null, a.id === mt ? G.strat : null);
+ const P = rh.t * ra.t / G.A.T, ppH = (rh.oe + ra.de - G.A.OE) / 100, ppA = (ra.oe + rh.de - G.A.OE) / 100, env = gameEnv(g);
+ const base = (ppH - ppA) * P, home = 3.65 * (env && env.hca !== undefined ? env.hca : g.neu ? 0 : 1); // calibrated against simulated results
+ const trv = env && env.trv ? ((env.trv[1] ? env.trv[1].pen : 0) - (env.trv[0] ? env.trv[0].pen : 0)) * 0.6 : 0, edge = (cpuEdge(h) - cpuEdge(a)) * 0.6;
+ const m = base + home + trv + edge, L = {m: half(m), o: half((ppH + ppA) * P + 3.2), p: +(1 - normCdf(-m / 10.6)).toFixed(3), f: {base: +base.toFixed(1), home: +home.toFixed(1), trv: +trv.toFixed(1), edge: +edge.toFixed(1)}};
+ UI.lnC.m[g.id] = L; return L;
+}
+function lineFreeze(g) { if (g && !g.ln && !g.done && g.a >= 0) { const L = lineOf(g); if (L) g.ln = {m: L.m, o: L.o, p: L.p, f: L.f}; } }
+function mlOf(p) { const r5 = x => Math.round(x / 5) * 5; if (p >= 0.5) { const f = -r5(100 * p / (1 - p) * 1.04); return Math.max(-5000, Math.min(-105, f)); } return Math.min(5000, Math.max(100, r5(100 * (1 - p) / p * 0.96))); }
+function mlTxt(v) { return v > 0 ? "+" + v : "−" + Math.abs(v); }
+function spreadTxt(g, L, short) { L = L || lineOf(g); if (!L) return ""; if (!L.m) return "Pick'em"; const fav = L.m > 0 ? T(g.h) : T(g.a); return `${short ? abbr(fav.n) : esc(fav.n)} −${Math.abs(L.m)}`; }
+function lineTxt(g, short) { const L = lineOf(g); return L ? `${spreadTxt(g, L, short)}, O/U ${L.o}` : ""; }
+// how a finished game went against the number, from one team's side
+function atsOf(g, tid) { const L = g.ln; if (!g.done || !L) return null; const mg = (g.hs - g.as) * (tid === g.h ? 1 : -1), need = L.m * (tid === g.h ? 1 : -1), d = mg - need, tot = g.hs + g.as; return {c: d > 0 ? 1 : d < 0 ? -1 : 0, ou: tot > L.o ? 1 : tot < L.o ? -1 : 0, tot, line: -need}; }
+function atsTxt(g, tid) { const x = atsOf(g, tid); if (!x) return ""; const sp = x.line === 0 ? "pick'em" : (x.line > 0 ? "+" : "−") + Math.abs(x.line); return `${x.c > 0 ? "Covered" : x.c < 0 ? "Didn't cover" : "Push"} (${sp}), ${x.ou > 0 ? "over" : x.ou < 0 ? "under" : "push on"} ${g.ln.o}`; }
+function atsRecord(tid) { let w = 0, l = 0, p = 0, ov = 0, un = 0; for (const g of G.sched) { if (!g.done || !g.ln || (g.h !== tid && g.a !== tid)) continue; const x = atsOf(g, tid); if (x.c > 0) w++; else if (x.c < 0) l++; else p++; if (x.ou > 0) ov++; else if (x.ou < 0) un++; } return {w, l, p, ov, un, n: w + l + p}; }
+function atsCard() { const r = atsRecord(G.me.tid); if (!r.n) return ""; return `<section class="card flat ats"><div class="kpis">${kpi(`${r.w}-${r.l}${r.p ? "-" + r.p : ""}`, "Against the spread")}${kpi(`${r.ov}-${r.un}`, "Overs-unders")}${kpi(pct(r.w / Math.max(1, r.w + r.l), 0), "Cover rate")}</div></section>`; }
+function lineCard(g) {
+ const L = lineOf(g); if (!L) return "";
+ const h = T(g.h), a = T(g.a), mlH = mlOf(L.p), mlA = mlOf(1 - L.p), pts = L.o, hs = Math.round((pts + L.m) / 2), as = Math.round((pts - L.m) / 2);
+ const out = t => t.ros.map(id => G.P[id]).filter(p => p && (p.inj > 0 || p.sus > 0) && ovr(p) >= 60).sort((x, y) => ovr(y) - ovr(x)).slice(0, 3);
+ const io = [h, a].flatMap(t => out(t).map(p => `${esc(pShort(p))} (${esc(abbr(t.n))}, ${p.sus > 0 ? "suspended" : "out"})`));
+ const f = L.f, fl = [];
+ fl.push(`Ratings: ${esc(f.base >= 0 ? h.n : a.n)} by ${f1(Math.abs(f.base))} on a neutral floor`);
+ if (Math.abs(f.home) >= 0.3) fl.push(g.neu ? `Crowd: ${f.home > 0 ? esc(h.n) : esc(a.n)} fans ${Math.abs(f.home) >= 1 ? "own the building" : "have the edge"} (${f1(Math.abs(f.home))})` : `Home court: ${esc(h.n)} ${f1(f.home)}${f.home >= 3.8 ? ", one of the toughest buildings" : f.home <= 2.7 ? ", a softer home crowd" : ""}`);
+ if (Math.abs(f.trv) >= 0.3) fl.push(`Travel and rest: ${f.trv > 0 ? esc(a.n) : esc(h.n)} (${f1(Math.abs(f.trv))})`);
+ if (io.length) fl.push(`Injuries priced in: ${io.join(", ")}`);
+ return `<section class="card flat line"><div class="between"><h2 class="ttl">The line</h2><span class="small muted">${g.ln ? "Closing line" : "Current line"}</span></div>
+  <div class="kpis">${kpi(spreadTxt(g, L, true), "Spread")}${kpi(L.o, "Over/under")}${kpi(mlTxt(L.p >= 0.5 ? mlH : mlA), `${esc(abbr((L.p >= 0.5 ? h : a).n))} moneyline (${esc(abbr((L.p >= 0.5 ? a : h).n))} ${mlTxt(L.p >= 0.5 ? mlA : mlH)})`)}</div>
+  <p class="small">Implied score: <b>${esc(h.n)} ${hs}, ${esc(a.n)} ${as}</b>.</p><ul class="small muted line-f">${fl.map(x => `<li>${x}</li>`).join("")}</ul></section>`;
+}
 
 /* ============ UI frame: top bar, progress, tabs, call-to-action, shared widgets ============ */
 const ICON = {
@@ -7848,7 +8001,7 @@ function rReview() {
  const verdict = {fired: ["no", "You've been fired."], extend: ["ok", `Contract extended: ${R2.ext ? R2.ext.yrs + " years at " + money(R2.ext.sal) : ""}.`], hot: ["no", "You're on the hot seat."], steady: ["info", "The AD is keeping the course."]}[R2.verdict];
  const poy = G.P[A.poy];
  return `<section class="band nextband" aria-label="Season in review">${nightCanvas(23 + s.y % 50)}<div><h2 class="h-disp">${s.w}-${s.l}${s.post ? ", " + ROUND_NAMES[s.post].toLowerCase().replace("ncaa", "NCAA") : ""}</h2><p class="sub">${seasonLbl(s.y)} in review. National champion: ${esc(T(G.ncaa.champ).n)}${G.nit && G.nit.champ >= 0 ? `. NIT: ${esc(T(G.nit.champ).n)}` : ""}.</p></div>
-  <div class="kpis">${kpi(`${s.cw}-${s.cl}`, "Conference")}${kpi("#" + s.rk, "Final rating")}${kpi(s.ap ? "#" + s.ap : "-", "Final AP")}${kpi(s.seed ? s.seed : "-", "Seed")}${kpi(s.ct ? "Won" : "No", "Conf. tourney title")}${kpi(sgn(s.em), "Margin")}</div>
+  <div class="kpis">${kpi(`${s.cw}-${s.cl}`, "Conference")}${kpi("#" + s.rk, "Final rating")}${kpi(s.ap ? "#" + s.ap : "-", "Final AP")}${kpi(s.seed ? s.seed : "-", "Seed")}${kpi(s.ct ? "Won" : "No", "Conf. tourney title")}${kpi(sgn(s.em), "Margin")}${s.o ? kpi(`${f1(s.o)}<sup class="rks">${s.ork}</sup>`, "Adj. offense") + kpi(`${f1(s.d)}<sup class="rks">${s.drk}</sup>`, "Adj. defense") : ""}</div>
   </section>
   <section class="card"><h2 class="ttl">Athletic director's review</h2>
   <div class="list">${R2.lines.map(([l, d]) => `<div class="li"><span class="grow small">${esc(l)}</span><b class="num ${d >= 0 ? "good" : "bad"}">${sgn(Math.round(d), 0)}</b></div>`).join("")}</div>
@@ -8287,9 +8440,9 @@ function rRoster() {
  return `<section class="card"><div class="between"><div><h2 class="h-disp">Roster</h2><p class="sub">${esc(t.n)}, ${ps.length}/${rosterLimit()} players</p></div><div class="seg">${btn("rosv", "Table", {k: "t", c: "sm", pressed: UI.rosV !== "g"})}${btn("rosv", "Scholarship grid", {k: "g", c: "sm", pressed: UI.rosV === "g"})}</div></div>
   <div class="rowx"${UI.rosV === "g" ? " hidden" : ""}>${btn("rfull", UI.rfull ? "Simple view" : "All columns", {c: "sm ghost"})}</div>
   ${UI.rosV === "g" ? scholarshipGrid() : ""}<div${UI.rosV === "g" ? " hidden" : ""} class="rostab">
-  <div class="kpis">${kpi(f1(r.oe), "Adj. offense")}${kpi(f1(r.de), "Adj. defense")}${kpi(sgn(r.em), "Margin / 100")}${kpi(f1(r.t), "Tempo")}${kpi(money(payroll(t)), "Payroll")}${kpi(money(t.pool), "NIL pool")}</div>
-  ${injCard(t)}${UI.rfull ? "" : rosterLite(ps)}<div class="tw"${UI.rfull ? "" : " hidden"}><table class="tbl wide"><thead><tr><th>Player</th><th>Pos</th><th>Yr</th><th>Ht</th><th class="r">OVR</th><th class="r">POT</th><th class="r">Min</th><th class="r">Pts / Reb / Ast</th><th>Make-up</th><th>Mood</th><th class="r">NIL</th><th><span class="sr">Status</span></th></tr></thead><tbody>
-  ${ps.map(p => `<tr class="click${newTag(p) ? " fresh" : ""}" data-act="player" data-k="${p.id}"><td><b>${esc(pName(p))}</b>${newTag(p) ? " " + newTag(p) : ""}</td><td>${POS[p.pos]}</td><td>${yrLbl(p)}</td><td>${htStr(p.ht)}</td><td class="r">${rt(ovr(p))}</td><td class="r">${rt(p.pot, potLabel(p, 1))}</td><td class="r">${p.s && p.s[0] ? f1(p.s[2] / p.s[0]) : "-"}</td><td class="r">${statLine(p)}</td><td class="trc">${traitPills(p, 2)}</td><td>${moraleIcon(p.mor || 70)}</td><td class="r">${money(p.pay || 0)}${underDeal(p) ? `<small class="muted blk">thru ${seasonLbl(p.k.to).slice(2)}</small>` : ""}</td><td>${statusTag(p)}</td></tr>`).join("")}
+  <div class="kpis">${kpi(f1(r.oe), "Adj. offense")}${kpi(f1(r.de), "Adj. defense")}${kpi(sgn(r.em), "Margin / 100")}${kpi(f1(r.t), "Tempo")}${kpi(money(payroll(t)), "Payroll")}${kpi(money(t.pool), "NIL pool")}</div>${t.rt && t.rt.ork && (t.w + t.l) ? `<p class="small muted rtline">Season so far: offense <b class="num">${f1(t.rt.o)}</b> (No. ${t.rt.ork}), defense <b class="num">${f1(t.rt.d)}</b> (No. ${t.rt.drk}), margin <b class="num">${sgn(t.rt.em)}</b> (No. ${t.rt.rk}). The numbers above are this rotation's projection.</p>` : ""}
+  ${injCard(t)}${UI.rfull ? "" : rosterLite(ps)}<div class="tw"${UI.rfull ? "" : " hidden"}><table class="tbl wide"><thead><tr><th>Player</th><th>Pos</th><th>Yr</th><th>Ht</th><th class="r">OVR</th><th class="r" title="Offense rating">OFF</th><th class="r" title="Defense rating">DEF</th><th class="r">POT</th><th class="r">Min</th><th class="r">Pts / Reb / Ast</th><th>Make-up</th><th>Mood</th><th class="r">NIL</th><th><span class="sr">Status</span></th></tr></thead><tbody>
+  ${ps.map(p => `<tr class="click${newTag(p) ? " fresh" : ""}" data-act="player" data-k="${p.id}"><td><b>${esc(pName(p))}</b>${newTag(p) ? " " + newTag(p) : ""}</td><td>${POS[p.pos]}</td><td>${yrLbl(p)}</td><td>${htStr(p.ht)}</td><td class="r">${rt(ovr(p))}</td><td class="r num">${offR(p)}</td><td class="r num">${defR(p)}</td><td class="r">${rt(p.pot, potLabel(p, 1))}</td><td class="r">${p.s && p.s[0] ? f1(p.s[2] / p.s[0]) : "-"}</td><td class="r">${statLine(p)}</td><td class="trc">${traitPills(p, 2)}</td><td>${moraleIcon(p.mor || 70)}</td><td class="r">${money(p.pay || 0)}${underDeal(p) ? `<small class="muted blk">thru ${seasonLbl(p.k.to).slice(2)}</small>` : ""}</td><td>${statusTag(p)}</td></tr>`).join("")}
   </tbody></table></div>${ratingKey()}</div></section>${captainsCard(t)}${academicsCard(t)}${incomingCard(ps)}`;
 }
 // Scholarship grid: who holds each scholarship over the next four seasons, by class, the way programs plan it.
@@ -8431,7 +8584,7 @@ function mPlayer(m) {
  const t = p.tid >= 0 ? T(p.tid) : null, mine = p.tid === G.me.tid, s = p.s, g = s && s[0] ? s[0] : 0, sc = mine || p.sc >= 2 || !!arch().scout;
  const rows = p.car.slice().reverse().map(c => `<tr><td>${seasonLbl(c[0])}</td><td>${esc(T(c[1]) ? abbr(T(c[1]).n) : "")}</td><td class="r">${c[2]}</td><td class="r">${c[7]}</td><td class="r">${c[3]}</td><td class="r">${c[4]}</td><td class="r">${c[5]}</td><td class="r">${c[6]}</td></tr>`).join("");
  return `${faceHead(p, esc(pName(p)), `${p.tid >= 0 ? "No. " + jnum(p) + ", " : ""}${p.tid >= 0 && isMe(p.tid) ? `GPA ${gpaOf(p).toFixed(2)}, leadership: ${leadLbl(leadOf(p)).toLowerCase()}, ` : ""}${POS[p.pos]}, ${yrLbl(p)}, ${htStr(p.ht)}, ${p.st === "INTL" ? "International" : "From " + p.st}${t ? ", " + esc(t.n) : ""}`)}
-  <div class="kpis">${kpi(ovr(p), "Overall, " + TIER_LBL[tierOf(ovr(p))].toLowerCase())}${kpi(sc ? p.pot : potLabel(p), "Potential")}${kpi(p.stars ? p.stars + "-star" : "Walk-on", "Recruit")}${kpi(p.el, "Seasons left")}${kpi(money(p.pay || p.off || 0), "NIL deal")}${kpi(money(marketValue(p)), "Market value")}</div>${dealsOn() && p.tid >= 0 && p.pay ? `<p class="small muted">Contract: ${esc(dealLbl(p))}</p>` : ""}${p.pro ? `<p class="small muted">Former pro (${esc(p.pro.src)}). ${p.pro.ok ? "Cleared by the NCAA." : `The NCAA rules on his eligibility this summer: a ${pct(p.pro.risk)} chance he's ruled out.`}</p>` : ""}
+  <div class="kpis">${kpi(ovr(p), "Overall, " + TIER_LBL[tierOf(ovr(p))].toLowerCase())}${kpi(offR(p), "Offense")}${kpi(defR(p), "Defense")}${kpi(sc ? p.pot : potLabel(p), "Potential")}${kpi(p.stars ? p.stars + "-star" : "Walk-on", "Recruit")}${kpi(p.el, "Seasons left")}${kpi(money(p.pay || p.off || 0), "NIL deal")}${kpi(money(marketValue(p)), "Market value")}</div>${dealsOn() && p.tid >= 0 && p.pay ? `<p class="small muted">Contract: ${esc(dealLbl(p))}</p>` : ""}${p.pro ? `<p class="small muted">Former pro (${esc(p.pro.src)}). ${p.pro.ok ? "Cleared by the NCAA." : `The NCAA rules on his eligibility this summer: a ${pct(p.pro.risk)} chance he's ruled out.`}</p>` : ""}
   ${mine && p.prm && PROM[p.prm] ? `<div class="banner info small">You promised him ${PROM[p.prm].lbl} (${PROM[p.prm].need}). ${PRE_SEASON.includes(G.phase) ? esc(promStatus(p).txt) + "." : ""}</div>` : ""}
   ${mine && canMeet(p) ? meetCard(p) : ""}
   ${mine && (canRedshirt(p) || p.rsh) ? `<div class="between"><span class="small muted">${p.rsh ? "Redshirting: he practices but sits out every game and keeps this season of eligibility." : "Redshirt him: he practices but sits out the whole season and keeps the year of eligibility. Only before he plays a game."}</span>${btn("rsh", p.rsh ? "Cancel redshirt" : "Redshirt this season", {k: p.id, c: "sm", dis: p.rsh && p.s && p.s[0] > 0})}</div>` : mine && G.year >= 2028 && !p.rs ? '<div class="small muted">Under the five-in-five rule, players no longer redshirt.</div>' : ""}
@@ -8511,14 +8664,14 @@ function rGames() {
 function rSched() {
  const me = G.me.tid, gs = G.sched.filter(g => isMe(g.h) || isMe(g.a)).sort((a, b) => a.r - b.r || a.id - b.id);
  if (!gs.length) return `<section class="card"><p class="muted">The schedule comes out in the preseason.</p></section>`;
- let wk = -1, out = G.phase === "season" || G.phase === "ctourn" || G.phase === "selection" || G.phase === "ncaa" ? rankTrendCard(false) : "";
+ let wk = -1, out = (G.phase === "season" || G.phase === "ctourn" || G.phase === "selection" || G.phase === "ncaa" ? rankTrendCard(false) : "") + atsCard();
  for (const g of gs) {
   const w = g.k === "ncaa" ? "NCAA tournament" : g.r >= 100 && g.k === "ct" ? "Conference tournament" : g.k === "nit" ? "NIT" : g.k === "crown" ? "College Basketball Crown" : `Week ${weekOf(g.r) + 1}, ${weekDate(weekOf(g.r))}`;
   if (w !== wk) { out += `${wk === -1 ? "" : "</div></section>"}<section class="card"><h2 class="ttl">${w}</h2><div class="list">`; wk = w; }
   const o = g.a < 0 ? null : oppOf(g);
   const q = !g.done && o ? quickOdds(T(g.h), T(g.a), g.neu) : null, pw = q ? (isMe(g.h) ? q.p : 1 - q.p) : 0;
   const clk = g.box ? `data-act="box" data-k="${g.id}"` : !g.done && o ? `data-act="scout" data-k="${o.id}"` : "";
-  out += `<div class="li ${clk ? "click" : ""}" ${clk}>${o ? mono(o.id, 30) : capOf("D2", 30)}<div class="grow"><b>${locLbl(g, me)} ${o ? tName(o.id) : "Non-D1 opponent"}</b><small>${o && !g.done ? `<span class="nettag net${netIdx(g)}">${NET_ST[netIdx(g)][0]}</span> ` : ""}${g.rv ? '<span class="pill a">Rivalry</span> ' : ""}${g.e ? esc(g.e) + ", " : ""}${g.k === "conf" ? "Conference" : g.k === "ct" ? "Conf. tournament" : g.k === "ncaa" ? NCAA_ROUNDS[g.r - 150] : g.k === "nit" ? "NIT" + (g.site ? ", " + g.site : "") : g.k === "crown" ? "College Basketball Crown, Las Vegas" : "Non-conference"}${o && o.rt ? `, ${recStr(o)}, #${o.rt.rk}` : ""}</small></div>${g.done ? wl(g, me) : q ? oddsPill(pw) : ""}</div>`;
+  out += `<div class="li ${clk ? "click" : ""}" ${clk}>${o ? mono(o.id, 30) : capOf("D2", 30)}<div class="grow"><b>${locLbl(g, me)} ${o ? tName(o.id) : "Non-D1 opponent"}</b><small>${o && !g.done ? `<span class="nettag net${netIdx(g)}">${NET_ST[netIdx(g)][0]}</span> ` : ""}${g.rv ? '<span class="pill a">Rivalry</span> ' : ""}${g.e ? esc(g.e) + ", " : ""}${g.k === "conf" ? "Conference" : g.k === "ct" ? "Conf. tournament" : g.k === "ncaa" ? NCAA_ROUNDS[g.r - 150] : g.k === "nit" ? "NIT" + (g.site ? ", " + g.site : "") : g.k === "crown" ? "College Basketball Crown, Las Vegas" : "Non-conference"}${o && o.rt ? `, ${recStr(o)}, #${o.rt.rk}` : ""}${o && !g.done && lineOf(g) ? `<span class="lnrow">${lineTxt(g, true)}</span>` : g.done && g.ln ? `<span class="lnrow">${atsTxt(g, me)}</span>` : ""}</small></div>${g.done ? wl(g, me) : q ? oddsPill(pw) : ""}</div>`;
  }
  return out + "</div></section>";
 }
@@ -8537,7 +8690,7 @@ function mBox(m) {
    ${rows.map(b => { const p = G.P[b[1]]; return `<tr><td>${p ? esc(pShort(p)) : "-"}</td><td class="r">${b[2]}</td><td class="r"><b>${b[3]}</b></td><td class="r">${b[4]}-${b[5]}</td><td class="r">${b[6]}-${b[7]}</td><td class="r">${b[8]}-${b[9]}</td><td class="r">${b[10] + b[11]}</td><td class="r">${b[12]}</td><td class="r">${b[13]}</td><td class="r">${b[14]}</td><td class="r">${b[15]}</td><td class="r">${b[16]}</td></tr>`; }).join("")}
    <tr><td><b>Team</b></td><td></td><td class="r"><b>${tot[3]}</b></td><td class="r">${tot[4]}-${tot[5]}</td><td class="r">${tot[6]}-${tot[7]}</td><td class="r">${tot[8]}-${tot[9]}</td><td class="r">${tot[10] + tot[11]}</td><td class="r">${tot[12]}</td><td class="r">${tot[13]}</td><td class="r">${tot[14]}</td><td class="r">${tot[15]}</td><td class="r">${tot[16]}</td></tr></tbody></table></div>
    <div class="small muted">FG ${tot[5] ? pct(tot[4] / tot[5], 1) : "-"}, 3P ${tot[7] ? pct(tot[6] / tot[7], 1) : "-"}, FT ${tot[9] ? pct(tot[8] / tot[9], 1) : "-"}, ${tot[10]} offensive rebounds</div></section>`; };
- return sheetHead(`${esc(abbr(T(g.h).n))} ${g.hs}, ${esc(abbr(T(g.a).n))} ${g.as}${g.ot ? " (" + (g.ot > 1 ? g.ot : "") + "OT)" : ""}`, g.neu ? "Neutral site" + (g.e ? ", " + esc(g.e) : "") : "at " + esc(T(g.h).n)) + potgCard(g) + side(1) + side(0) + (g.sz && (isMe(g.h) || isMe(g.a)) ? `<section class="card flat"><h3>${esc(T(G.me.tid).n)} shot chart</h3>${shotChart(scSum(Object.values(g.sz)), {title: "Shot chart for this game", min: 10})}</section>` : "");
+ return sheetHead(`${esc(abbr(T(g.h).n))} ${g.hs}, ${esc(abbr(T(g.a).n))} ${g.as}${g.ot ? " (" + (g.ot > 1 ? g.ot : "") + "OT)" : ""}`, g.neu ? "Neutral site" + (g.e ? ", " + esc(g.e) : "") : "at " + esc(T(g.h).n)) + (g.ln ? `<p class="small muted ats-b">Closing line: ${spreadTxt(g, g.ln)}, O/U ${g.ln.o}. ${atsTxt(g, isMe(g.a) ? g.a : g.h)}.</p>` : "") + potgCard(g) + side(1) + side(0) + (g.sz && (isMe(g.h) || isMe(g.a)) ? `<section class="card flat"><h3>${esc(T(G.me.tid).n)} shot chart</h3>${shotChart(scSum(Object.values(g.sz)), {title: "Shot chart for this game", min: 10})}</section>` : "");
 }
 function rLeague() {
  const sub = ["polls", "net", "rank", "stats", "bracket", "awards", "hall"].includes(UI.sub) ? UI.sub : "polls";
@@ -8561,9 +8714,9 @@ function rNet() {
 function rRank() {
  const L = G.teams.filter(t => t.rt).sort((a, b) => a.rt.rk - b.rt.rk), me = T(G.me.tid), top = L.slice(0, 50);
  if (!top.includes(me)) top.push(me);
- return `<section class="card"><h2 class="ttl">Adjusted efficiency ratings</h2><div class="small muted">Points scored and allowed per 100 possessions against an average Division I team, adjusted for opponent and venue, the way Barttorvik's T-Rank works. WAB is wins above what a bubble team would have with your schedule.</div>
+ return `${myRtCard(me)}<section class="card"><h2 class="ttl">Adjusted efficiency ratings</h2><div class="small muted">Points scored and allowed per 100 possessions against an average Division I team, adjusted for opponent and venue, the way Barttorvik's T-Rank works. WAB is wins above what a bubble team would have with your schedule.</div>
   <div class="tw"><table class="tbl"><thead><tr><th>#</th><th>Team</th><th class="r">W-L</th><th class="r">AdjO</th><th class="r">AdjD</th><th class="r">Margin</th><th class="r">WAB</th><th class="r">Q1</th></tr></thead><tbody>
-  ${top.map(t => `<tr class="${isMe(t.id) ? "me" : ""}"><td>${t.rt.rk}</td><td>${teamLine(t.id)}</td><td class="r">${t.w}-${t.l}</td><td class="r">${f1(t.rt.o)}</td><td class="r">${f1(t.rt.d)}</td><td class="r"><b>${sgn(t.rt.em)}</b></td><td class="r">${sgn(t.rt.wab)}</td><td class="r">${t.rt.q[0]}-${t.rt.q[1]}</td></tr>`).join("")}</tbody></table></div></section>`;
+  ${top.map(t => `<tr class="${isMe(t.id) ? "me" : ""}"><td>${t.rt.rk}</td><td>${teamLine(t.id)}</td><td class="r">${t.w}-${t.l}</td><td class="r num">${f1(t.rt.o)}${t.rt.ork ? `<sup class="rks">${t.rt.ork}</sup>` : ""}</td><td class="r num">${f1(t.rt.d)}${t.rt.drk ? `<sup class="rks">${t.rt.drk}</sup>` : ""}</td><td class="r"><b>${sgn(t.rt.em)}</b></td><td class="r">${sgn(t.rt.wab)}</td><td class="r">${t.rt.q[0]}-${t.rt.q[1]}</td></tr>`).join("")}</tbody></table></div></section>`;
 }
 function bmatch(a, b, res, seedOf) {
  const me = G.me.tid, N = G.ncaa, nm = x => x === undefined || x === null || x < 0 ? (x <= -2 && N ? N.or[-2 - x].ids.map(id => esc(abbr(T(id).n))).join(" / ") : "TBD") : esc(T(x).n);
@@ -8720,7 +8873,7 @@ function rBoard() {
 function prospectCard(p) {
  const od = p.sg ? {} : commitOdds(p), mine = od[G.me.tid], ids = Object.keys(od).map(Number).sort((a, b) => od[b] - od[a]).slice(0, 4);
  const done = p.sg || (p.cm >= 0 && isMe(p.cm));
- return `<section class="card ${isMe(p.cm) ? "flat" : ""}"><div class="rowx">${face(p, 40)}${posTag(p)}<div class="grow"><b class="click" data-act="prospect" data-k="${p.id}">${esc(pName(p))}</b><div class="small muted">${stars(p.stars)}, ${htStr(p.ht)}, ${p.st === "INTL" ? "International" : p.st}, OVR ${rt(shownOvr(p))} POT ${rt(potLabel(p, p.sc >= 2))}</div>${p.rk || pbFits(p) ? `<div class="small rkline">${rankTag(p)} ${rankLine(p)} ${pbTag(p)}</div>` : ""}</div>${prospectStatus(p)}</div>
+ return `<section class="card ${isMe(p.cm) ? "flat" : ""}"><div class="rowx">${face(p, 40)}${posTag(p)}<div class="grow"><b class="click" data-act="prospect" data-k="${p.id}">${esc(pName(p))}</b><div class="small muted">${stars(p.stars)}, ${htStr(p.ht)}, ${p.st === "INTL" ? "International" : p.st}, OVR ${rt(shownOvr(p))} POT ${rt(potLabel(p, p.sc >= 2))}</div>${p.rk || pbFits(p) || tieOf(p) ? `<div class="small rkline">${rankTag(p)} ${rankLine(p)} ${pbTag(p)}</div>` : ""}</div>${prospectStatus(p)}</div>
   ${predLine(p) ? `<div class="small muted pred">${predLine(p)}</div>` : ""}
   <details class="more"><summary class="small link">What he wants, make-up and the battle for him</summary>${profileCard(p, true)}${p.sc >= 1 && tr(p).length ? `<div class="rowx">${traitPills(p)}</div>` : p.sc < 1 ? '<div class="small muted">Scout him to learn his make-up.</div>' : ""}
   ${p.sc >= 2 ? `<div class="small">Asks about ${money(p.v)} NIL</div>` : ""}
@@ -8744,7 +8897,7 @@ function rFind() {
   const on = G.rec.board.includes(p.id);
   return `<div class="li">${posTag(p)}<div class="grow"><b class="click" data-act="prospect" data-k="${p.id}">${esc(pName(p))}</b><small>${p.rk ? `${rankTag(p)} #${p.rk}, #${p.prk} ${POS[p.pos]} · ` : ""}${stars(p.stars)}, ${p.st}, OVR ${rt(shownOvr(p))} POT ${rt(potLabel(p, p.sc >= 2))}${p.cm >= 0 ? ", committed to " + esc(abbr(T(p.cm).n)) : ""}${fillsNeed(p) ? ' <span class="pill a">Fills a need</span>' : ""}${pbFits(p) ? " " + pbTag(p) : ""}</small></div>${fit}${btn(on ? "unboard" : "board", on ? "On board" : "Add", {k: p.id, c: "sm", pressed: on})}</div>`; }).join("") || '<div class="li small muted">No prospects match.</div>'}</div></section>`;
 }
-function mProspect(m) { const p = G.P[m.id]; if (!p) return sheetHead("Prospect"); return faceHead(p, esc(pName(p)), `${stars(p.stars)} ${POS[p.pos]}, Class of ${G.rc ? G.rc.y - 1 : ""}${p.recl ? ", reclassified" : ""}`) + prospectCard(p) + predCard(p) + `<section class="card flat"><h2 class="ttl">Ratings${p.sc >= 2 ? "" : " (estimated: scout him for exact numbers)"}</h2><div class="ratings">${AK.map((k, i) => { const v = p.sc >= 2 || arch().scout ? p.r[i] : Math.round(p.r[i] / 5) * 5; return `<div class="rat"><span>${ALBL[i]}</span><b class="num">${p.sc >= 2 || arch().scout ? v : "~" + v}</b>${meter(v)}</div>`; }).join("")}</div></section>`; }
+function mProspect(m) { const p = G.P[m.id]; if (!p) return sheetHead("Prospect"); return faceHead(p, esc(pName(p)), `${stars(p.stars)} ${POS[p.pos]}, Class of ${G.rc ? G.rc.y - 1 : ""}${p.recl ? ", reclassified" : ""}`) + prospectCard(p) + tieCard(p) + predCard(p) + `<section class="card flat"><h2 class="ttl">Ratings${p.sc >= 2 ? "" : " (estimated: scout him for exact numbers)"}</h2><div class="ratings">${AK.map((k, i) => { const v = p.sc >= 2 || arch().scout ? p.r[i] : Math.round(p.r[i] / 5) * 5; return `<div class="rat"><span>${ALBL[i]}</span><b class="num">${p.sc >= 2 || arch().scout ? v : "~" + v}</b>${meter(v)}</div>`; }).join("")}</div></section>`; }
 function mOffer(m) {
  const p = G.P[m.id], V = p.v, left = myNilLeft() + (p.off || 0), spots = openSpots() + (p.off && p.cm !== G.me.tid ? 0 : 0);
  const amts = [0, 0.5, 0.8, 1, 1.3].map(f => Math.round(V * f / 1000) * 1000);
@@ -8799,10 +8952,10 @@ function budgetView(edit) {
 }
 // spend coach points: four skills, one point at a time
 function coachPointsCard(review) {
- if (!G.me.sk) initSkills(); const n = G.me.cp || 0, L = G.me.cpLast;
- if (!n && !review) return "";
+ if (!G.me.sk) initSkills(); const n = G.me.cp || 0, L = G.me.cpLast, can = cpCanSpend();
+ if (!can && !review) return "";
  const why = L && (review || n) ? `<div class="cp-why">${L.L.map(([l, v]) => `<span>${esc(l)} <b class="num ${v > 0 ? "good" : "bad"}">${sgn(v, 0)}</b></span>`).join("")}</div>` : "";
- return `<section class="card${n ? " hot" : ""}"><div class="between"><div><h2 class="ttl">Coach points</h2><p class="small muted">${L ? `${seasonLbl(L.y)} earned ${L.n}. ` : ""}Each point adds 2 to a skill (1 above 80).</p></div><div class="bigfig num">${n}<small>to spend</small></div></div>${why}
+ return `<section class="card${can ? " hot" : ""}"><div class="between"><div><h2 class="ttl">Coach points</h2><p class="small muted">${L ? `${seasonLbl(L.y)} earned ${L.n}. ` : ""}${n && !can ? "Every skill is maxed, so these points bank until there's room." : "Each point adds 2 to a skill (1 above 80)."}</p></div><div class="bigfig num">${n}<small>${can ? "to spend" : "banked"}</small></div></div>${why}
   <div class="cp">${CP_SK.map(k => `<div class="cp-r"><div class="grow"><b>${SKILLS[k]}</b> <span class="num">${sk(k)}</span><small class="muted">${esc(CP_EFF[k]())}</small></div>${btn("cpspend", cpGain(k) ? `+${cpGain(k)}` : "Max", {k, c: "sm", dis: !n || !cpGain(k), title: `Spend a point on ${SKILLS[k].toLowerCase()}`})}</div>`).join("")}</div>
   ${n ? '<p class="small muted">Points keep if you don\'t spend them now; you can spend them any time from Program, AD & contract.</p>' : ""}</section>`;
 }
@@ -8837,13 +8990,13 @@ function adView() {
   <section class="card"><h2 class="ttl">${esc(G.me.name)}, ${ARCH[G.me.arch].lbl}</h2><div class="kpis">${kpi(G.me.rep, "Reputation")}${kpi(money(G.me.sal), "Salary")}${kpi(G.me.cy + " yrs", "Contract")}${kpi(`${G.me.w}-${G.me.l}`, "Career")}${kpi(s.filter(x => x.post >= 2).length, "NCAA bids")}${kpi(s.filter(x => x.post === 8).length, "Titles")}</div>
   <div class="small muted">${esc(ARCH[G.me.arch].d)} Difficulty: ${dif().lbl}. Career earnings: ${money(G.me.earn || 0)}.</div>${G.me.seasons.length ? btn("share", "Career card", {k: "career", c: "sm"}) : ""}</section>
   ${coachCard()}
-  ${s.length ? `<section class="card"><h2 class="ttl">Your seasons</h2><div class="tw"><table class="tbl"><thead><tr><th>Season</th><th>Team</th><th class="r">W-L</th><th class="r">Rating</th><th>Goal</th><th>Finish</th><th class="r">Job</th></tr></thead><tbody>${s.slice().reverse().map(x => `<tr><td>${seasonLbl(x.y)}</td><td>${esc(abbr(x.team))}</td><td class="r">${x.w}-${x.l}</td><td class="r">#${x.rk}</td><td class="${x.met ? "good" : "bad"}">${x.met ? "Met" : "Missed"}</td><td>${x.post ? ROUND_SHORT[x.post] + (x.seed ? " (" + x.seed + ")" : "") : "-"}</td><td class="r">${x.sec}</td></tr>`).join("")}</tbody></table></div></section>` : ""}`;
+  ${s.length ? `<section class="card"><h2 class="ttl">Your seasons</h2><div class="tw"><table class="tbl"><thead><tr><th>Season</th><th>Team</th><th class="r">W-L</th><th class="r">Rating</th><th class="r">AdjO</th><th class="r">AdjD</th><th>Goal</th><th>Finish</th><th class="r">Job</th></tr></thead><tbody>${s.slice().reverse().map(x => `<tr><td>${seasonLbl(x.y)}</td><td>${esc(abbr(x.team))}</td><td class="r">${x.w}-${x.l}</td><td class="r">#${x.rk}</td><td class="r num">${x.o ? `${f1(x.o)}<sup class="rks">${x.ork}</sup>` : "-"}</td><td class="r num">${x.d ? `${f1(x.d)}<sup class="rks">${x.drk}</sup>` : "-"}</td><td class="${x.met ? "good" : "bad"}">${x.met ? "Met" : "Missed"}</td><td>${x.post ? ROUND_SHORT[x.post] + (x.seed ? " (" + x.seed + ")" : "") : "-"}</td><td class="r">${x.sec}</td></tr>`).join("")}</tbody></table></div></section>` : ""}`;
 }
 function histView() {
  const t = T(G.me.tid), dt = D.teams.find(x => x.n === t.n);
  const real = dt ? dt.h.slice().sort((a, b) => b[0] - a[0]) : [];
  const game = t.hist.slice().reverse();
- return `${raftersCard(t)}${recordBookCard(t)}${trophyCase()}${milestonesCard()}${rivalsCard()}${game.length ? `<section class="card"><h2 class="ttl">In this career</h2><div class="tw"><table class="tbl"><thead><tr><th>Season</th><th>Conf</th><th class="r">W-L</th><th class="r">Margin</th><th class="r">Rank</th><th>Postseason</th></tr></thead><tbody>${game.map(h => `<tr><td>${seasonLbl(h.y)}</td><td>${esc(confName(h.conf, h.y))}</td><td class="r">${h.w}-${h.l}</td><td class="r">${sgn(h.em)}</td><td class="r">#${h.rk}</td><td>${h.post ? ROUND_NAMES[h.post] + (h.seed ? ` (${h.seed})` : "") : h.nit ? "NIT champion" : "-"}</td></tr>`).join("")}</tbody></table></div></section>` : ""}
+ return `${raftersCard(t)}${recordBookCard(t)}${trophyCase()}${milestonesCard()}${rivalsCard()}${game.length ? `<section class="card"><h2 class="ttl">In this career</h2><div class="tw"><table class="tbl"><thead><tr><th>Season</th><th>Conf</th><th class="r">W-L</th><th class="r" title="Adjusted offense, points per 100 possessions, with national rank">AdjO</th><th class="r" title="Adjusted defense, points allowed per 100 possessions, with national rank">AdjD</th><th class="r">Margin</th><th class="r">Rank</th><th>Postseason</th></tr></thead><tbody>${game.map(h => `<tr><td>${seasonLbl(h.y)}</td><td>${esc(confName(h.conf, h.y))}</td><td class="r">${h.w}-${h.l}</td><td class="r num">${h.o ? `${f1(h.o)}${h.ork ? `<sup class="rks">${h.ork}</sup>` : ""}` : "-"}</td><td class="r num">${h.d ? `${f1(h.d)}${h.drk ? `<sup class="rks">${h.drk}</sup>` : ""}` : "-"}</td><td class="r">${sgn(h.em)}</td><td class="r">#${h.rk}</td><td>${h.post ? ROUND_NAMES[h.post] + (h.seed ? ` (${h.seed})` : "") : h.nit ? "NIT champion" : "-"}</td></tr>`).join("")}</tbody></table></div></section>` : ""}
   <section class="card"><h2 class="ttl">Real seasons, Barttorvik T-Rank data</h2>
   <div class="tw"><table class="tbl"><thead><tr><th>Season</th><th>Conf</th><th class="r">W-L</th><th class="r">AdjOE</th><th class="r">AdjDE</th><th class="r">eFG%</th><th class="r">Tempo</th><th class="r">WAB</th><th>NCAA</th></tr></thead><tbody>
   ${real.map(r => `<tr><td>${seasonLbl(r[0])}</td><td>${esc(confName(r[1], r[0]))}</td><td class="r">${r[3]}-${r[2] - r[3]}</td><td class="r">${r[4]}</td><td class="r">${r[5]}</td><td class="r">${r[6]}</td><td class="r">${r[18]}</td><td class="r">${sgn(r[19])}</td><td>${r[20] ? ROUND_SHORT[r[20]] + " (" + r[21] + ")" : "-"}</td></tr>`).join("") || '<tr><td colspan="9" class="muted">No Division I seasons in the data.</td></tr>'}</tbody></table></div>
@@ -8865,7 +9018,7 @@ function matchHead(g, meId, name) { return g.neu ? `${name}, neutral site` : g.h
 function pend() { const g = G.pend !== undefined && G.pend !== null ? G.sched[G.pend] : null; return g && !g.done ? g : null; }
 function sideOf(g) { return isMe(g.h) ? 0 : 1; }
 function stratFor(g, side) { const id = side === 0 ? g.h : g.a; return isMe(id) ? G.strat : null; }
-function startGs(g, log) { if (!g.seed) g.seed = seedFrom(); snApply(g); const h = T(g.h), a = T(g.a);
+function startGs(g, log) { if (!g.seed) g.seed = seedFrom(); if (log !== null) lineFreeze(g); snApply(g); const h = T(g.h), a = T(g.a);
  const gs = newGame(h, a, g.neu, {hs: stratFor(g, 0), as: stratFor(g, 1), seed: g.seed, log, track: log !== null, big: g.k === "ncaa" || g.k === "ct" || isSide(g) || !!g.rv, riv: g.rv, hb: cpuEdge(h) - (isMe(h.id) && G.flat ? 1.2 : 0), ab: cpuEdge(a) - (isMe(a.id) && G.flat ? 1.2 : 0), env: gameEnv(g, true)});
  if (G.prepEdge) addAdj(gs.s[sideOf(g)], {p2: 0.4, p2d: -0.4}, 1);
  const film = G.staff && G.staff.video ? Math.max(0, (staffR("video") - 50) / 100) : 0; // the video coordinator's scouting
@@ -8959,7 +9112,7 @@ function injOptions(gs, ui) {
 }
 function runOptions(gs, ui) {
  const U = UI.game, zone = G.strat.def === 3, left = U.to === undefined ? 4 : U.to;
- return [{l: left > 0 ? `Call a timeout (${left} left)` : "No timeouts left", d: "Settle your team down and draw something up. It steadies the next few minutes.", eff: {p2: 0.5, p2d: -0.5, tor: -0.3}, to: 1, dis: left <= 0},
+ return [{l: left > 0 ? `Call a timeout (${left} left)` : "No timeouts left", d: "Stop the clock, make your call in the huddle and change the five on the floor.", eff: {}, to: 1, dis: left <= 0},
   zone ? {l: "Back to man", d: "Get out of the zone and pressure the ball.", eff: {tord: 1.2, p2d: 0.4, r3d: -0.05}} : {l: "Switch to a zone", d: "Change the look and slow their momentum.", eff: {p2d: -0.9, r3d: 0.04, p3d: 0.3, drb: 1}},
   {l: "Ride it out", d: "Save the timeout. Runs end on their own.", eff: {}}];
 }
@@ -9043,10 +9196,11 @@ function openPregame(g) {
 function afterGameRender() {
  const U = UI.game; if (!U) return;
  tickNums($("#modal"));
- if (U.stage === "pre" && U.oppSz === undefined && !U.oppRun) { U.oppRun = 1; setTimeout(() => { const g = G.sched[U.gid]; if (UI.game !== U || !g) return; U.oppSz = oppShots(isMe(g.h) ? g.a : g.h); if (UI.modal && UI.modal.k === "game" && U.stage === "pre") renderModal(); }, 60); }
+ if (U.stage === "pre" && U.oppSz === undefined && !U.oppRun) { U.oppRun = 1; setTimeout(() => { if (!G || UI.game !== U) return; const g = G.sched[U.gid]; if (!g) return; U.oppSz = oppShots(isMe(g.h) ? g.a : g.h); if (UI.modal && UI.modal.k === "game" && U.stage === "pre") renderModal(); }, 60); }
  if ((U.stage === "pre" || U.dec) && !U.odds && !U.computing) {
   U.computing = true;
   setTimeout(() => {
+   if (!G || !G.sched || UI.game !== U) { U.computing = false; return; } // a new career started before the odds came back
    const g = G.sched[U.gid], ui = sideOf(g);
    const od = engineTry(() => U.stage === "pre" ? computeOdds(startGs(g, null), U.opts, ui, 90) : computeOdds(U.gs, U.opts, ui, 110, U.dec === "late" ? U.lateFx : null));
    U.odds = od || U.opts.map(() => null); U.noOdds = !od;
@@ -9062,7 +9216,7 @@ function mGame() {
   return `${sheetHead(matchHead(g, me.id, esc(op.n)), `${g.k === "ncaa" ? NCAA_ROUNDS[G.ncaa.round] + ", No. " + G.ncaa.seed[me.id] + " vs No. " + G.ncaa.seed[op.id] : g.k === "ct" ? "Conference tournament" : g.e || (g.k === "conf" ? "Conference game" : "Non-conference game")}`)}
    <div class="band sb">${nightCanvas(100 + (g.id % 97), 0.64)}<div class="sb-row"><div class="sb-team"><span class="nm">${esc(me.n)}</span><span class="rec">${recStr(me)}, rated ${me.rt ? me.rt.rk : "-"}</span></div><div class="sb-mid"><b>${pctO(pw)}</b><span>win chance</span></div><div class="sb-team r"><span class="nm">${esc(op.n)}</span><span class="rec">${recStr(op)}, rated ${op.rt ? op.rt.rk : "-"}</span></div></div>
    <div class="wpline" role="img" aria-label="Win chance ${pctO(pw)}"><i style="width:${pw * 100}%"></i></div></div>
-   ${vsStrip(me, op, `${recStr(me)}${pollRank(me.id) ? ", AP No. " + pollRank(me.id) : ""}`, `${recStr(op)}${pollRank(op.id) ? ", AP No. " + pollRank(op.id) : ""}`)}${envCard(g)}${seniorNightCard(g)}${bigHome(g) ? themeCard(g, me) : ""}${milestoneWatchCard(me)}${(() => { const c = crewFor(g); return `<p class="small muted booth">On ${esc(c.net)}: ${esc(c.pbp)} with the call, ${esc(c.col)} as the analyst.</p>`; })()}
+   ${vsStrip(me, op, `${recStr(me)}${pollRank(me.id) ? ", AP No. " + pollRank(me.id) : ""}`, `${recStr(op)}${pollRank(op.id) ? ", AP No. " + pollRank(op.id) : ""}`)}${envCard(g)}${lineCard(g)}${seniorNightCard(g)}${bigHome(g) ? themeCard(g, me) : ""}${milestoneWatchCard(me)}${(() => { const c = crewFor(g); return `<p class="small muted booth">On ${esc(c.net)}: ${esc(c.pbp)} with the call, ${esc(c.col)} as the analyst.</p>`; })()}
    ${g.rv ? (() => { const r = G.riv[rivKey(me.id, op.id)], rec = rivalRec(me.id, op.id); return `<div class="banner info">Rivalry game${r && r.tr ? ` for ${esc(r.tr)}` : ""}. Your series record: ${rec[0]}-${rec[1]}. The crowd will be louder than usual.</div>`; })() : ""}
    ${scoutReport(op.id)}${oppChartCard(op, U.oppSz === undefined ? "pending" : U.oppSz)}
    <section class="card flat"><h2 class="ttl">Tale of the tape</h2><div class="tw"><table class="tbl"><thead><tr><th></th><th class="r">${esc(abbr(me.n))}</th><th class="r">${esc(abbr(op.n))}</th></tr></thead><tbody>
@@ -9080,14 +9234,15 @@ function mGame() {
  const sd = gs.s[ui], top = sd.box.map((b, i) => [sd.ps[i], b]).filter(x => x[1][3] > 0 || sd.sec[sd.ps.indexOf(x[0])] > 0).sort((a, b) => b[1][3] - a[1][3]).slice(0, 5);
  let dec = "";
  if (U.dec) dec = `<section class="card hot dec"><div class="between"><h2 class="ttl">${momentTitle(gs, op)}</h2><button class="link small" data-act="gsimrest">Sim the rest</button></div>${U.dec === "late" ? `<div class="small muted">${["Five", "Four", "Three", "Two", "One"][Math.max(0, (gs.lateI || 1) - 1)]} minute${gs.lateI === 5 ? "" : "s"} left in a close game. Each late call replaces your last one.${U.calls && U.calls.length ? " Earlier: " + esc(U.calls.slice(-2).join("; ")) + "." : ""}</div>` : momentNote(gs) ? `<div class="small muted">${esc(momentNote(gs))}</div>` : ""}${U.cpuMsg ? `<div class="small"><b>${esc(abbr(op.n))}</b> ${esc(U.cpuMsg)}.</div>` : ""}${U.dec === "play" ? playbookCard(gs, ui) : `<div class="stack cmp-s">${U.opts.map((o, i) => `<button class="opt cmp" data-act="gdec" data-k="${i}" ${U.odds && !o.dis ? "" : "disabled"}><span class="cmp-t"><b>${esc(o.l)}</b><small>${esc(o.d)}</small></span><span class="fx">${U.odds ? (U.odds[i] === null ? '<span class="muted">n/a</span>' : `<b class="num">${pctO(U.odds[i])}</b><small>win</small>`) : '<span class="muted">…</span>'}</span></button>`).join("")}</div>`}${U.dec !== "play" && U.dec !== "final" && U.dec !== "foul3" && !U.ejected ? subsPanel(gs, ui) : ""}</section>`;
- const fin = gs.done ? `<div class="banner ${my > their ? "ok" : "no"}">${my > their ? "Win" : "Loss"}, ${my}-${their}. ${esc(me.n)} ${my > their ? "improves" : "falls"} to ${recStr(me)}.</div><div class="rowx">${btn("gbox", "Box score", {k: U.gid})}${btn("gdone", "Back to the season", {c: "pri"})}</div>` : "";
+ const fin = gs.done ? `<div class="banner ${my > their ? "ok" : "no"}">${my > their ? "Win" : "Loss"}, ${my}-${their}. ${esc(me.n)} ${my > their ? "improves" : "falls"} to ${recStr(me)}.${g.done && g.ln ? ` <span class="ats-r">${atsTxt(g, me.id)}.</span>` : ""}</div><div class="rowx">${btn("gbox", "Box score", {k: U.gid})}${btn("gdone", "Back to the season", {c: "pri"})}</div>` : "";
  // while the game is live, a compact scoreboard is the sticky header, so the score and your options share one screen
+ const runK = gs.done ? -1 : (runNow(gs) || {si: -1}).si, runNew = runK >= 0 && runK !== U.lastRun && !!U.tickMs; U.lastRun = runK;
  const pp = U.prevPts || gs.pts, tdur = Math.round((U.tickMs || 700) * 0.9), tk = (v, f) => `data-tick="${v}" data-from="${f}" data-dur="${tdur}"`;
  const cMe = hexOf(teamCol(me.n)[0]), cOp = hexOf(teamCol(op.n)[0]), wpc = wpChart(gs, ui, {seen: U.seenWp, dur: tdur, h: gs.done ? 56 : 30, big: gs.done});
  const head = gs.done ? `${sheetHead(matchHead(g, me.id, esc(op.n)), g.k === "ncaa" ? NCAA_ROUNDS[g.r - 150] : "")}
   <div class="band sb sbduo" style="--c1:${cMe};--c2:${cOp}">${nightCanvas(100 + (g.id % 97), 0.64)}<div class="sb-row"><div class="sb-team"><span class="nm">${esc(me.n)}</span><span class="rec">${recStr(me)}</span></div><div class="sb-mid"><span class="clock">${clock}</span></div><div class="sb-team r"><span class="nm">${esc(op.n)}</span><span class="rec">${recStr(op)}</span></div></div>
   <div class="sb-row"><div class="sb-score" aria-label="${esc(me.n)} ${my}">${my}</div><div class="sb-mid"></div><div class="sb-score r" aria-label="${esc(op.n)} ${their}">${their}</div></div>${wpc ? `<div class="wpbox">${wpc}<div class="wpk"><span>Win chance, ${esc(abbr(me.n))}</span><span>Half</span><span>Final</span></div></div>` : `<div class="wpline" role="img" aria-label="Win chance"><i style="width:${(my > their ? 1 : 0) * 100}%"></i></div>`}</div>`
-  : `<div class="sheet-h sbh bugh" style="--c1:${cMe};--c2:${cOp}">${scorebug(gs, g, ui, {pp, dur: tdur, to: U.to, wp})}
+  : `<div class="sheet-h sbh bugh" style="--c1:${cMe};--c2:${cOp}">${scorebug(gs, g, ui, {pp, dur: tdur, to: U.to, wp, runNew})}
    ${wpc || `<div class="wpline" role="img" aria-label="Win chance ${pctO(wp)}"><i style="width:${wp * 100}%"></i></div>`}</div>`;
  const crowd = bigHome(g) ? themeCols(me, themeOf(g)) : null, span = U.tickMs ? (LIVE_SPD[liveSpd()] || [60])[0] : 0;
  const potg = gs.done && G.sched[U.gid] && G.sched[U.gid].box ? potgCard(G.sched[U.gid]) : "";
@@ -9120,7 +9275,7 @@ function liveNext() {
   const r = runGame(gs, U.auto ? "end" : "moment");
   if (r === "tick") { liveTick(spd[1]); return; }
   if (r === "half") { U.cpuMsg = cpuAdjust(gs, 1 - ui, "half"); U.dec = "half"; U.opts = halfOptions(gs, ui); break; }
-  if (r === "late") { if (!U.cpuLate && gs.clock <= 245) { U.cpuLate = 1; U.cpuMsg = cpuAdjust(gs, 1 - ui, "late"); } if (lateClose(gs, ui)) { U.dec = "late"; U.opts = lateOptions2(gs, ui); break; } continue; }
+  if (r === "late") { if (!U.cpuLate && gs.clock <= 245) { U.cpuLate = 1; U.cpuMsg = cpuAdjust(gs, 1 - ui, "late"); } if (lateClose(gs, ui)) { U.dec = "late"; U.opts = lateOptions2(gs, ui); break; } if (spd) { liveTick(spd[1]); return; } continue; } // not close: keep watching to the end
   if (r === "run") { U.dec = "run"; U.cpuMsg = ""; U.opts = runOptions(gs, ui); break; }
   if (r === "foul") { U.dec = "foul"; U.cpuMsg = ""; U.opts = foulOptions(gs, ui); break; }
   if (r === "u12") { U.dec = "u12"; U.cpuMsg = ""; U.opts = u12Options(gs, ui); break; }
@@ -9154,6 +9309,7 @@ function gameDecide(i) { try { gameDecide0(i); } catch (e) { noteSimError(e); ga
 function gameDecide0(i) {
  const U = UI.game, g = G.sched[U.gid], ui = sideOf(g), gs = U.gs, sd = gs.s[ui], o = U.opts[i];
  if (o.dis) return;
+ if (o.to) { U.calls = (U.calls || []).concat([`${perLbl(gs.per, gs.clock, gs.q)}: Timeout`]); U.dec = null; U.cpuMsg = ""; liveTimeout(); return; } // a real timeout: make the call and the subs yourself
  if (U.dec === "late" && U.lateFx) undoAdj(sd, U.lateFx.eff, U.lateFx.k);
  makeTweak(o, ui)(gs, sd); for (const x of gs.s) sideFactors(gs, x); refreshMatchups(gs);
  if (o.ptt) { const p = G.P[(gs.mom || {}).injP]; if (p) { p.ptt = p.inj; p.inj = 0; } o.line = 1; } // playing through it: back on the floor, settle up after the game
@@ -9795,6 +9951,7 @@ function mHow() {
  <p><b>Scheduling calls.</b> In the summer scheduling step, each open week has "Call another school." Pick any program outside your conference and a format (you host, you visit, a neutral site or a home-and-home), see their terms and the chance they agree, then ask for more money or sweeten the offer. You get five calls a summer; a school that says no won't take another call until next year.</p>
  <p><b>Realignment push.</b> Coaches in power conferences can try to redraw the map at the offseason Conference changes step: merge two leagues into a mega-conference or lead a breakaway of the biggest brands. Your odds depend on your program's clout and your reputation. Success brings fans, donors and a recruiting bump; failure can get you voted out of your league, and you'll have to take whatever league will have you. Put it on the agenda from Program, Conference so the offseason stops there.</p>
  <p><b>Signing papers.</b> When a recruit commits, a mock athlete agreement pops up with his aid, revenue share and both signatures. ${loadJ("mg_prefs", {}).sig === "off" ? `They're turned off. ${btn("sigon", "Turn them back on", {c: "sm"})}` : "Tap \"Don't show these\" on one to turn them off."}</p>
+ <p><b>Betting lines.</b> Every game you play has a point spread, an over/under and a moneyline, built from both teams' current ratings (injured and suspended players are already out of the rotation), the home building's strength or the neutral-site crowd split, travel and rest. You'll see them on your schedule, the pregame screen and the scorebug; the line locks at tip-off, and afterward your schedule shows whether you covered and whether the game went over. Your record against the spread sits atop the schedule. The lines are for fun: there's no wagering in the game.</p>
  <p><b>Selection Sunday.</b> When the field is set, the bracket is revealed as a TV show: your watch party, the No. 1 seeds, each region line by line (your region last), the last four in and first four out, then your road with the odds for each round. Watch it again from the Selection Sunday card.</p>
  <p><b>The scorebug.</b> Coached games show a TV-style scorebug from whichever network has the game (the schedule tags each upcoming game with its network). It shows the score, clock, timeouts left, the bonus once a team reaches seven fouls in a half, and a run tag when either team gets hot (seven unanswered, or something like 12-2 over a few minutes). Every game you play names a player of the game from the winning side; you'll see him on the final and in the box score.</p>
  <p><b>The broadcast.</b> Coached games come with a made-up TV crew: a play-by-play voice and an analyst who call runs, lead changes, crunch time and big plays, and sum up the game at halftime and every TV timeout (under 16, 12, 8 and 4 minutes of each half). When you're watching, the picture holds for a beat at each break. The crowd meter beside the clock shows how loud the building is: your crowd at home, a hostile one on the road. It's for the feel of the game and doesn't change results.</p>
