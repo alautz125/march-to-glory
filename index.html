@@ -1466,8 +1466,8 @@ sup.rks { margin-left: 2px; font-size: 0.68em; font-weight: 500; color: var(--co
 .L0 .bug-t > :is(.bug-lg, .bug-nm, .bug-sc), .L1 .bug-t > :is(.bug-lg, .bug-nm, .bug-sc), .L1 .bug-t .bug-inf { background: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.07) 0 3px, transparent 3px 7px), var(--tb); color: var(--ti); }
 
 /* L0 NSN: big two-tier bar, white center box, a strip underneath with records, timeouts and fouls */
-.L0 { grid-template-columns: 2.6em minmax(0, 1fr) auto auto auto auto minmax(0, 1fr) 2.6em; grid-template-rows: 1.9em 1.55em 1.45em; border-radius: 0.25em; background: #121418;
- grid-template-areas: "alg anm asc mcl msh hsc hnm hlg" "alg anm asc mpd mpd hsc hnm hlg" "arc ainf ainf net net hinf hinf hrc"; }
+.L0 { grid-template-columns: auto minmax(0, 1fr) auto auto auto auto minmax(0, 1fr) auto; grid-template-rows: 1.9em 1.55em 1.45em; border-radius: 0.25em; background: #121418;
+ grid-template-areas: "anm anm asc mcl msh hsc hnm hnm" "anm anm asc mpd mpd hsc hnm hnm" "arc ainf ainf net net hinf hinf hrc"; }
 .L0 .bug-nm { padding: 0 0.45em; font-size: 1.5em; } .L0 .bug-t.h .bug-nm { justify-content: flex-end; }
 .L0 .bug-sc { font-size: 2.6em; padding: 0 0.25em; }
 .L0 .bug-cl, .L0 .bug-shc, .L0 .bug-pd { background: #f3f5f8; color: var(--n1); }
@@ -1479,8 +1479,8 @@ sup.rks { margin-left: 2px; font-size: 0.68em; font-weight: 500; color: var(--co
 .L0 .bug-net { color: #f3f5f8; }
 
 /* L1 CN: a pill, textured team halves, scores in bubbles, a dark center pill */
-.L1 { grid-template-columns: 2.2em 2.3em minmax(0, 1fr) auto auto auto auto minmax(0, 1fr) 2.3em; grid-template-rows: 1.75em 1.2em; padding: 0.22em 0.9em 0.22em 0.22em; border-radius: 999px; background: #0c0c0e;
- grid-template-areas: "net alg anm asc mcl msh hsc hnm hlg" "net alg ainf asc mpd mpd hsc hinf hlg"; }
+.L1 { grid-template-columns: 2.2em minmax(0, 1fr) auto auto auto auto minmax(0, 1fr); grid-template-rows: 1.75em 1.2em; padding: 0.22em 0.9em 0.22em 0.22em; border-radius: 999px; background: #0c0c0e;
+ grid-template-areas: "net anm asc mcl msh hsc hnm" "net ainf asc mpd mpd hsc hinf"; }
 .L1 .bug-net { border-radius: 50%; margin-right: 0.25em; background: #fff; color: var(--n1); font-size: 0.75em; }
 .L1 .bug-lg { font-size: 1.5em; } .L1 .bug-t.h .bug-lg { border-radius: 0 999px 999px 0; }
 .L1 .bug-t.a .bug-lg { border-radius: 999px 0 0 999px; }
@@ -1496,7 +1496,7 @@ sup.rks { margin-left: 2px; font-size: 0.68em; font-weight: 500; color: var(--co
 /* L2 HWS: a dark bar that glows in team colors at the ends, an outlined clock pill */
 .L2 { grid-template-columns: 2.3em minmax(0, 1fr) auto auto auto auto auto minmax(0, 1fr) 2.3em; grid-template-rows: 1.65em 1.65em; border-radius: 0.3em; border-bottom: 0.2em solid #2b2d33;
  background: linear-gradient(90deg, color-mix(in oklab, var(--ta) 80%, #000) 0, #141519 32%, #141519 68%, color-mix(in oklab, var(--th) 80%, #000) 100%);
- grid-template-areas: "anm anm asc mpd mcl msh hsc hnm hnm" "alg ainf asc net net net hsc hinf hlg"; }
+ grid-template-areas: "anm anm asc mpd mcl msh hsc hnm hnm" "ainf ainf asc net net net hsc hinf hinf"; }
 .L2 .bug-lg { background: none; color: #fff; font-size: 1.45em; }
 .L2 .bug-nm { padding: 0 0.5em; font-size: 1.1em; } .L2 .bug-t.h .bug-nm { justify-content: flex-end; }
 .L2 .bug-inf { display: flex; align-items: center; gap: 0.6em; padding-right: 0.5em; justify-content: flex-end; } .L2 .bug-t.h .bug-inf { flex-direction: row-reverse; justify-content: flex-end; padding: 0 0.5em; }
@@ -1510,8 +1510,8 @@ sup.rks { margin-left: 2px; font-size: 0.68em; font-weight: 500; color: var(--co
 .L2 .bug-t.h .bug-ps { justify-self: end; margin: 0 0.3em 0 0; } .L2 .bug-t.a .bug-ps { justify-self: start; margin: 0 0 0 0.3em; }
 
 /* L3 CHC: one flat row, team after team, the clock at the end */
-.L3 { grid-template-columns: 2.1em 2.1em minmax(0, 1fr) auto auto 2.1em minmax(0, 1fr) auto auto auto auto auto; grid-template-rows: 1.7em 1.15em; border-radius: 0.15em; background: #0e0f13;
- grid-template-areas: "net alg anm arc asc hlg hnm hrc hsc mpd mcl msh" "net alg ainf ainf asc hlg hinf hinf hsc mpd mcl msh"; }
+.L3 { grid-template-columns: 2.1em minmax(0, 1fr) auto auto minmax(0, 1fr) auto auto auto auto auto; grid-template-rows: 1.7em 1.15em; border-radius: 0.15em; background: #0e0f13;
+ grid-template-areas: "net anm arc asc hnm hrc hsc mpd mcl msh" "net ainf ainf asc hinf hinf hsc mpd mcl msh"; }
 .L3 .bug-net { background: #fff; color: #111; margin: 0.25em; border-radius: 50%; font-size: 0.7em; }
 .L3 .bug-lg { font-size: 1.35em; }
 .L3 .bug-t > :is(.bug-nm, .bug-rc, .bug-sc), .L3 .bug-t .bug-inf { background: var(--tb); color: var(--ti); }
@@ -1527,8 +1527,8 @@ sup.rks { margin-left: 2px; font-size: 0.68em; font-weight: 500; color: var(--co
 @media (max-width: 520px) { .L3 .bug-rc { display: none; } .L3 .bug-net { font-size: 0.6em; } }
 
 /* L4 VN: tall blocks, a light home side, fouls and timeouts along the bottom */
-.L4 { grid-template-columns: 2.7em minmax(0, 1fr) auto auto auto auto minmax(0, 1fr) 2.7em; grid-template-rows: 1.5em 1.3em 1.2em; border-radius: 0.35em; background: #17181c;
- grid-template-areas: "alg anm asc net net hsc hnm hlg" "alg arc asc mcl mcl hsc hrc hlg" "ainf ainf ainf mpd msh hinf hinf hinf"; }
+.L4 { grid-template-columns: minmax(0, 1fr) auto auto auto auto minmax(0, 1fr); grid-template-rows: 1.5em 1.3em 1.2em; border-radius: 0.35em; background: #17181c;
+ grid-template-areas: "anm asc net net hsc hnm" "arc asc mcl mcl hsc hrc" "ainf ainf mpd msh hinf hinf"; }
 .L4 .bug-t.a > :is(.bug-lg, .bug-nm, .bug-rc, .bug-sc), .L4 .bug-t.a .bug-inf { background: var(--tb); color: var(--ti); }
 .L4 .bug-t.h > :is(.bug-lg, .bug-nm, .bug-rc, .bug-sc), .L4 .bug-t.h .bug-inf { background: #f2f2f2; color: #1a1a1a; }
 .L4 .bug-t.h .bug-lg { color: var(--tb); } .L4 .bug-t.h .bug-sc { color: var(--tb); }
@@ -1566,8 +1566,8 @@ sup.rks { margin-left: 2px; font-size: 0.68em; font-weight: 500; color: var(--co
 .L5 .bug-ps::before { content: "P"; padding: 0.12em 0.3em; border-radius: 0.15em; background: #e23b3b; color: #fff; font: 900 0.75em/1 var(--font-body); }
 
 /* L6 BLN: split tier, scores up top, names along the bottom, a possession tab on the edge */
-.L6 { grid-template-columns: 0.8em minmax(2.6em, auto) minmax(0, 1fr) auto auto minmax(0, 1fr) minmax(2.6em, auto) 0.8em; grid-template-rows: 1.75em 1.15em 1.35em; border-radius: 0.35em; background: #1d1e22;
- grid-template-areas: "aps alg asc mcl mcl hsc hlg hps" "aps alg asc mpd msh hsc hlg hps" "aps anm ainf net net hinf hnm hps"; }
+.L6 { grid-template-columns: 0.8em auto minmax(0, 1fr) auto auto minmax(0, 1fr) auto 0.8em; grid-template-rows: 1.75em 1.15em 1.35em; border-radius: 0.35em; background: #1d1e22;
+ grid-template-areas: "aps asc asc mcl mcl hsc hsc hps" "aps asc asc mpd msh hsc hsc hps" "aps anm ainf net net hinf hnm hps"; }
 .L6 .bug-lg { font-size: 2.1em; }
 .L6 .bug-t.a .bug-sc { background: linear-gradient(180deg, color-mix(in oklab, var(--tb) 85%, #fff), var(--tb)); color: var(--ti); }
 .L6 .bug-t.h .bug-sc { background: linear-gradient(180deg, #fff, #e6e8ec); color: #15171b; } .L6 .bug-t.h .bug-lg { background: #f4f5f7; color: var(--tb); }
@@ -1583,8 +1583,8 @@ sup.rks { margin-left: 2px; font-size: 0.68em; font-weight: 500; color: var(--co
 .L6 .bug-ps { background: var(--n2); } .L6 .bug-ps::before { content: "Poss"; writing-mode: vertical-rl; font: 800 0.55em/1 var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; color: #fff; }
 
 /* L7 TOT: white panels, giant condensed scores, a dark sub-bar */
-.L7 { grid-template-columns: 2.5em minmax(0, 1fr) auto auto auto auto minmax(0, 1fr) 2.5em; grid-template-rows: 1.85em 1.4em; border-radius: 0.35em; background: #101012;
- grid-template-areas: "alg anm asc net net hsc hnm hlg" "alg ainf asc mpd mcl hsc hinf hlg"; }
+.L7 { grid-template-columns: minmax(0, 1fr) auto auto auto auto minmax(0, 1fr); grid-template-rows: 1.85em 1.4em; border-radius: 0.35em; background: #101012;
+ grid-template-areas: "anm asc net net hsc hnm" "ainf asc mpd mcl hsc hinf"; }
 .L7 .bug-t.a .bug-lg { background: #1e1e21; color: var(--tb2); } .L7 .bug-t.h .bug-lg { background: var(--tb); color: var(--ti); }
 .L7 .bug-lg { font-size: 1.7em; }
 .L7 .bug-t > :is(.bug-nm, .bug-sc) { background: #fafafa; color: #111; }
@@ -1626,6 +1626,14 @@ sup.rks { margin-left: 2px; font-size: 0.68em; font-weight: 500; color: var(--co
 .bug-tox { gap: 0.3em; }
 .L6 { grid-template-rows: 1.75em 1.15em 1.6em; }
 .bug-sub { flex-wrap: wrap; row-gap: 4px; } .bug-sub > * { white-space: nowrap; }
+
+/* no logos: the name blocks take the edge */
+.L1 .bug-t.a .bug-nm { border-top-left-radius: 999px; padding-left: 0.9em; } .L1 .bug-t.a .bug-inf { border-bottom-left-radius: 999px; padding-left: 1.1em; }
+.L1 .bug-t.h .bug-nm { border-top-right-radius: 999px; padding-right: 0.9em; } .L1 .bug-t.h .bug-inf { border-bottom-right-radius: 999px; padding-right: 1.1em; }
+.L1 { padding-right: 0.22em; }
+.L4 .bug-nm { padding-left: 0.6em; } .L4 .bug-t.h .bug-nm { padding-right: 0.6em; }
+.L7 .bug-t.a .bug-inf { margin-left: 0.35em; }
+.L0 .bug-rc { padding: 0 0.6em; } .L6 .bug-inf { row-gap: 0.3em; }
 </style>
 </head>
 <body>
@@ -6738,7 +6746,7 @@ function scorebug(gs, g, ui, o) {
   const sc = gs.pts[si], from = o.pp[si], tf = teamFoulsHalf(gs, si), opf = teamFoulsHalf(gs, 1 - si), bon = !gs.done && opf >= 7, onRun = run && run.si === si;
   const toL = si === ui ? (o.to === undefined ? 4 : o.to) : (o.oto === undefined ? 4 : o.oto);
   const steps = from < sc ? [...new Set((gs.ph || []).map(x => x[si + 1]).filter(v => v > from && v <= sc))] : []; if (from < sc && steps[steps.length - 1] !== sc) steps.push(sc);
-  return `<div class="bug-t ${cls}" style="--tb:${bg};--tb2:${b2};--ti:${ink}"><span class="bug-lg" aria-hidden="true">${esc(bugMark(t.n))}</span>`
+  return `<div class="bug-t ${cls}" style="--tb:${bg};--tb2:${b2};--ti:${ink}">`
    + `<span class="bug-nm">${rk ? `<small${seed ? ' class="sd" title="Seed"' : ""}>${rk}</small>` : ""}<span class="nf">${esc(bugName(t.n))}</span><span class="na">${esc(abbr(t.n))}</span></span>`
    + `<span class="bug-rc">${recStr(t)}</span>`
    + `<b class="bug-sc" data-tick="${sc}" data-from="${from}" data-dur="${o.dur}"${steps.length > 1 ? ` data-steps="${steps.join(",")}"` : ""}>${sc}</b>`
