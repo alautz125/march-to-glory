@@ -1197,25 +1197,7 @@ html[data-anim="off"] .mt-bar i.now::after { animation: none; transform: scaleX(
 
 /* ===================== v26: TV scorebugs, player of the game ===================== */
 .sbh.bugh { padding-block: var(--space-xs); gap: 6px; }
-.bug { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto; align-items: stretch; height: 46px; border-radius: 7px; overflow: hidden; background: var(--n1); color: #fff; box-shadow: 0 2px 8px rgb(0 0 0 / 0.22); font-family: var(--font-body); }
-.bug-net { display: grid; place-items: center; padding: 0 8px; background: var(--n1); color: var(--n2); font: 800 12px/1 var(--font-body); letter-spacing: 0.04em; border-right: 3px solid var(--n2); }
-.bug-t { position: relative; display: flex; align-items: center; gap: 6px; min-width: 0; padding: 0 8px; background: var(--tb); color: var(--ti); }
-.bug-t + .bug-t { border-left: 1px solid rgb(0 0 0 / 0.25); }
-.bug-ab { flex: 1; min-width: 0; font: 800 15px/1 var(--font-body); letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bug-ab small { margin-right: 3px; font-size: 10px; font-weight: 600; opacity: 0.8; vertical-align: 2px; }
-.bug-sc { flex: none; min-width: 1.6em; padding: 3px 5px; border-radius: 4px; background: rgb(0 0 0 / 0.28); color: #fff; font: 700 21px/1 var(--font-body); text-align: center; font-variant-numeric: tabular-nums; }
-.bug-sc.ticking { background: var(--n2); color: var(--n1); }
-.bug-run, .bug-bonus { position: absolute; left: 8px; bottom: 2px; padding: 0 4px; border-radius: 3px; font: 700 9px/1.45 var(--font-body); letter-spacing: 0.04em; text-transform: uppercase; }
-.bug-run { background: var(--n2); color: var(--n1); }
-.bug-run.late { animation: runpop 400ms cubic-bezier(.2, 1.3, .4, 1) var(--rd, 0ms) both; }
 @keyframes runpop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
-.bug-bonus { background: rgb(0 0 0 / 0.35); color: #fff; }
-.bug-run ~ .bug-sc, .bug-bonus ~ .bug-sc { }
-.bug-t:has(.bug-run) .bug-ab, .bug-t:has(.bug-bonus) .bug-ab { margin-top: -10px; }
-.bug-clk { display: grid; place-items: center; align-content: center; gap: 1px; min-width: 52px; padding: 0 8px; background: var(--n1); color: #fff; }
-.bug-clk b { font: 800 11px/1 var(--font-body); color: var(--n2); text-transform: uppercase; letter-spacing: 0.05em; }
-.bug-clk span { font: 700 15px/1 var(--font-body); font-variant-numeric: tabular-nums; }
-.bug.net2 { border-radius: 2px; } .bug.net3 .bug-net { font-style: italic; } .bug.net4 { border-radius: 12px; } .bug.net1 .bug-sc { border-radius: 50px; }
 .bug-sub { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); font-size: var(--text-xs); color: var(--color-muted); }
 .bug-to { display: inline-flex; align-items: center; gap: 3px; } .bug-to i { width: 7px; height: 7px; border-radius: 50%; background: var(--color-rule); } .bug-to i.on { background: var(--c1); } .bug-to small { margin-left: 3px; font-size: 10px; }
 .bug-wp b { color: var(--color-ink); font-size: var(--text-sm); }
@@ -1394,12 +1376,6 @@ html[data-anim="off"] .ss-tk, html[data-anim="off"] .ss-party span, html[data-an
 
 /* ===================== v29: network looks, ranks, O/D, recruit ties ===================== */
 /* each network draws its own bug */
-.bug-ab small.sd { padding: 0 3px; border-radius: 3px; background: rgb(0 0 0 / 0.3); opacity: 1; }
-.bug.net1 { border-radius: 23px; } .bug.net1 .bug-net { border-right: 0; border-radius: 23px 0 0 23px; padding: 0 12px; } .bug.net1 .bug-sc { border-radius: 50px; } .bug.net1 .bug-clk { border-radius: 0 23px 23px 0; padding-right: 14px; }
-.bug.net2 { border-radius: 0; background: #151515; } .bug.net2 .bug-t { background: #151515; color: #fff; box-shadow: inset 6px 0 0 var(--tb); padding-left: 12px; } .bug.net2 .bug-sc { background: var(--n2); color: #151515; border-radius: 0; } .bug.net2 .bug-net { border-right-width: 0; border-bottom: 3px solid var(--n2); }
-.bug.net3 { grid-template-columns: auto auto minmax(0, 1fr) minmax(0, 1fr); } .bug.net3 .bug-net { order: -2; font-style: italic; } .bug.net3 .bug-clk { order: -1; border-right: 2px solid var(--n2); } .bug.net3 .bug-sc { background: var(--n2); color: var(--n1); }
-.bug.net4 { border-radius: 12px; } .bug.net4 .bug-t { background: var(--n1); color: #fff; box-shadow: inset 0 -5px 0 var(--tb); } .bug.net4 .bug-sc { background: transparent; color: var(--n2); font-size: 23px; }
-.bug.net5 { background: #f3f7f7; border: 1px solid #cfe0e0; } .bug.net5 .bug-t { background: #fff; color: #10292c; box-shadow: inset 5px 0 0 var(--tb); padding-left: 11px; } .bug.net5 .bug-t + .bug-t { border-left-color: #d9e5e5; } .bug.net5 .bug-sc { background: var(--n1); color: #fff; } .bug.net5 .bug-run { background: var(--n1); color: #fff; } .bug.net5 .bug-bonus { background: #10292c; } .bug.net5 .bug-ab small.sd { background: #e3eeee; }
 /* ratings ranks, O/D */
 sup.rks { margin-left: 2px; font-size: 0.68em; font-weight: 500; color: var(--color-muted); vertical-align: 0.5em; }
 .kpi sup.rks { font-size: 0.5em; }
@@ -1417,33 +1393,239 @@ sup.rks { margin-left: 2px; font-size: 0.68em; font-weight: 500; color: var(--co
 .card.tiec { padding-left: var(--space-sm); }
 
 /* ===================== v30: The Sportsman, coordinator's report ===================== */
-.spm { cursor: pointer; border-top: 4px double var(--color-ink); background: oklch(97% 0.012 85); }
-.spm-mast { font: 900 1.05rem/1 "Old English Text MT", "UnifrakturMaguntia", Georgia, serif; letter-spacing: 0.02em; text-transform: none; margin-bottom: 4px; }
-.spm-h { margin: 0 0 2px; font: 700 1.2rem/1.2 Georgia, "Times New Roman", serif; }
-.sp { font-family: Georgia, "Times New Roman", serif; color: oklch(18% 0.01 80); background: oklch(97.5% 0.012 85); margin: calc(var(--space-md) * -1); padding: var(--space-md); min-height: 100%; }
-.sp-mast { text-align: center; border-bottom: 3px double oklch(25% 0.01 80); padding-bottom: 6px; margin-bottom: var(--space-sm); }
-.sp-top { display: flex; justify-content: space-between; font: 600 0.68rem/1 var(--font-body); text-transform: uppercase; letter-spacing: 0.1em; color: oklch(40% 0.01 80); border-bottom: 1px solid oklch(75% 0.01 80); padding-bottom: 4px; }
-.sp-name { margin: 6px 0 2px; font: 900 clamp(2rem, 10vw, 3.1rem)/1 "Old English Text MT", "UnifrakturMaguntia", Georgia, serif; letter-spacing: 0.01em; color: oklch(15% 0.01 80); }
-.sp-date { font: italic 400 0.8rem Georgia, serif; color: oklch(40% 0.01 80); }
-.sp-h { margin: var(--space-xs) 0 4px; font: 700 clamp(1.45rem, 6.5vw, 2.1rem)/1.12 Georgia, "Times New Roman", serif; color: inherit; }
-.sp-d { margin: 0 0 6px; font: italic 400 1rem/1.35 Georgia, serif; color: oklch(35% 0.01 80); }
-.sp-by { margin: 0 0 var(--space-sm); font: 600 0.72rem var(--font-body); text-transform: uppercase; letter-spacing: 0.08em; color: oklch(40% 0.01 80); }
-.sp-fig { float: right; margin: 0 0 8px 12px; width: 124px; text-align: center; }
-.sp-fig > *:first-child { border-radius: 4px; overflow: hidden; display: block; margin: 0 auto; filter: grayscale(1) contrast(1.05); }
-.sp-fig figcaption { font: italic 0.68rem/1.25 Georgia, serif; color: oklch(40% 0.01 80); margin-top: 3px; }
-.sp-body p { margin: 0 0 0.75em; font-size: 0.98rem; line-height: 1.55; text-align: left; hyphens: auto; }
-.sp-body p.sp-first::first-letter { float: left; font: 700 3.1em/0.85 Georgia, serif; padding: 4px 6px 0 0; }
-@media (min-width: 680px) { .sp-body { columns: 2; column-gap: 26px; column-rule: 1px solid oklch(82% 0.01 80); } .sp-fig { width: 150px; } }
-.sp-q { break-inside: avoid; margin: 0.6em 0 0.9em; padding: 8px 0; border-block: 2px solid oklch(25% 0.01 80); font: italic 700 1.1rem/1.3 Georgia, serif; text-align: center; }
-.sp-q cite { display: block; margin-top: 4px; font: normal 600 0.68rem var(--font-body); text-transform: uppercase; letter-spacing: 0.08em; color: oklch(40% 0.01 80); }
-.sp-more { clear: both; display: grid; gap: 4px; margin-top: var(--space-md); padding-top: var(--space-xs); border-top: 1px solid oklch(75% 0.01 80); font-size: 0.85rem; }
-.sp-more .link { text-align: left; font: 400 0.9rem/1.3 Georgia, serif; color: inherit; text-decoration: underline; background: none; border: 0; padding: 0; }
-.sp-nav { margin-top: var(--space-md); justify-content: flex-end; font-family: var(--font-body); }
-.sp-li b { font: 700 0.98rem/1.25 Georgia, serif; }
+.spm { cursor: pointer; }
+.spm-mast { font: 600 var(--text-xs)/1 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-muted); }
+.spm-h { margin: 0; font: 500 var(--text-lg)/1.2 var(--font-display); color: var(--color-ink); }
+.sp { color: var(--color-ink); }
+.sp-mast { text-align: center; border-bottom: var(--rule-hair) solid var(--color-rule); padding-bottom: var(--space-xs); margin-bottom: var(--space-sm); }
+.sp-top { display: flex; justify-content: space-between; font: 600 var(--text-xs)/1 var(--font-body); text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-muted); }
+.sp-name { margin: var(--space-xs) 0 2px; font: 500 clamp(1.8rem, 9vw, 2.6rem)/1 var(--font-display); letter-spacing: -0.02em; color: var(--color-ink); }
+.sp-date { font: 400 var(--text-sm) var(--font-body); color: var(--color-muted); }
+.sp-h { margin: var(--space-xs) 0 4px; font: 500 clamp(1.4rem, 6vw, 2rem)/1.15 var(--font-display); letter-spacing: -0.01em; color: var(--color-ink); }
+.sp-d { margin: 0 0 6px; font: 400 var(--text-md)/1.35 var(--font-body); color: var(--color-ink-2); }
+.sp-by { margin: 0 0 var(--space-sm); font: 600 var(--text-xs) var(--font-body); text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-muted); }
+.sp-fig { float: right; margin: 0 0 8px 12px; width: 110px; text-align: center; }
+.sp-fig > *:first-child { border-radius: var(--radius-part); overflow: hidden; display: block; margin: 0 auto; }
+.sp-fig figcaption { font: 400 var(--text-xs)/1.25 var(--font-body); color: var(--color-muted); margin-top: 3px; }
+.sp-body p { margin: 0 0 0.75em; line-height: 1.6; color: var(--color-ink); }
+.sp-body p.sp-first::first-letter { float: left; font: 500 3em/0.85 var(--font-display); padding: 4px 6px 0 0; color: var(--color-accent); }
+@media (min-width: 680px) { .sp-body { columns: 2; column-gap: 26px; column-rule: var(--rule-hair) solid var(--color-rule); } .sp-fig { width: 140px; } }
+.sp-q { break-inside: avoid; margin: 0.6em 0 0.9em; padding: var(--space-xs) var(--space-sm); border-left: 4px solid var(--color-accent); background: var(--color-paper-2); border-radius: 0 var(--radius-part) var(--radius-part) 0; font: 500 var(--text-lg)/1.3 var(--font-display); color: var(--color-ink); }
+.sp-q cite { display: block; margin-top: 4px; font: 600 var(--text-xs) var(--font-body); font-style: normal; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-muted); }
+.sp-more { clear: both; display: grid; gap: 4px; margin-top: var(--space-md); padding-top: var(--space-xs); border-top: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); color: var(--color-muted); }
+.sp-more .link { text-align: left; font: 400 var(--text-sm)/1.35 var(--font-body); color: var(--color-ink); text-decoration: underline; background: none; border: 0; padding: 0; }
+.sp-nav { margin-top: var(--space-md); justify-content: flex-end; }
+.sp-li b { font: 500 var(--text-md)/1.25 var(--font-display); }
 .coord .coord-s { margin-top: var(--space-xs); }
 .coord ul { margin: 4px 0 0; padding-left: 1.1em; }
 .coord .coord-c { font-style: italic; margin-top: var(--space-xs); }
 .pill.cpick { background: color-mix(in oklab, var(--color-win) 14%, var(--color-paper)); border: 1px solid color-mix(in oklab, var(--color-win) 45%, transparent); color: var(--color-ink); }
+
+/* ===================== v31: broadcast scorebugs, one layout per network ===================== */
+.bug { position: relative; display: grid; font-size: 10.5px; line-height: 1; color: #fff; font-family: var(--font-body); font-variant-numeric: tabular-nums; background: var(--n1); border-radius: 0.4em; overflow: hidden; box-shadow: 0 0.5em 1.4em rgb(0 0 0 / 0.3); user-select: none; }
+@media (min-width: 600px) { .bug { font-size: 13px; } }
+.bug-t, .bug-clk, .bug-inf { display: contents; }
+.bug > *, .bug-t > *, .bug-clk > *, .bug-inf > * { min-width: 0; }
+/* every piece has a named place; each layout decides where those places are */
+.bug-net { grid-area: net; } .bug-cf { grid-area: cf; } .bug-pd { grid-area: mpd; } .bug-cl { grid-area: mcl; } .bug-shc { grid-area: msh; }
+.bug-t.a .bug-lg { grid-area: alg; } .bug-t.h .bug-lg { grid-area: hlg; }
+.bug-t.a .bug-nm { grid-area: anm; } .bug-t.h .bug-nm { grid-area: hnm; }
+.bug-t.a .bug-rc { grid-area: arc; } .bug-t.h .bug-rc { grid-area: hrc; }
+.bug-t.a .bug-sc { grid-area: asc; } .bug-t.h .bug-sc { grid-area: hsc; }
+.bug-t.a .bug-inf { grid-area: ainf; } .bug-t.h .bug-inf { grid-area: hinf; }
+.bug-t.a .bug-tod { grid-area: ato; } .bug-t.h .bug-tod { grid-area: hto; }
+.bug-t.a .bug-tox { grid-area: atx; } .bug-t.h .bug-tox { grid-area: htx; }
+.bug-t.a .bug-fl { grid-area: afl; } .bug-t.h .bug-fl { grid-area: hfl; }
+.bug-t.a .bug-bn { grid-area: abn; } .bug-t.h .bug-bn { grid-area: hbn; }
+.bug-t.a .bug-ps { grid-area: aps; } .bug-t.h .bug-ps { grid-area: hps; }
+/* the pieces */
+.bug-lg { display: grid; place-items: center; overflow: hidden; background: var(--tb); color: var(--ti); font: 900 1.75em/1 var(--font-display); letter-spacing: -0.06em; }
+.bug-nm { display: flex; align-items: center; gap: 0.3em; overflow: hidden; white-space: nowrap; font: 800 1.2em/1 var(--font-body); text-transform: uppercase; letter-spacing: 0.01em; }
+.bug-nm .nf, .bug-nm .na { overflow: hidden; text-overflow: ellipsis; }
+.bug-nm .na { display: none; }
+@media (max-width: 520px) { .bug-nm .nf { display: none; } .bug-nm .na { display: inline; } }
+.bug-nm small { flex: none; font-size: 0.68em; font-weight: 700; opacity: 0.92; }
+.bug-nm small.sd { padding: 0.12em 0.3em; border-radius: 0.25em; background: rgb(0 0 0 / 0.32); }
+.bug-sc { display: grid; place-items: center; padding: 0 0.3em; font: 800 2.2em/1 var(--font-body); letter-spacing: -0.02em; }
+.bug-sc.ticking { color: var(--n2); }
+.bug-rc, .bug-fl, .bug-tox, .bug-bn, .bug-cf, .bug-pd, .bug-shc { display: flex; align-items: center; font-size: 0.85em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+.bug-fl { gap: 0.3em; } .bug-fl i { font-style: normal; } .bug-fl i::after { content: ":"; }
+.bug-tod { display: flex; align-items: center; gap: 0.18em; } .bug-tod i { width: 0.75em; height: 0.22em; border-radius: 1px; background: currentColor; opacity: 0.25; } .bug-tod i.on { opacity: 1; }
+.bug-tox { display: none; }
+.bug-bn { color: var(--n2); }
+.bug-ps { display: grid; place-items: center; z-index: 2; pointer-events: none; }
+.bug-sub .bug-run { padding: 0.15em 0.5em; border-radius: 0.25em; background: var(--tb); color: var(--ti); font: 800 var(--text-xs)/1.3 var(--font-body); text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+.bug-run.late { animation: runpop 400ms cubic-bezier(.2, 1.3, .4, 1) var(--rd, 0ms) both; }
+.bug-cl, .bug-shc, .bug-pd { justify-content: center; }
+.bug-cl { display: flex; align-items: center; font: 800 1.45em/1 var(--font-body); }
+.bug-pd .hf { display: none; }
+.bug-shc.off { visibility: hidden; }
+.bug-net { display: grid; place-items: center; font: 900 0.95em/1 var(--font-body); letter-spacing: 0.06em; color: var(--n2); }
+.bug-cf { justify-content: center; overflow: hidden; }
+/* team textures */
+.L0 .bug-t > :is(.bug-lg, .bug-nm, .bug-sc), .L1 .bug-t > :is(.bug-lg, .bug-nm, .bug-sc), .L1 .bug-t .bug-inf { background: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.07) 0 3px, transparent 3px 7px), var(--tb); color: var(--ti); }
+
+/* L0 NSN: big two-tier bar, white center box, a strip underneath with records, timeouts and fouls */
+.L0 { grid-template-columns: 2.6em minmax(0, 1fr) auto auto auto auto minmax(0, 1fr) 2.6em; grid-template-rows: 1.9em 1.55em 1.45em; border-radius: 0.25em; background: #121418;
+ grid-template-areas: "alg anm asc mcl msh hsc hnm hlg" "alg anm asc mpd mpd hsc hnm hlg" "arc ainf ainf net net hinf hinf hrc"; }
+.L0 .bug-nm { padding: 0 0.45em; font-size: 1.5em; } .L0 .bug-t.h .bug-nm { justify-content: flex-end; }
+.L0 .bug-sc { font-size: 2.6em; padding: 0 0.25em; }
+.L0 .bug-cl, .L0 .bug-shc, .L0 .bug-pd { background: #f3f5f8; color: var(--n1); }
+.L0 .bug-cl { padding: 0.15em 0.25em 0 0.55em; } .L0 .bug-shc { padding: 0.15em 0.55em 0 0.15em; font-size: 1.15em; } .L0 .bug-pd { padding-bottom: 0.1em; font-size: 0.95em; } .L0 .bug-pd .hf { display: inline; margin-left: 0.25em; }
+.L0 .bug-inf { display: flex; align-items: center; justify-content: center; gap: 1.2em; color: #fff; } .L0 .bug-tod { display: none; } .L0 .bug-tox { display: flex; }
+.L0 .bug-rc { justify-content: center; } .L0 .bug-cf { display: none; }
+.L0 .bug-t.a .bug-ps { grid-area: asc; justify-self: end; } .L0 .bug-t.h .bug-ps { grid-area: hsc; justify-self: start; }
+.L0 .bug-ps::before { content: ""; border-block: 0.4em solid transparent; } .L0 .bug-t.a .bug-ps::before { border-right: 0.6em solid #f6c945; } .L0 .bug-t.h .bug-ps::before { border-left: 0.6em solid #f6c945; }
+.L0 .bug-net { color: #f3f5f8; }
+
+/* L1 CN: a pill, textured team halves, scores in bubbles, a dark center pill */
+.L1 { grid-template-columns: 2.2em 2.3em minmax(0, 1fr) auto auto auto auto minmax(0, 1fr) 2.3em; grid-template-rows: 1.75em 1.2em; padding: 0.22em 0.9em 0.22em 0.22em; border-radius: 999px; background: #0c0c0e;
+ grid-template-areas: "net alg anm asc mcl msh hsc hnm hlg" "net alg ainf asc mpd mpd hsc hinf hlg"; }
+.L1 .bug-net { border-radius: 50%; margin-right: 0.25em; background: #fff; color: var(--n1); font-size: 0.75em; }
+.L1 .bug-lg { font-size: 1.5em; } .L1 .bug-t.h .bug-lg { border-radius: 0 999px 999px 0; }
+.L1 .bug-t.a .bug-lg { border-radius: 999px 0 0 999px; }
+.L1 .bug-nm { padding: 0.2em 0.35em 0; font-size: 1.15em; align-items: flex-end; } .L1 .bug-t.h .bug-nm { justify-content: flex-end; }
+.L1 .bug-inf { display: flex; align-items: center; gap: 0.5em; padding: 0 0.4em; font-size: 0.85em; } .L1 .bug-t.h .bug-inf { justify-content: flex-end; } .L1 .bug-tod { display: none; }
+.L1 .bug-bn { color: inherit; } .L1 .bug-rc, .L1 .bug-cf { display: none; }
+.L1 .bug-sc { margin: 0.1em 0.15em; border-radius: 999px; background: color-mix(in oklab, var(--tb) 75%, #fff) !important; font-size: 2.1em; }
+.L1 .bug-cl, .L1 .bug-shc, .L1 .bug-pd { background: #000; color: #fff; }
+.L1 .bug-cl { padding: 0.15em 0.2em 0 0.65em; border-radius: 1em 0 0 0; } .L1 .bug-shc { padding: 0.15em 0.65em 0 0.2em; border-radius: 0 1em 0 0; font-size: 0.95em; } .L1 .bug-pd { border-radius: 0 0 1em 1em; font-size: 0.8em; } .L1 .bug-pd .hf { display: inline; margin-left: 0.25em; }
+.L1 .bug-ps { grid-area: anm !important; justify-self: end; align-self: start; margin: 0.2em 0.3em 0; } .L1 .bug-t.h .bug-ps { grid-area: hnm !important; justify-self: start; }
+.L1 .bug-ps::before { content: "Poss"; padding: 0.1em 0.3em; border-radius: 0.2em; background: #fff; color: #111; font: 800 0.7em/1 var(--font-body); text-transform: uppercase; }
+
+/* L2 HWS: a dark bar that glows in team colors at the ends, an outlined clock pill */
+.L2 { grid-template-columns: 2.3em minmax(0, 1fr) auto auto auto auto auto minmax(0, 1fr) 2.3em; grid-template-rows: 1.65em 1.65em; border-radius: 0.3em; border-bottom: 0.2em solid #2b2d33;
+ background: linear-gradient(90deg, color-mix(in oklab, var(--ta) 80%, #000) 0, #141519 32%, #141519 68%, color-mix(in oklab, var(--th) 80%, #000) 100%);
+ grid-template-areas: "anm anm asc mpd mcl msh hsc hnm hnm" "alg ainf asc net net net hsc hinf hlg"; }
+.L2 .bug-lg { background: none; color: #fff; font-size: 1.45em; }
+.L2 .bug-nm { padding: 0 0.5em; font-size: 1.1em; } .L2 .bug-t.h .bug-nm { justify-content: flex-end; }
+.L2 .bug-inf { display: flex; align-items: center; gap: 0.6em; padding-right: 0.5em; justify-content: flex-end; } .L2 .bug-t.h .bug-inf { flex-direction: row-reverse; justify-content: flex-end; padding: 0 0.5em; }
+.L2 .bug-sc { font-size: 2.6em; padding: 0 0.3em; }
+.L2 .bug-pd, .L2 .bug-cl, .L2 .bug-shc { margin-top: 0.3em; background: #0b0b0d; border-block: 0.12em solid #f3f3f3; }
+.L2 .bug-pd { padding-left: 0.6em; border-left: 0.12em solid #f3f3f3; border-radius: 1em 0 0 1em; } .L2 .bug-cl { padding: 0 0.35em; font-size: 1.25em; } .L2 .bug-shc { padding-right: 0.6em; border-right: 0.12em solid #f3f3f3; border-radius: 0 1em 1em 0; }
+.L2 .bug-net { font-style: italic; color: #fff; letter-spacing: 0.02em; }
+.L2 .bug-rc, .L2 .bug-cf { display: none; }
+.L2 .bug-t.a .bug-ps { grid-area: net; justify-self: end; margin-right: 0.3em; } .L2 .bug-t.h .bug-ps { grid-area: net; justify-self: start; margin-left: 0.3em; }
+.L2 .bug-ps::before { content: "P"; padding: 0.1em 0.25em; border-radius: 0.15em; background: #fff; color: #111; font: 900 0.75em/1 var(--font-body); }
+.L2 .bug-t.h .bug-ps { justify-self: end; margin: 0 0.3em 0 0; } .L2 .bug-t.a .bug-ps { justify-self: start; margin: 0 0 0 0.3em; }
+
+/* L3 CHC: one flat row, team after team, the clock at the end */
+.L3 { grid-template-columns: 2.1em 2.1em minmax(0, 1fr) auto auto 2.1em minmax(0, 1fr) auto auto auto auto auto; grid-template-rows: 1.7em 1.15em; border-radius: 0.15em; background: #0e0f13;
+ grid-template-areas: "net alg anm arc asc hlg hnm hrc hsc mpd mcl msh" "net alg ainf ainf asc hlg hinf hinf hsc mpd mcl msh"; }
+.L3 .bug-net { background: #fff; color: #111; margin: 0.25em; border-radius: 50%; font-size: 0.7em; }
+.L3 .bug-lg { font-size: 1.35em; }
+.L3 .bug-t > :is(.bug-nm, .bug-rc, .bug-sc), .L3 .bug-t .bug-inf { background: var(--tb); color: var(--ti); }
+.L3 .bug-nm { padding: 0.25em 0.35em 0; align-items: flex-end; font-size: 1.15em; }
+.L3 .bug-rc { padding: 0.25em 0.4em 0 0; align-items: flex-end; font-weight: 600; }
+.L3 .bug-sc { padding: 0 0.3em; font-size: 2.1em; }
+.L3 .bug-inf { display: flex; align-items: center; gap: 0.55em; padding: 0 0.35em; font-size: 0.75em; } .L3 .bug-tod i { width: 0.9em; height: 0.3em; }
+.L3 .bug-bn { color: inherit; }
+.L3 .bug-ps { grid-area: ainf !important; justify-self: end; margin-right: 0.4em; } .L3 .bug-t.h .bug-ps { grid-area: hinf !important; }
+.L3 .bug-ps::before { content: "Poss"; font: 700 0.75em/1 var(--font-body); text-transform: uppercase; color: var(--ti); }
+.L3 .bug-pd { padding: 0 0.45em; font-size: 1.05em; border-right: 1px solid #3a3b40; } .L3 .bug-cl { padding: 0 0.45em; } .L3 .bug-shc { margin: 0.3em; padding: 0 0.35em; border-radius: 0.15em; background: #26272c; font-size: 1em; }
+.L3 .bug-cf { display: none; }
+@media (max-width: 520px) { .L3 .bug-rc { display: none; } .L3 .bug-net { font-size: 0.6em; } }
+
+/* L4 VN: tall blocks, a light home side, fouls and timeouts along the bottom */
+.L4 { grid-template-columns: 2.7em minmax(0, 1fr) auto auto auto auto minmax(0, 1fr) 2.7em; grid-template-rows: 1.5em 1.3em 1.2em; border-radius: 0.35em; background: #17181c;
+ grid-template-areas: "alg anm asc net net hsc hnm hlg" "alg arc asc mcl mcl hsc hrc hlg" "ainf ainf ainf mpd msh hinf hinf hinf"; }
+.L4 .bug-t.a > :is(.bug-lg, .bug-nm, .bug-rc, .bug-sc), .L4 .bug-t.a .bug-inf { background: var(--tb); color: var(--ti); }
+.L4 .bug-t.h > :is(.bug-lg, .bug-nm, .bug-rc, .bug-sc), .L4 .bug-t.h .bug-inf { background: #f2f2f2; color: #1a1a1a; }
+.L4 .bug-t.h .bug-lg { color: var(--tb); } .L4 .bug-t.h .bug-sc { color: var(--tb); }
+.L4 .bug-lg { font-size: 2em; }
+.L4 .bug-nm { padding: 0.2em 0.4em 0; align-items: flex-end; justify-content: flex-end; font-size: 1.2em; } .L4 .bug-t.h .bug-nm { justify-content: flex-start; }
+.L4 .bug-rc { padding: 0 0.45em; justify-content: flex-end; font-size: 0.95em; } .L4 .bug-t.h .bug-rc { justify-content: flex-start; }
+.L4 .bug-sc { font-size: 2.4em; padding: 0 0.3em; border-left: 1px solid rgb(0 0 0 / 0.2); } .L4 .bug-t.h .bug-sc { border-left: 0; border-right: 1px solid rgb(0 0 0 / 0.15); }
+.L4 .bug-inf { display: flex; align-items: center; gap: 0.7em; padding: 0 0.6em; font-size: 0.85em; filter: brightness(0.86); } .L4 .bug-t.h .bug-inf { flex-direction: row-reverse; }
+.L4 .bug-fl { flex-direction: row-reverse; text-transform: none; font-weight: 600; } .L4 .bug-fl i::after { content: ""; }
+.L4 .bug-bn { color: inherit; }
+.L4 .bug-net, .L4 .bug-cl, .L4 .bug-pd, .L4 .bug-shc { background: #17181c; }
+.L4 .bug-net { color: #fff; } .L4 .bug-cl { padding: 0 0.4em; } .L4 .bug-pd { padding-left: 0.4em; } .L4 .bug-shc { padding-right: 0.4em; }
+.L4 .bug-cf { display: none; }
+.L4 .bug-ps { grid-area: ainf !important; justify-self: end; margin-right: 0.6em; } .L4 .bug-t.h .bug-ps { grid-area: hinf !important; justify-self: start; margin: 0 0 0 0.6em; }
+.L4 .bug-ps::before { content: "Poss"; font: 800 0.75em/1 var(--font-body); text-transform: uppercase; }
+.L4 .bug-t.a .bug-ps::before { color: var(--ti); } .L4 .bug-t.h .bug-ps::before { color: #1a1a1a; }
+
+/* L5 MCT: two rows, a black center box, the conference along the bottom */
+.L5 { background: #23252b !important; grid-template-columns: minmax(0, 1fr) auto auto auto auto minmax(0, 1fr); grid-template-rows: 1.4em 1.3em 1.05em 1.45em; border-radius: 0.2em; background: #101114;
+ grid-template-areas: "anm asc net net hsc hnm" "arc asc mcl mcl hsc hrc" "arc ato mpd msh hto hrc" "afl abn cf cf hbn hfl"; }
+.L5 .bug-t.a > :is(.bug-nm, .bug-rc, .bug-sc, .bug-tod) { background: var(--tb); color: var(--ti); }
+.L5 .bug-t.h > :is(.bug-nm, .bug-rc, .bug-sc, .bug-tod) { background: #ececec; color: #111; }
+.L5 .bug-lg { background: none; z-index: 0; font-size: 3.4em; opacity: 0.16; pointer-events: none; }
+.L5 .bug-t.a .bug-lg { grid-area: 1 / 1 / 4 / 2; justify-self: end; margin-right: 0.15em; color: var(--ti); } .L5 .bug-t.h .bug-lg { grid-area: 1 / 6 / 4 / 7; justify-self: start; margin-left: 0.15em; color: #111; }
+.L5 .bug-t > * { position: relative; }
+.L5 .bug-nm { padding: 0.25em 0.6em 0; align-items: flex-end; font-size: 1.25em; } .L5 .bug-t.h .bug-nm { justify-content: flex-end; }
+.L5 .bug-rc { align-items: flex-start; padding: 0.25em 0.75em 0; font-size: 1em; } .L5 .bug-t.h .bug-rc { justify-content: flex-end; }
+.L5 .bug-sc { padding: 0 0.3em; font-size: 2.6em; }
+.L5 .bug-tod { justify-content: center; } .L5 .bug-tod i { width: 0.9em; height: 0.18em; }
+.L5 .bug-net, .L5 .bug-cl, .L5 .bug-pd, .L5 .bug-shc { background: #050506; }
+.L5 .bug-net { color: #fff; font-size: 0.75em; padding-top: 0.2em; } .L5 .bug-cl { padding: 0 0.5em; font-size: 1.35em; } .L5 .bug-pd { justify-content: flex-start; padding-left: 0.5em; font-size: 0.8em; } .L5 .bug-shc { justify-content: flex-end; padding-right: 0.5em; font-size: 0.8em; }
+.L5 .bug-fl, .L5 .bug-bn, .L5 .bug-cf { background: #23252b; color: #eee; } .L5 .bug-fl { flex-direction: row-reverse; justify-content: flex-end; padding: 0 0.8em; } .L5 .bug-t.h .bug-fl { justify-content: flex-start; } .L5 .bug-fl i::after { content: ""; }
+.L5 .bug-bn { justify-content: center; padding: 0 0.5em; color: #fff; }
+.L5 .bug-cf { padding: 0 1.7em; } .L5 .bug-ps { grid-area: cf !important; justify-self: start; margin-left: 0.5em; } .L5 .bug-t.h .bug-ps { justify-self: end; margin: 0 0.5em 0 0; }
+.L5 .bug-ps::before { content: "P"; padding: 0.12em 0.3em; border-radius: 0.15em; background: #e23b3b; color: #fff; font: 900 0.75em/1 var(--font-body); }
+
+/* L6 BLN: split tier, scores up top, names along the bottom, a possession tab on the edge */
+.L6 { grid-template-columns: 0.8em minmax(2.6em, auto) minmax(0, 1fr) auto auto minmax(0, 1fr) minmax(2.6em, auto) 0.8em; grid-template-rows: 1.75em 1.15em 1.35em; border-radius: 0.35em; background: #1d1e22;
+ grid-template-areas: "aps alg asc mcl mcl hsc hlg hps" "aps alg asc mpd msh hsc hlg hps" "aps anm ainf net net hinf hnm hps"; }
+.L6 .bug-lg { font-size: 2.1em; }
+.L6 .bug-t.a .bug-sc { background: linear-gradient(180deg, color-mix(in oklab, var(--tb) 85%, #fff), var(--tb)); color: var(--ti); }
+.L6 .bug-t.h .bug-sc { background: linear-gradient(180deg, #fff, #e6e8ec); color: #15171b; } .L6 .bug-t.h .bug-lg { background: #f4f5f7; color: var(--tb); }
+.L6 .bug-sc { font-size: 2.4em; }
+.L6 .bug-cl, .L6 .bug-pd, .L6 .bug-shc { background: #fafafa; color: #15171b; }
+.L6 .bug-cl { padding: 0.15em 0.6em 0; font-size: 1.35em; } .L6 .bug-pd { padding-left: 0.5em; font-size: 0.85em; } .L6 .bug-shc { margin: 0.1em 0.45em 0.15em 0.2em; padding: 0 0.3em; border-radius: 0.15em; background: #2a2c31; color: #fff; }
+.L6 .bug-nm { padding: 0 0.4em; font-size: 1em; gap: 0.25em; }
+.L6 .bug-t.a .bug-rc { grid-area: anm; justify-self: end; } .L6 .bug-t.h .bug-rc { grid-area: hnm; justify-self: end; }
+.L6 .bug-rc { align-self: center; margin-right: 0.35em; padding: 0.05em 0.3em; border: 1px solid #6b6e76; border-radius: 0.2em; font-size: 0.7em; font-weight: 600; }
+.L6 .bug-nm { padding-right: 3.6em; }
+.L6 .bug-inf { display: grid; grid-template-areas: "t t" "f b"; justify-content: center; align-content: center; justify-items: center; column-gap: 0.4em; row-gap: 0.2em; font-size: 0.8em; } .L6 .bug-inf > .bug-tod { grid-area: t !important; } .L6 .bug-inf > .bug-fl { grid-area: f !important; } .L6 .bug-inf > .bug-bn { grid-area: b !important; } .L6 .bug-tod i { width: 0.9em; }
+.L6 .bug-net { color: #c9ccd2; font-style: italic; } .L6 .bug-cf { display: none; }
+.L6 .bug-ps { background: var(--n2); } .L6 .bug-ps::before { content: "Poss"; writing-mode: vertical-rl; font: 800 0.55em/1 var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; color: #fff; }
+
+/* L7 TOT: white panels, giant condensed scores, a dark sub-bar */
+.L7 { grid-template-columns: 2.5em minmax(0, 1fr) auto auto auto auto minmax(0, 1fr) 2.5em; grid-template-rows: 1.85em 1.4em; border-radius: 0.35em; background: #101012;
+ grid-template-areas: "alg anm asc net net hsc hnm hlg" "alg ainf asc mpd mcl hsc hinf hlg"; }
+.L7 .bug-t.a .bug-lg { background: #1e1e21; color: var(--tb2); } .L7 .bug-t.h .bug-lg { background: var(--tb); color: var(--ti); }
+.L7 .bug-lg { font-size: 1.7em; }
+.L7 .bug-t > :is(.bug-nm, .bug-sc) { background: #fafafa; color: #111; }
+.L7 .bug-nm { padding: 0.3em 0.45em 0; align-items: flex-start; font: 800 1.25em/1 "Arial Narrow", "Roboto Condensed", var(--font-body); font-stretch: condensed; } .L7 .bug-t.h .bug-nm { justify-content: flex-end; }
+.L7 .bug-sc { padding: 0 0.15em; font: 800 3.1em/1 "Arial Narrow", "Roboto Condensed", var(--font-body); font-stretch: condensed; letter-spacing: -0.03em; }
+.L7 .bug-t.a .bug-inf, .L7 .bug-t.a .bug-rc { background: #1e1e21; color: #fff; } .L7 .bug-t.h .bug-inf, .L7 .bug-t.h .bug-rc { background: var(--tb); color: var(--ti); }
+.L7 .bug-inf { display: flex; align-items: center; justify-content: flex-end; gap: 0.5em; padding: 0 0.45em 0 3.4em; margin: 0 0.35em 0.3em; font-size: 0.8em; border-radius: 0.1em; } .L7 .bug-t.h .bug-inf { padding: 0 3.4em 0 0.45em; } .L7 .bug-t.h .bug-inf { flex-direction: row-reverse; justify-content: flex-end; }
+.L7 .bug-t.a .bug-rc { grid-area: ainf; justify-self: start; margin: 0 0 0.3em 0.75em; } .L7 .bug-t.h .bug-rc { grid-area: hinf; justify-self: end; margin: 0 0.75em 0.3em 0; }
+.L7 .bug-rc { background: none !important; font-size: 0.8em; z-index: 1; }
+.L7 .bug-bn { color: inherit; padding: 0 0.25em; border: 1px solid currentColor; border-radius: 0.15em; }
+.L7 .bug-net { color: var(--n2); font-size: 1.15em; font-style: italic; letter-spacing: -0.02em; }
+.L7 .bug-pd { padding-left: 0.5em; } .L7 .bug-cl { padding: 0 0.5em 0 0.3em; font-size: 1.3em; } .L7 .bug-shc, .L7 .bug-cf { display: none; }
+.L7 .bug-ps { grid-area: anm !important; justify-self: end; align-self: start; margin: 0.35em 0.35em 0 0; } .L7 .bug-t.h .bug-ps { grid-area: hnm !important; justify-self: start; margin: 0.35em 0 0 0.35em; }
+.L7 .bug-ps::before { content: ""; border-block: 0.4em solid transparent; } .L7 .bug-t.a .bug-ps::before { border-right: 0.55em solid #d32f2f; } .L7 .bug-t.h .bug-ps::before { border-left: 0.55em solid #d32f2f; }
+
+/* hide what a layout doesn't use, so nothing lands in a stray grid cell */
+.L0 .bug-tod, .L1 .bug-tox, .L2 .bug-tox, .L3 .bug-tox, .L4 .bug-tox, .L5 .bug-tox, .L6 .bug-tox, .L7 .bug-tox { display: none; }
+.L5 .bug-inf { display: contents; }
+
+/* possession inside the fouls row, for the layouts that keep it there */
+.bug-psi { display: none; }
+.L1 .bug-psi, .L3 .bug-psi, .L4 .bug-psi { display: inline-flex; padding: 0.1em 0.3em; border-radius: 0.2em; font-weight: 800; text-transform: uppercase; }
+.L1 .bug-psi { background: #fff; color: #111; } .L3 .bug-psi { border: 1px solid currentColor; } .L4 .bug-psi { margin-left: auto; } .L4 .bug-t.h .bug-psi { margin: 0 auto 0 0; }
+.L1 .bug-ps, .L3 .bug-ps, .L4 .bug-ps { display: none; }
+/* short labels on phones */
+.bug .ls { display: none; } .bug .lf, .bug .ls { font-style: normal; }
+@media (max-width: 520px) {
+ .bug .lf { display: none; } .bug .ls { display: inline; }
+ .L0 .bug-nm { font-size: 1.3em; padding: 0 0.35em; } .L0 .bug-inf { gap: 0.8em; }
+ .L2 .bug-tod, .L3 .bug-tod, .L7 .bug-tod { display: none; }
+ .L1 .bug-nm { font-size: 1.05em; }
+}
+.bug-inf > * { flex: none; }
+@media (max-width: 520px) {
+ .bug-inf:has(.bug-bn) .bug-fl { display: none; }
+ .L1 .bug-psi, .L3 .bug-psi { width: 0.6em; height: 0.6em; padding: 0; border: 0; border-radius: 50%; background: var(--ti); font-size: 0; }
+ .L7 .bug-inf { padding-left: 2.9em; } .L7 .bug-t.h .bug-inf { padding: 0 2.9em 0 0.45em; }
+}
+.bug-tox { gap: 0.3em; }
+.L6 { grid-template-rows: 1.75em 1.15em 1.6em; }
+.bug-sub { flex-wrap: wrap; row-gap: 4px; } .bug-sub > * { white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -6350,7 +6532,7 @@ async function slotPlay(i) {
 /* ============ Immersion: the broadcast, live milestones, the record book, Senior Night, the season montage ============ */
 
 // ---------- the broadcast booth (invented networks and announcers) ----------
-const NETS = ["NSN", "Courtside Network", "Hardwood Sports", "College Hoops Channel", "Varsity Network", "Midcourt TV"];
+const NETS = ["NSN", "Courtside Network", "Hardwood Sports", "College Hoops Channel", "Varsity Network", "Midcourt TV", "Baseline Network", "Tip-Off TV"];
 function crewFor(g) {
  const ni = netOf(g), r = mulberry32(ni * 977 + 13);
  const nm = () => `${FN[Math.floor(r() * FN.length)]} ${LN[Math.floor(r() * LN.length)]}`;
@@ -6525,7 +6707,7 @@ function montageMount() {
 }
 
 // ---------- TV scorebugs: each network has its own look ----------
-const NET_ST = [["NSN", "#0b1f4a", "#e23b3b"], ["CN", "#0f4d33", "#8fdc6f"], ["HWS", "#151515", "#f47a20"], ["CHC", "#3d1a6e", "#f6c945"], ["VN", "#5a1222", "#e0b04a"], ["MCT", "#0d5560", "#7fe3e0"]];
+const NET_ST = [["NSN", "#0b1f4a", "#e23b3b"], ["CN", "#0f4d33", "#8fdc6f"], ["HWS", "#151515", "#f47a20"], ["CHC", "#3d1a6e", "#f6c945"], ["VN", "#5a1222", "#e0b04a"], ["MCT", "#0d5560", "#7fe3e0"], ["BLN", "#1d1e22", "#2f9bff"], ["TOT", "#111111", "#ff5a1f"]];
 function netIdx(g) { return Math.max(0, NETS.indexOf(crewFor(g).net)); }
 function inkOn(c) { return lumOf(c) > 0.4 ? "#111111" : "#ffffff"; }
 function teamFoulsHalf(gs, i) { const B = gs.bc || {}; return sum(Array.from(gs.s[i].pf)) - ((B.pf0 || [0, 0])[i] || 0); }
@@ -6536,15 +6718,40 @@ function runNow(gs) {
   for (let j = ph.length - 1; j >= 0 && ph[j][0] >= gs.elapsed - 270; j--) { const a = cur[si] - ph[j][si + 1], b = cur[o] - ph[j][o + 1]; if (a >= 10 && b <= 4 && a - b >= 8 && (!best || a - b > best.a - best.b)) best = {si, a, b}; } }
  return best;
 }
+// ---------- the scorebug: every network draws its own ----------
+// 0 NSN: big two-tier bar. 1 CN: pill. 2 HWS: dark bar with team glow. 3 CHC: flat row, clock at the end.
+// 4 VN: tall blocks. 5 MCT: two rows with a center box. 6 BLN: split tier with a possession tab. 7 TOT: white panels.
+function bugMark(n) { // a block-letter mark for the team (not a real logo)
+ const w = n.replace(/[.'’()]/g, "").split(/[\s&-]+/).filter(x => x && !/^(of|the|at|and)$/i.test(x));
+ if (w.length === 1 && /^[A-Z]{2,4}$/.test(w[0])) return w[0];
+ const ws = w.filter((x, k) => k === 0 || !/^[A-Z]{2}$/.test(x)); // "Miami FL" -> M
+ return (ws.length === 1 ? ws[0][0] : ws.slice(0, 2).map(x => x[0]).join("")).toUpperCase();
+}
+function bugName(n) { let s = n.toUpperCase(); if (s.length > 12) s = s.replace(/\bSTATE\b/, "ST.").replace(/\bNORTH\b/, "N.").replace(/\bSOUTH\b/, "S.").replace(/\bEASTERN\b/, "E.").replace(/\bWESTERN\b/, "W.").replace(/\bCENTRAL\b/, "C."); return s; }
+function shotClk(gs) { if (gs.done || (gs.per >= 2 && gs.clock < 30)) return ""; return String(30 - (Math.floor((gs.poss || 0) * 37 + gs.elapsed) % 23)); } // shot clock off when it can't matter
+function bugEvent(g) { if (!g) return ""; const c = T(g.h).conf; if (g.k === "ncaa") return "NCAA Tournament"; if (g.k === "ct") return confName(c, G.year) + " Tourney"; if (g.k === "conf") return confName(c, G.year); if (isSide(g)) return "Postseason"; return "Non-conference"; }
 function scorebug(gs, g, ui, o) {
- const ni = netIdx(g), N = NET_ST[ni], me = gs.s[ui].team, op = gs.s[1 - ui].team, run = runNow(gs);
- const side = (t, si, sc, from) => { const c = teamCol(t.n), bg = hexOf(c[0]), ink = inkOn(bg), seed = g && g.k === "ncaa" && G.ncaa ? G.ncaa.seed[t.id] || 0 : 0, rk = seed || pollRank(t.id), tf = teamFoulsHalf(gs, 1 - si), onRun = run && run.si === si;
+ const ni = netIdx(g), N = NET_ST[ni], run = runNow(gs), seedOn = g && g.k === "ncaa" && G.ncaa;
+ const col = si => hexOf(teamCol(gs.s[si].team.n)[0]);
+ const side = (si, cls) => {
+  const t = gs.s[si].team, c = teamCol(t.n), bg = hexOf(c[0]), b2 = hexOf(c[1] || c[0]), ink = inkOn(bg), seed = seedOn ? G.ncaa.seed[t.id] || 0 : 0, rk = seed || pollRank(t.id);
+  const sc = gs.pts[si], from = o.pp[si], tf = teamFoulsHalf(gs, si), opf = teamFoulsHalf(gs, 1 - si), bon = !gs.done && opf >= 7, onRun = run && run.si === si;
+  const toL = si === ui ? (o.to === undefined ? 4 : o.to) : (o.oto === undefined ? 4 : o.oto);
   const steps = from < sc ? [...new Set((gs.ph || []).map(x => x[si + 1]).filter(v => v > from && v <= sc))] : []; if (from < sc && steps[steps.length - 1] !== sc) steps.push(sc);
-  return `<div class="bug-t" style="--tb:${bg};--ti:${ink}"><span class="bug-ab">${rk ? `<small${seed ? ' class="sd" title="Seed"' : ""}>${rk}</small>` : ""}${esc(abbr(t.n))}</span><b class="bug-sc" data-tick="${sc}" data-from="${from}" data-dur="${o.dur}"${steps.length > 1 ? ` data-steps="${steps.join(",")}"` : ""}>${sc}</b>${onRun ? `<span class="bug-run${o.runNew ? " late" : ""}" style="--rd:${o.runNew ? o.dur || 0 : 0}ms" title="Scoring run">${run.a}-${run.b} run</span>` : tf >= 7 && !gs.done ? `<span class="bug-bonus" title="Opponent has ${tf} team fouls">${tf >= 10 ? "Double bonus" : "Bonus"}</span>` : ""}</div>`; };
- const per = gs.done ? "Final" : gs.per <= 2 ? (gs.per === 1 ? "1st" : "2nd") : "OT", clk = gs.done ? (gs.ot ? (gs.ot > 1 ? gs.ot + "OT" : "OT") : "") : clockTxt(gs);
- const to = o.to === undefined ? 4 : o.to;
- return `<div class="bug net${ni}" style="--n1:${N[1]};--n2:${N[2]}" role="group" aria-label="Score: ${esc(me.n)} ${gs.pts[ui]}, ${esc(op.n)} ${gs.pts[1 - ui]}, ${per} ${clk}"><span class="bug-net">${N[0]}</span>${side(me, ui, gs.pts[ui], o.pp[ui])}${side(op, 1 - ui, gs.pts[1 - ui], o.pp[1 - ui])}<span class="bug-clk"><b>${per}</b>${clk ? `<span>${clk}</span>` : ""}</span></div>
-  <div class="bug-sub"><span class="bug-to" title="${to} timeouts left">${[0, 1, 2, 3].map(i => `<i class="${i < to ? "on" : ""}"></i>`).join("")}<small>TO</small></span>${o.wp !== undefined ? `<span class="bug-wp"><b>${pctO(o.wp)}</b> win chance</span>` : ""}${g && g.ln ? `<span class="bug-ln" title="Closing line">${spreadTxt(g, g.ln, true)} · O/U ${g.ln.o}</span>` : ""}${gs.crew ? crowdMeter(gs, g, ui) : ""}</div>`;
+  return `<div class="bug-t ${cls}" style="--tb:${bg};--tb2:${b2};--ti:${ink}"><span class="bug-lg" aria-hidden="true">${esc(bugMark(t.n))}</span>`
+   + `<span class="bug-nm">${rk ? `<small${seed ? ' class="sd" title="Seed"' : ""}>${rk}</small>` : ""}<span class="nf">${esc(bugName(t.n))}</span><span class="na">${esc(abbr(t.n))}</span></span>`
+   + `<span class="bug-rc">${recStr(t)}</span>`
+   + `<b class="bug-sc" data-tick="${sc}" data-from="${from}" data-dur="${o.dur}"${steps.length > 1 ? ` data-steps="${steps.join(",")}"` : ""}>${sc}</b>`
+   + `<span class="bug-inf"><span class="bug-tod" title="${toL} timeouts left">${[0, 1, 2, 3].map(i => `<i class="${i < toL ? "on" : ""}"></i>`).join("")}</span><span class="bug-tox"><i class="lf">Timeouts:</i><i class="ls">TO</i> ${toL}</span><span class="bug-fl"><i>Fouls</i><b>${tf}</b></span>${bon ? `<span class="bug-bn" title="${opf} opponent fouls">${opf >= 10 ? "Dbl bonus" : "Bonus"}</span>` : ""}${!gs.done && gs.ball === si ? '<span class="bug-psi">Poss</span>' : ""}</span>`
+   + `${!gs.done && gs.ball === si ? '<span class="bug-ps" title="Possession"></span>' : ""}</div>`;
+ };
+ const ot = gs.per - 2, pd = gs.done ? (gs.ot ? `Final/${gs.ot > 1 ? gs.ot : ""}OT` : "Final") : gs.per === 1 ? "1st" : gs.per === 2 ? "2nd" : (ot > 1 ? ot : "") + "OT";
+ const clk = gs.done ? "" : clockTxt(gs), sh = shotClk(gs), me = gs.s[ui].team, op = gs.s[1 - ui].team;
+ return `<div class="bug net${ni} L${ni}" style="--n1:${N[1]};--n2:${N[2]};--ta:${col(1)};--th:${col(0)}" role="group" aria-label="Score: ${esc(me.n)} ${gs.pts[ui]}, ${esc(op.n)} ${gs.pts[1 - ui]}, ${pd} ${clk}">`
+  + `<span class="bug-net">${N[0]}</span>${side(1, "a")}${side(0, "h")}`
+  + `<span class="bug-clk"><b class="bug-pd">${pd}${!gs.done && gs.per <= 2 ? '<span class="hf"> half</span>' : ""}</b><span class="bug-cl">${clk}</span><span class="bug-shc${sh ? "" : " off"}">${sh}</span></span>`
+  + `<span class="bug-cf">${esc(bugEvent(g))}</span></div>`
+  + `<div class="bug-sub"><span class="bug-to" title="${o.to === undefined ? 4 : o.to} timeouts left">${[0, 1, 2, 3].map(i => `<i class="${i < (o.to === undefined ? 4 : o.to) ? "on" : ""}"></i>`).join("")}<small>TO</small></span>${run ? (() => { const rt = gs.s[run.si].team, rb = hexOf(teamCol(rt.n)[0]); return `<span class="bug-run${o.runNew ? " late" : ""}" style="--rd:${o.runNew ? o.dur || 0 : 0}ms;--tb:${rb};--ti:${inkOn(rb)}" title="Scoring run">${esc(abbr(rt.n))} ${run.a}-${run.b} run</span>`; })() : ""}${o.wp !== undefined ? `<span class="bug-wp"><b>${pctO(o.wp)}</b> win chance</span>` : ""}${g && g.ln ? `<span class="bug-ln" title="Closing line">${spreadTxt(g, g.ln, true)} · O/U ${g.ln.o}</span>` : ""}${gs.crew ? crowdMeter(gs, g, ui) : ""}</div>`;
 }
 // ---------- player of the game ----------
 function gmSc(r) { return r[3] + 0.4 * r[4] - 0.7 * r[5] - 0.4 * (r[9] - r[8]) + 0.7 * r[10] + 0.3 * r[11] + r[13] + 0.7 * r[12] + 0.7 * r[14] - 0.4 * r[16] - r[15]; }
@@ -7418,17 +7625,17 @@ function defR(p) { return odRt(p, OD_D); }
 function odLine(p) { return `<small class="od" title="Offense / defense">O ${offR(p)} · D ${defR(p)}</small>`; }
 
 // ---------- TV networks: conferences have their own deals, big games go national ----------
-const CONF_NET = {SEC: [0, 2, 3], B10: [4, 3, 0], B12: [2, 5, 0], ACC: [3, 0, 2], BE: [5, 1, 0], P12: [2, 1], Amer: [1, 5], MWC: [5, 1], WCC: [1, 2], A10: [3, 1]}; // each league's TV partners
-function confNet(code, hh) { const L = CONF_NET[code]; if (L) return L[(hh || 0) % L.length]; let h = 0; for (const ch of String(code)) h = (h * 31 + ch.charCodeAt(0)) % 997; return 1 + h % 5; }
+const CONF_NET = {SEC: [0, 2, 3], B10: [4, 6, 0, 3], B12: [2, 5, 7], ACC: [3, 0, 2, 6], BE: [5, 7, 0], P12: [2, 1, 6], Amer: [1, 7], MWC: [5, 6], WCC: [6, 1], A10: [3, 7]}; // each league's TV partners
+function confNet(code, hh) { const L = CONF_NET[code]; if (L) return L[(hh || 0) % L.length]; let h = 0; for (const ch of String(code)) h = (h * 31 + ch.charCodeAt(0)) % 997; return 1 + h % 7; }
 function netOf(g) {
  const hh = (g.h * 7 + Math.max(0, g.a) * 3 + (g.id || 0)) % 997;
- if (g.k === "ncaa") return g.r >= 154 ? 0 : [0, 3, 2, 0, 5, 4][hh % 6];
- if (isSide(g)) return [2, 5, 1][hh % 3];
+ if (g.k === "ncaa") return g.r >= 154 ? 0 : [0, 3, 2, 0, 5, 4, 6][hh % 7];
+ if (isSide(g)) return [2, 5, 1, 7][hh % 4];
  const h = T(g.h), a = g.a >= 0 ? T(g.a) : h, rk = (pollRank(g.h) ? 1 : 0) + (g.a >= 0 && pollRank(g.a) ? 1 : 0);
  if (g.k === "ct") return confNet(h.conf, 0);
- if (g.rv || rk === 2) return [0, 2, 0, 3][hh % 4]; // marquee games go national
+ if (g.rv || rk === 2) return [0, 2, 0, 3, 6][hh % 5]; // marquee games go national
  if (h.conf === a.conf) return confNet(h.conf, hh);
- return rk ? [0, 2, 3, 1][hh % 4] : 1 + hh % 5;
+ return rk ? [0, 2, 3, 1, 6, 7][hh % 6] : 1 + hh % 7;
 }
 
 // ---------- coach points: only nag when there's something to buy ----------
@@ -7634,6 +7841,8 @@ const PQ = {
  fan: {good: ["I've had season tickets for twenty years. This is the most fun I've had.", "My kids know every player's name now. That says it all.", "The building is shaking again. I missed that."], bad: ["I'll be here regardless, but I'd like to see more fight.", "We've been patient. Patience runs out.", "Somebody has to make a shot eventually, right?"], mixed: ["Some nights I love this team. Some nights I want my money back.", "I'm cautiously optimistic, which around here counts as giddy."]},
 };
 const PFILL = (s, F) => String(s).replace(/\{Cl\}/g, F.Cl).replace(/\{C\}/g, F.C).replace(/\{S\}/g, F.S).replace(/\{conf\}/g, F.conf);
+// newspaper punctuation: "We won." he said  ->  "We won," he said
+function pFix(s) { return String(s).replace(/\.(["”])(\s+)(?=(?:he|she|one|another|the|said|added|[A-Z][\w'.&;-]*(?:\s[A-Z][\w'.&;-]*)?\s(?:said|added)\b))/g, ',$1$2'); }
 function pOrd(n) { const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
 function pNum(n) { return ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][n] || String(n); }
 function pfF(occ, ev) {
@@ -7791,7 +8000,7 @@ function paperIssue(occ, ev, key) {
  let x; try { x = fm.f(F); } catch (e) { noteSimError && noteSimError(e); x = PFMT[0].f(F); }
  const img = typeof x.img === "function" ? x.img(F) : x.img === "star" ? F.star : x.img === "coach" ? "coach" : x.img;
  PP.n++; PP.used[fm.k] = PP.n; PP.got[key] = 1;
- const art = {id: PP.n, y: G.year, wk: G.wk, ph: G.phase, occ, k: fm.k, h: x.h, d: x.d, w: fm.w, b: x.b.filter(Boolean), q: x.q || null, img: img && img.id !== undefined ? img.id : img === "coach" ? "coach" : null, tid: G.me.tid};
+ const art = {id: PP.n, y: G.year, wk: G.wk, ph: G.phase, occ, k: fm.k, h: x.h, d: x.d, w: fm.w, b: x.b.filter(Boolean).map(pFix), q: x.q || null, img: img && img.id !== undefined ? img.id : img === "coach" ? "coach" : null, tid: G.me.tid};
  PP.a.push(art); if (PP.a.length > 80) PP.a.splice(0, PP.a.length - 80);
  PP.unread = art.id;
  addNews(`The Sportsman: "${String(art.h).replace(/<[^>]+>/g, "").replace(/&#39;/g, "'").replace(/&amp;/g, "&")}"`, "paper");
@@ -9611,7 +9820,7 @@ function mGame() {
  const head = gs.done ? `${sheetHead(matchHead(g, me.id, esc(op.n)), g.k === "ncaa" ? NCAA_ROUNDS[g.r - 150] : "")}
   <div class="band sb sbduo" style="--c1:${cMe};--c2:${cOp}">${nightCanvas(100 + (g.id % 97), 0.64)}<div class="sb-row"><div class="sb-team"><span class="nm">${esc(me.n)}</span><span class="rec">${recStr(me)}</span></div><div class="sb-mid"><span class="clock">${clock}</span></div><div class="sb-team r"><span class="nm">${esc(op.n)}</span><span class="rec">${recStr(op)}</span></div></div>
   <div class="sb-row"><div class="sb-score" aria-label="${esc(me.n)} ${my}">${my}</div><div class="sb-mid"></div><div class="sb-score r" aria-label="${esc(op.n)} ${their}">${their}</div></div>${wpc ? `<div class="wpbox">${wpc}<div class="wpk"><span>Win chance, ${esc(abbr(me.n))}</span><span>Half</span><span>Final</span></div></div>` : `<div class="wpline" role="img" aria-label="Win chance"><i style="width:${(my > their ? 1 : 0) * 100}%"></i></div>`}</div>`
-  : `<div class="sheet-h sbh bugh" style="--c1:${cMe};--c2:${cOp}">${scorebug(gs, g, ui, {pp, dur: tdur, to: U.to, wp, runNew})}
+  : `<div class="sheet-h sbh bugh" style="--c1:${cMe};--c2:${cOp}">${scorebug(gs, g, ui, {pp, dur: tdur, to: U.to, oto: U.oto, wp, runNew})}
    ${wpc || `<div class="wpline" role="img" aria-label="Win chance ${pctO(wp)}"><i style="width:${wp * 100}%"></i></div>`}</div>`;
  const crowd = bigHome(g) ? themeCols(me, themeOf(g)) : null, span = U.tickMs ? (LIVE_SPD[liveSpd()] || [60])[0] : 0;
  const potg = gs.done && G.sched[U.gid] && G.sched[U.gid].box ? potgCard(G.sched[U.gid]) : "";
@@ -9644,7 +9853,7 @@ function liveNext() {
   const r = runGame(gs, U.auto ? "end" : "moment");
   if (r === "tick") { liveTick(spd[1]); return; }
   if (r === "half") { U.cpuMsg = cpuAdjust(gs, 1 - ui, "half"); U.dec = "half"; U.opts = halfOptions(gs, ui); break; }
-  if (r === "late") { if (!U.cpuLate && gs.clock <= 245) { U.cpuLate = 1; U.cpuMsg = cpuAdjust(gs, 1 - ui, "late"); } if (lateClose(gs, ui)) { U.dec = "late"; U.opts = lateOptions2(gs, ui); break; } if (spd) { liveTick(spd[1]); return; } continue; } // not close: keep watching to the end
+  if (r === "late") { if (!U.cpuLate && gs.clock <= 245) { U.cpuLate = 1; U.cpuMsg = cpuAdjust(gs, 1 - ui, "late"); U.oto = Math.max(0, (U.oto === undefined ? 4 : U.oto) - 1); } if (lateClose(gs, ui)) { U.dec = "late"; U.opts = lateOptions2(gs, ui); break; } if (spd) { liveTick(spd[1]); return; } continue; } // not close: keep watching to the end
   if (r === "run") { U.dec = "run"; U.cpuMsg = ""; U.opts = runOptions(gs, ui); break; }
   if (r === "foul") { U.dec = "foul"; U.cpuMsg = ""; U.opts = foulOptions(gs, ui); break; }
   if (r === "u12") { U.dec = "u12"; U.cpuMsg = ""; U.opts = u12Options(gs, ui); break; }
@@ -9662,7 +9871,10 @@ function liveSeen(U) { U.seenEl = U.gs.elapsed; U.seenWp = (U.gs.wpH || []).leng
 function liveTick(ms) {
  const U = UI.game, gs = U.gs; U.tv = gs.tvAt && gs.tvAt.k !== U.tvSeen ? gs.tvAt : null; if (U.tv) { U.tvSeen = gs.tvAt.k; ms += 1400; }
  U.mil = gs.milFlash && gs.milFlash.at > (U.milSeen || -1) ? gs.milFlash : null; if (U.mil) { U.milSeen = gs.milFlash.at; ms += 900; }
- U.wp = liveWp(gs, U.ui); U.tickMs = ms; renderModal(); liveSeen(U);
+ U.wp = liveWp(gs, U.ui); U.tickMs = ms;
+ { const rn = runNow(gs), oto = U.oto === undefined ? 4 : U.oto, k = Math.floor(gs.elapsed / 300); // the other bench stops your runs
+   if (rn && rn.si === U.ui && rn.a - rn.b >= 9 && oto > 1 && U.otoK !== k && !gs.done) { U.oto = oto - 1; U.otoK = k; if (gs.log) gs.log.push({t: gs.per + ":" + Math.ceil(gs.clock), s: gs.pts[0] + "-" + gs.pts[1], x: `Timeout, ${gs.s[1 - U.ui].team.n}.`}); } }
+ renderModal(); liveSeen(U);
  U.timer = setTimeout(() => { U.timer = 0; if (UI.game !== U || !UI.modal || UI.modal.k !== "game" || U.gs.done || U.dec || U.pause) return; try { liveNext(); } catch (e) { noteSimError(e); gameQuick(); } }, ms);
 }
 function liveSpeed(k) {
