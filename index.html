@@ -1254,7 +1254,10 @@ html[data-anim="off"] .mt-bar i.now::after { animation: none; transform: scaleX(
 .pfx-ct { width: 100%; height: auto; border-radius: var(--radius-part); }
 .pfx-ct .ct-lines { stroke: oklch(98% 0.01 80 / 0.92); stroke-width: 2; }
 .pfx-ball { fill: oklch(68% 0.19 48); stroke: oklch(35% 0.08 40); stroke-width: 1.5; }
-.pfx-ball.swish { transition: cy 300ms ease-in; } .pfx-ball.brick { transition: cx 380ms ease-out, cy 380ms ease-in; }
+.pfx-ball.swish { transform-box: fill-box; transform-origin: center; animation: pfxswish 520ms ease-in forwards; }
+@keyframes pfxswish { 0% { transform: scale(1); } 55% { transform: scale(0.72); opacity: 1; } 100% { transform: scale(0.45); opacity: 0.15; } }
+.pfx-ct .rim.hit { animation: rimhit 520ms ease-out; }
+@keyframes rimhit { 30% { stroke: #fff; stroke-width: 3.5; } } .pfx-ball.brick { transition: cx 380ms ease-out, cy 380ms ease-in; }
 .pfx-r { margin: 0; min-height: 2.6em; font-size: var(--text-md); } .pfx-r b { font: 600 var(--text-lg)/1.2 var(--font-display); margin-right: 4px; }
 .pfx-conf { z-index: 2; }
 .tbl.cls td, .tbl.cls th { white-space: nowrap; } .tbl.cls tr.me td { background: color-mix(in oklab, var(--my1, var(--color-accent)) 12%, transparent); font-weight: 600; } .tbl.cls tr.sep td { height: 6px; padding: 0; }
@@ -1412,6 +1415,35 @@ sup.rks { margin-left: 2px; font-size: 0.68em; font-weight: 500; color: var(--co
 .line .kpi b { font-size: var(--text-lg); }
 .ats-r { display: block; font-size: var(--text-xs); font-weight: 400; opacity: 0.85; }
 .card.tiec { padding-left: var(--space-sm); }
+
+/* ===================== v30: The Sportsman, coordinator's report ===================== */
+.spm { cursor: pointer; border-top: 4px double var(--color-ink); background: oklch(97% 0.012 85); }
+.spm-mast { font: 900 1.05rem/1 "Old English Text MT", "UnifrakturMaguntia", Georgia, serif; letter-spacing: 0.02em; text-transform: none; margin-bottom: 4px; }
+.spm-h { margin: 0 0 2px; font: 700 1.2rem/1.2 Georgia, "Times New Roman", serif; }
+.sp { font-family: Georgia, "Times New Roman", serif; color: oklch(18% 0.01 80); background: oklch(97.5% 0.012 85); margin: calc(var(--space-md) * -1); padding: var(--space-md); min-height: 100%; }
+.sp-mast { text-align: center; border-bottom: 3px double oklch(25% 0.01 80); padding-bottom: 6px; margin-bottom: var(--space-sm); }
+.sp-top { display: flex; justify-content: space-between; font: 600 0.68rem/1 var(--font-body); text-transform: uppercase; letter-spacing: 0.1em; color: oklch(40% 0.01 80); border-bottom: 1px solid oklch(75% 0.01 80); padding-bottom: 4px; }
+.sp-name { margin: 6px 0 2px; font: 900 clamp(2rem, 10vw, 3.1rem)/1 "Old English Text MT", "UnifrakturMaguntia", Georgia, serif; letter-spacing: 0.01em; color: oklch(15% 0.01 80); }
+.sp-date { font: italic 400 0.8rem Georgia, serif; color: oklch(40% 0.01 80); }
+.sp-h { margin: var(--space-xs) 0 4px; font: 700 clamp(1.45rem, 6.5vw, 2.1rem)/1.12 Georgia, "Times New Roman", serif; color: inherit; }
+.sp-d { margin: 0 0 6px; font: italic 400 1rem/1.35 Georgia, serif; color: oklch(35% 0.01 80); }
+.sp-by { margin: 0 0 var(--space-sm); font: 600 0.72rem var(--font-body); text-transform: uppercase; letter-spacing: 0.08em; color: oklch(40% 0.01 80); }
+.sp-fig { float: right; margin: 0 0 8px 12px; width: 124px; text-align: center; }
+.sp-fig > *:first-child { border-radius: 4px; overflow: hidden; display: block; margin: 0 auto; filter: grayscale(1) contrast(1.05); }
+.sp-fig figcaption { font: italic 0.68rem/1.25 Georgia, serif; color: oklch(40% 0.01 80); margin-top: 3px; }
+.sp-body p { margin: 0 0 0.75em; font-size: 0.98rem; line-height: 1.55; text-align: left; hyphens: auto; }
+.sp-body p.sp-first::first-letter { float: left; font: 700 3.1em/0.85 Georgia, serif; padding: 4px 6px 0 0; }
+@media (min-width: 680px) { .sp-body { columns: 2; column-gap: 26px; column-rule: 1px solid oklch(82% 0.01 80); } .sp-fig { width: 150px; } }
+.sp-q { break-inside: avoid; margin: 0.6em 0 0.9em; padding: 8px 0; border-block: 2px solid oklch(25% 0.01 80); font: italic 700 1.1rem/1.3 Georgia, serif; text-align: center; }
+.sp-q cite { display: block; margin-top: 4px; font: normal 600 0.68rem var(--font-body); text-transform: uppercase; letter-spacing: 0.08em; color: oklch(40% 0.01 80); }
+.sp-more { clear: both; display: grid; gap: 4px; margin-top: var(--space-md); padding-top: var(--space-xs); border-top: 1px solid oklch(75% 0.01 80); font-size: 0.85rem; }
+.sp-more .link { text-align: left; font: 400 0.9rem/1.3 Georgia, serif; color: inherit; text-decoration: underline; background: none; border: 0; padding: 0; }
+.sp-nav { margin-top: var(--space-md); justify-content: flex-end; font-family: var(--font-body); }
+.sp-li b { font: 700 0.98rem/1.25 Georgia, serif; }
+.coord .coord-s { margin-top: var(--space-xs); }
+.coord ul { margin: 4px 0 0; padding-left: 1.1em; }
+.coord .coord-c { font-style: italic; margin-top: var(--space-xs); }
+.pill.cpick { background: color-mix(in oklab, var(--color-win) 14%, var(--color-paper)); border: 1px solid color-mix(in oklab, var(--color-win) 45%, transparent); color: var(--color-ink); }
 </style>
 </head>
 <body>
@@ -2621,7 +2653,7 @@ function ctDayGames() { // games to play today (pairs in each bracket's current 
 function ctAdvance(code, winners) { // winners map pair index -> team
  const b = G.ct.c[code]; const nx = [];
  for (let i = 0; i < b.cur.length; i += 2) { const x = b.cur[i], y = b.cur[i + 1]; nx.push(x >= 0 && y >= 0 ? winners[i] : (x >= 0 ? x : y)); }
- b.cur = nx; if (!b.hist) b.hist = []; b.hist.push(nx.slice()); if (nx.length === 1) { b.champ = nx[0]; if (isMe(b.champ)) { addNews(`${T(b.champ).n} wins the ${b.name} tournament!`, "big"); G.cele = {k: "ct", y: G.year, n: b.name}; } }
+ b.cur = nx; if (!b.hist) b.hist = []; b.hist.push(nx.slice()); if (nx.length === 1) { b.champ = nx[0]; if (isMe(b.champ)) { addNews(`${T(b.champ).n} wins the ${b.name} tournament!`, "big"); G.cele = {k: "ct", y: G.year, n: b.name}; paperIssue("t", {k: "ct"}, "t:ct:" + G.year); } }
 }
 
 // ---------- selection and the NCAA tournament ----------
@@ -2661,7 +2693,7 @@ function selectField() {
  // the NIT and the Crown take teams left out
  G.nit = null; G.crown = null; sideFields();
  injuryWeek(); // conference tournament week: injuries heal
- G.phase = "selection"; if (G.me) G.selShow = {y: G.year};
+ G.phase = "selection"; if (G.me) { G.selShow = {y: G.year}; if (!G.ncaa.seed[G.me.tid] && T(G.me.tid).w >= 20) paperIssue("b", {k: "snub"}, "b:snub:" + G.year); }
 }
 // Bracketology: the field if the season ended today, with each conference's leader taking the automatic bid
 function projectField() {
@@ -2691,7 +2723,8 @@ function ncaaApply(games) {
  if (N.round >= 1 && N.round <= 4) N.alive = N.alive.map((r, ri) => { const nx = []; for (let i = 0; i < r.length; i += 2) { const g = games.find(x => x.reg === ri && x.i === i); nx.push(g.w); } return nx; });
  if (N.round === 5) N.ff = [games.find(x => x.ff === 0).w, games.find(x => x.ff === 1).w];
  if (N.round === 2 || N.round === 4) injuryWeek(); // a week passes between tournament weekends: injuries heal
- if (N.round === 6) { N.champ = games[0].w; N.best[N.champ] = 8; N.best[games[0].h === N.champ ? games[0].a : games[0].h] = 7; if (isMe(N.champ)) G.cele = {k: "ncaa", y: G.year}; }
+ if (N.round === 4 && G.me && N.best[G.me.tid] === 6) paperIssue("t", {k: "ff"}, "t:ff:" + G.year);
+ if (N.round === 6) { N.champ = games[0].w; N.best[N.champ] = 8; N.best[games[0].h === N.champ ? games[0].a : games[0].h] = 7; if (isMe(N.champ)) { G.cele = {k: "ncaa", y: G.year}; paperIssue("t", {k: "natl"}, "t:natl:" + G.year); } }
  N.round++;
 }
 // ---------- awards ----------
@@ -3099,6 +3132,7 @@ function seasonEnd() {
  hallUpdate();
  G.review = rep;
  G.phase = "review";
+ paperIssue(rep && rep.verdict === "fired" ? "f" : "e"); // the season in review, or the end of the road
 }
 // Athletic director: expectations and the hot seat
 function setGoal() {
@@ -3201,13 +3235,14 @@ function takeJob(tid, sal, j) {
  old.coach = newCoachFor(old); old.newCoach = 1;
  const inh = t.coach.s ? {...t.coach.s} : defStrat();
  t.coach = {n: G.me.name, r: G.me.rep, yrs: 0, hot: 0, s: inh};
- G.me.tid = tid; G.me.sal = sal; G.me.cy = 5; G.me.sec = 68; G.me.yrs = 0; G.me.stops = (G.me.stops || 1) + 1;
+ const fromN = T(G.me.tid).n; G.me.tid = tid; G.me.sal = sal; G.me.cy = 5; G.me.sec = 68; G.me.yrs = 0; G.me.stops = (G.me.stops || 1) + 1; // the story runs once he's moved in
  G.me.startRk = t.rt ? t.rt.rk : 150; badge("job"); G.me.poolBonus = j && j.asks && j.asks.pool === "yes" ? 1.2 : 1; G.counter = null;
  if (bo) addNews(`${t.n} paid your ${money(bo)} buyout at ${old.n}.`, "");
  t.newCoach = 1; G.rot = {auto: true}; G.strat = {...inh}; G.inh = {...inh}; G.learn = 0;
  initFinances(); initLeadership(); if (G.rc) G.rc.list.forEach(id => { const p = G.P[id]; if (p && p.cm === old.id && !p.sg) { p.cm = -1; old.ncm--; } p.ue = 0; p.off = 0; });
  G.rec.board = []; recruitTies(); // the new school has its own ties
  addNews(`${G.me.name} is the new head coach at ${t.n}.`, "big");
+ paperIssue("h", {from: fromN}, "h:" + G.year + ":" + tid);
 }
 // ---------- conference realignment ----------
 function programScore(t) { const h = t.hist.slice(-3); const rk = h.length ? avgOf(h.map(x => x.rk)) : 180; return (1 - rk / 365) * 55 + t.pres * 0.3 + t.fans * 0.1 + Math.log10(Math.max(1e5, t.donors)) * 2; }
@@ -3407,7 +3442,9 @@ function portalCleanup() {
 }
 // ---------- national signing day (spring), roster fill ----------
 function finalSigning() {
- signingDay(true); enrollClass();
+ signingDay(true);
+ { const ct = classTable(), ri = ct.findIndex(x => isMe(x.tid)); if (ri >= 0 && ri < 25) paperIssue("r", {rk: ri + 1, n: ct[ri].n, top: ct[ri].top ? pName(ct[ri].top) : ""}, "r:" + G.year); }
+ enrollClass();
  const me = T(G.me.tid);
  for (const t of G.teams) {
   if (isMe(t.id)) continue;
@@ -4224,10 +4261,10 @@ function makeCounter() {
 }
 // what this school will pay its head coach: the market rate for the job, more for a proven winner
 function salaryCap(t) { return coachSalaryFor(t) * (1.1 + clamp((G.me.rep - 60) / 140, 0, 0.25)); }
-function acceptCounter() { const c = G.counter; G.me.sal = c.sal; G.me.cy = c.yrs; G.me.poolBonus = Math.max(G.me.poolBonus || 1, c.pool); G.counter = null; G.jobs = []; addNews(`You signed a new ${c.yrs}-year deal at ${money(c.sal)} to stay.`, "big"); }
+function acceptCounter() { const c = G.counter; G.me.sal = c.sal; G.me.cy = c.yrs; paperIssue("c", {}, "c:" + G.year + ":stay"); G.me.poolBonus = Math.max(G.me.poolBonus || 1, c.pool); G.counter = null; G.jobs = []; addNews(`You signed a new ${c.yrs}-year deal at ${money(c.sal)} to stay.`, "big"); }
 function extOdds() { return clamp(0.3 + (G.me.sec - 60) / 50, 0.2, 0.85); }
 function pushExtension() { const e = G.review.ext; if (!e || e.pushed) return; if (R() < extOdds()) { e.sal = Math.round(e.sal * 1.12 / 1e4) * 1e4; e.pushed = "yes"; } else { e.sal = G.me.sal; e.pushed = "no"; G.me.sec = clamp(G.me.sec - 3, 0, 100); } }
-function acceptExtension() { const e = G.review && G.review.ext; if (!e || e.done || !e.yrs) return; G.me.cy = e.yrs; G.me.sal = e.sal; e.done = 1; addNews(`Contract extended: ${e.yrs} years at ${money(e.sal)} a year.`, "big"); }
+function acceptExtension() { const e = G.review && G.review.ext; if (!e || e.done || !e.yrs) return; G.me.cy = e.yrs; G.me.sal = e.sal; e.done = 1; paperIssue("c", {}, "c:" + G.year); addNews(`Contract extended: ${e.yrs} years at ${money(e.sal)} a year.`, "big"); }
 // ---------- assistants hired away, and the coaching tree ----------
 function poachStaff(open) {
  G.poach = [];
@@ -5152,6 +5189,7 @@ function newCareer(o) {
  G.rec.rp = rpPerWeek();
  addNews(`${G.me.name} takes over at ${t.n} (${confName(t.conf, G.year)}). The AD's goal: ${G.goal.lbl.charAt(0).toLowerCase() + G.goal.lbl.slice(1)}.`, "big");
  G.phase = "preseason"; G.sigQ = []; // commitments that came with the job don't need papers
+ G.paper = null; paperIssue("h", {first: 1}, "h:first");
  return G;
 }
 function firstSeasonMoney() { // the real schedule was already set: estimate guarantees paid and received
@@ -5186,7 +5224,7 @@ function endRound() {
 function weekEnd() {
  if (coachMode()) autoBoardWeek(); // Coach mode: the staff works the phones
  repairWorld(); peWeek(); computeRatings(); updatePoll(); trendRec(); if (G.wk >= 1) bkRecord(G.wk + 1); checkMilestones();
- injuryWeek();
+ injuryWeek(); paperWeek();
  const dead = deadWeek(G.wk); practiceWeek(); moraleWeek(); recruitWeek(dead, dead ? 1 : OPEN_BOOST); maybeOpenCase(); G.learn = Math.max(0, (G.learn || 0) - 0.12);
  // a donor tour taken during the dead period costs recruiting time in the first week contact reopens
  G.rec.rp = deadWeek(G.wk + 1) ? 0 : Math.round(rpPerWeek() * OPEN_BOOST * (G.rec.half ? 0.5 : 1)); if (!deadWeek(G.wk + 1)) G.rec.half = 0; G.rec.hc = 0; G.rec.ov = 0; G.rec.tw = {};
@@ -5221,7 +5259,7 @@ function moraleWeek() {
 }
 function afterMyGame(g, gs) {
  const me = G.me.tid, won = isMe(g.h) ? g.hs > g.as : g.as > g.hs, opp = isMe(g.h) ? g.a : g.h;
- G.flat = 0; G.prepEdge = 0;
+ G.flat = 0; G.prepEdge = 0; paperAfterGame(g);
  rivalryAfterGame(g);
  const o = T(opp), rk = pollRank(opp), mt = T(me);
  if (isMe(g.h) && !g.neu && g.k !== "ncaa" && !isSide(g)) { const att = Math.round(mt.cap * attendanceFill(mt)); G.fin.gate += att * Math.round(mt.price * tixOf()[1]); G.fin.att += att; G.fin.hg++; const tf = Math.round(att * mt.price * tfeeRate()); if (tf) { mt.pool += tf; G.fin.tfeeRev = (G.fin.tfeeRev || 0) + tf; } }
@@ -5482,7 +5520,7 @@ function pbFit(p, k) {
  return v;
 }
 function pbFits(p) { const k = G.strat ? G.strat.sys : 0; return !!k && pbFit(p, k) >= 0; }
-function pbTag(p) { return (pbFits(p) ? `<span class="pill fit">Fits your ${esc(SYS[G.strat.sys].lbl.toLowerCase())}</span>` : "") + tieTag(p); }
+function pbTag(p) { return (pbFits(p) ? `<span class="pill fit">Fits your ${esc(SYS[G.strat.sys].lbl.toLowerCase())}</span>` : "") + tieTag(p) + coordTag(p); }
 function pbCard() {
  const k = G.strat ? G.strat.sys : 0, B = pbInit(), L = pbLevel();
  if (!k) return `<div class="small muted">Playbook identity: run one of the systems below season after season to build mastery, and recruits who suit it will notice.</div>`;
@@ -6882,19 +6920,27 @@ function playMini(pl) { // a tiny diagram: shooter's path in accent, the rest as
 function runPlay(i) {
  const U = UI.game, gs = U.gs, ui = U.ui, sd = gs.s[ui], dd = gs.s[1 - ui], pl = PLAYS[i]; if (!pl || U.dec !== "play") return;
  const x = playChance(pl, gs, ui), rng = gs.rng, shooter = x.roles[0], passer = x.roles[1], m0 = gs.pts[ui] - gs.pts[1 - ui];
- const use = gs.clock > 30 ? 26 + rng() * 3 : Math.max(0.5, gs.clock - (0.8 + rng() * 1.6)); gs.clock = Math.max(0, gs.clock - use); gs.elapsed += use;
+ const use = gs.clock > 30 ? 26 + rng() * 3 : Math.max(0.3, gs.clock - (0.2 + rng() * 0.9)); gs.clock = Math.max(0, gs.clock - use); gs.elapsed += use; // hold it to the final second
  const r = rng(); let res = "miss", pts = 0, ft = 0;
  if (r < pl.tov) res = "tov";
  else { const fouled = rng() < pl.foul, made = rng() < x.c * (fouled ? 0.55 : 1); const b = sd.box[shooter];
   b[5]++; if (x.three) b[7]++; if (made) { b[4]++; if (x.three) b[6]++; pts = x.three ? 3 : 2; b[3] += pts; if (pl.b[3] === 0 && passer !== undefined && pl.k !== "iso" && pl.k !== "post") sd.box[passer][12]++; }
   if (fouled) { const df = dd.on[Math.floor(rng() * dd.on.length)]; dd.box[df][16]++; dd.pf[df]++; const n = made ? 1 : x.three ? 3 : 2, k = clamp(0.55 + (sd.ps[shooter].r[2] - 50) / 160, 0.5, 0.92); for (let j = 0; j < n; j++) { b[9]++; if (rng() < k - 0.03) { b[8]++; b[3]++; ft++; } } }
   res = made ? (fouled ? "and1" : "make") : fouled ? "fouled" : "miss"; }
- gs.pts[ui] += pts + ft; gs.ball = 1 - ui; gs.poss++;
+ gs.pts[ui] += pts + ft; gs.ball = 1 - ui; gs.poss++; const sc0 = gs.pts.slice();
+ // the horn: with a second or less left, the other side gets one desperate heave, then the half is over
+ let heave = null;
+ if (gs.clock <= 1.5 && res !== "miss" && res !== "tov") {
+  const lead = gs.pts[ui] - gs.pts[1 - ui];
+  if (lead >= 0 && lead <= 3) { const hs = dd.on[Math.floor(rng() * dd.on.length)], hb = dd.box[hs], hit = rng() < (gs.clock < 0.7 ? 0.015 : 0.03); hb[5]++; hb[7]++; if (hit) { hb[4]++; hb[6]++; hb[3] += 3; gs.pts[1 - ui] += 3; } heave = {hit, p: dd.ps[hs]}; }
+  gs.elapsed += gs.clock; gs.clock = 0;
+ }
  const P = sd.ps[shooter], m1 = gs.pts[ui] - gs.pts[1 - ui];
  const txt = res === "tov" ? `Turnover! ${T(G.me.tid).n} never gets the shot off.` : res === "make" ? `${pShort(P)} ${x.three ? "drills the three" : "scores"}!` : res === "and1" ? `${pShort(P)} scores and gets the foul!` : res === "fouled" ? `${pShort(P)} is fouled on the shot: ${ft} of ${x.three ? 3 : 2} at the line.` : `${pShort(P)}'s shot is no good.`;
- if (gs.log) { gs.log.push({t: gs.per + ":" + Math.max(0, Math.ceil(gs.clock + use)), s: (gs.pts[0] - (ui === 0 ? pts + ft : 0)) + "-" + (gs.pts[1] - (ui === 1 ? pts + ft : 0)), x: `Timeout. ${T(G.me.tid).n} draws up ${pl.n} for ${pShort(P)}.`}); gs.log.push({t: gs.per + ":" + Math.max(0, Math.ceil(gs.clock)), s: gs.pts[0] + "-" + gs.pts[1], x: txt, i: true}); }
+ const opp = T(dd.team.id).n, htxt = heave ? (heave.hit ? ` But ${pShort(heave.p)} answers with a heave from half court at the horn. It's good!` : ` ${opp} gets one last heave at the horn. No good.`) : "";
+ if (gs.log) { gs.log.push({t: gs.per + ":" + Math.max(0, Math.ceil(gs.clock + use)), s: (gs.pts[0] - (ui === 0 ? pts + ft : 0)) + "-" + (gs.pts[1] - (ui === 1 ? pts + ft : 0)), x: `Timeout. ${T(G.me.tid).n} draws up ${pl.n} for ${pShort(P)}.`}); gs.log.push({t: gs.per + ":" + Math.max(0, Math.ceil(gs.clock)), s: sc0[0] + "-" + sc0[1], x: txt, i: true}); if (heave) gs.log.push({t: gs.per + ":0", s: gs.pts[0] + "-" + gs.pts[1], x: htxt.trim(), i: !!heave.hit}); }
  U.calls = (U.calls || []).concat([`Last play: ${pl.n}`]);
- U.fx = {pl, roles: x.roles, res, three: x.three, txt, won: m1 > 0 && gs.clock < 1.5, tied: m1 === 0, clock: gs.clock, sd, dd, ui};
+ U.fx = {pl, roles: x.roles, res, three: x.three, txt: txt + htxt, won: m1 > 0 && gs.clock === 0, tied: m1 === 0, lost: m1 < 0 && gs.clock === 0, heave, clock: gs.clock, sd, dd, ui};
  U.dec = null; U.odds = null; renderModal(); playFxMount();
 }
 function playFxEnd() { const U = UI.game, el = document.getElementById("playfx"); if (el) el.remove(); if (!U || !U.fx) return; U.fx = null; try { liveNext(); } catch (e) { noteSimError(e); gameQuick(); } }
@@ -6915,7 +6961,7 @@ function playFxMount() {
   const hb = F.pl.b[Math.min(3, f + (t > 0.7 ? 1 : 0))], bp = pts[hb]; ball.setAttribute("cx", (X(bp[0]) + 8).toFixed(1)); ball.setAttribute("cy", (Y(bp[1]) - 6).toFixed(1)); };
  const finish = () => {
   const good = F.res === "make" || F.res === "and1", lbl = F.res === "tov" ? "Turnover" : good ? (F.res === "and1" ? "And one!" : "Good!") : F.res === "fouled" ? "Fouled!" : "No good";
-  R.innerHTML = `<b class="${good ? "good" : F.res === "fouled" ? "" : "bad"}">${lbl}</b> ${esc(F.txt)}${F.won ? " Ballgame!" : F.tied ? " Tied up." : ""}`;
+  R.innerHTML = `<b class="${good ? "good" : F.res === "fouled" ? "" : "bad"}">${lbl}</b> ${esc(F.txt)}${F.won ? " Ballgame!" : F.tied ? (F.clock === 0 ? " Tied at the horn: overtime." : " Tied up.") : F.lost && F.heave && F.heave.hit ? " Heartbreak." : ""}`;
   if (good && F.won) { const c = teamCol(sd.team.n), cols = [hexOf(c[0]), hexOf(c[1] || "#fff"), "#e8c766", "#ffffff"], rr = mulberry32(7), cf = el.querySelector("#pfx-conf"); cf.innerHTML = Array.from({length: 36}, (_, i) => `<i style="--x:${(rr() * 100).toFixed(1)}%;--d:${(rr() * 0.8).toFixed(2)}s;--t:${(1.8 + rr() * 1.6).toFixed(2)}s;--r:${Math.round(rr() * 720 - 360)}deg;--c:${cols[i % 4]};--w:${(5 + rr() * 6).toFixed(1)}px"></i>`).join(""); el.querySelector(".pfx-card").classList.add("win"); }
   GO.innerHTML = btn("gplaydone", F.won ? "Celebrate" : "Continue", {c: "pri"});
  };
@@ -6929,7 +6975,7 @@ function playFxMount() {
   const sp = F.pl.f[3][0], s0 = [X(sp[0]) + 8, Y(sp[1]) - 6], s1 = [X(0), Y(5.25)], good = F.res === "make" || F.res === "and1", T1 = performance.now(), SD = 850;
   const arc = now2 => { const u = Math.min(1, (now2 - T1) / SD), x = s0[0] + (s1[0] - s0[0]) * u, y = s0[1] + (s1[1] - s0[1]) * u - Math.sin(Math.PI * u) * 70; ball.setAttribute("cx", x.toFixed(1)); ball.setAttribute("cy", y.toFixed(1));
    if (u < 1) { requestAnimationFrame(arc); return; }
-   if (good) { ball.classList.add("swish"); ball.setAttribute("cy", (s1[1] + 12).toFixed(1)); } else { ball.classList.add("brick"); ball.setAttribute("cx", (s1[0] + (sp[0] < 0 ? 26 : -26)).toFixed(1)); ball.setAttribute("cy", (s1[1] + 30).toFixed(1)); }
+   if (good) { ball.setAttribute("cx", s1[0].toFixed(1)); ball.setAttribute("cy", s1[1].toFixed(1)); ball.classList.add("swish"); const rim = el.querySelector(".rim"); if (rim) rim.classList.add("hit"); } else { ball.classList.add("brick"); ball.setAttribute("cx", (s1[0] + (sp[0] < 0 ? 26 : -26)).toFixed(1)); ball.setAttribute("cy", (s1[1] + 30).toFixed(1)); }
    setTimeout(finish, 450); };
   requestAnimationFrame(arc);
  };
@@ -7179,6 +7225,7 @@ function pushGo() {
   }
  }
  R2.push = res;
+ paperIssue("a", {ok, nm, kick: res.kick}, "a:" + G.year);
 }
 function kickOffers(from) {
  const me = T(G.me.tid), pr = pushClout(), out = [];
@@ -7476,6 +7523,324 @@ function lineCard(g) {
   <p class="small">Implied score: <b>${esc(h.n)} ${hs}, ${esc(a.n)} ${as}</b>.</p><ul class="small muted line-f">${fl.map(x => `<li>${x}</li>`).join("")}</ul></section>`;
 }
 
+/* ============ The recruiting coordinator's report: next season's holes, and who can fill them ============ */
+// How good the report is depends on the coordinator: a strong one reads players close to their true ratings,
+// a weak one misjudges needs and talent, so his picks are noisier.
+const NEED_K = [
+ {k: "shoot", l: "Three-point shooting", f: p => p.r[1], why: "can really shoot it"},
+ {k: "rim", l: "Rim protection", f: p => p.r[9], why: "protects the rim"},
+ {k: "reb", l: "Rebounding", f: p => (p.r[6] + p.r[7]) / 2, why: "cleans the glass"},
+ {k: "play", l: "Playmaking", f: p => (p.r[4] + p.r[5]) / 2, why: "can run an offense"},
+ {k: "perim", l: "Perimeter defense", f: p => p.r[8], why: "guards the ball"},
+ {k: "inside", l: "Scoring inside", f: p => p.r[0], why: "scores around the basket"},
+ {k: "ath", l: "Athleticism", f: p => p.r[10], why: "changes games with his athleticism"},
+];
+function coordOf() { const s = G.staff && G.staff.rec; return s ? {n: s.n, r: s.r} : {n: "Your graduate assistant", r: 32, ga: 1}; }
+function coordSeed(a, b) { let h = 2166136261; for (const ch of String(a)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return mulberry32((h ^ (b * 2654435761)) >>> 0); }
+function top8(ps) { return ps.slice().sort((a, b) => ovr(b) - ovr(a)).slice(0, 8); }
+function coordBench() {
+ if (UI.coordB && UI.coordB.y === G.year) return UI.coordB.b;
+ const b = {}; for (const N of NEED_K) { const v = G.teams.map(t => avgOf(top8(t.ros.map(id => G.P[id]).filter(Boolean)).map(N.f))).filter(x => x > 0), m = avgOf(v); b[N.k] = {m, sd: Math.sqrt(avgOf(v.map(x => (x - m) ** 2))) || 4}; }
+ UI.coordB = {y: G.year, b}; return b;
+}
+function nextRoster() { const mine = G.rc ? G.rc.list.map(id => G.P[id]).filter(p => p && p.cm === G.me.tid && p.tid !== G.me.tid) : []; return returningNext().concat(mine); }
+// the coordinator's eye: each rating read with noise that shrinks as he gets better
+function coordEye(p, c) { const rr = coordSeed(c.n + ":" + G.year, p.id), sd = (100 - c.r) / 4; return p.r.map(v => clamp(Math.round(v + (rr() + rr() + rr() - 1.5) * 2 * sd), 1, 99)); }
+function ovrOfR(r, pos) { const w = OVRW[pos]; let s = 0; for (let i = 0; i < w.length; i++) s += w[i] * r[i]; return clamp(Math.round(50 + 1.22 * (s - 50)), 25, 99); }
+function coordNeeds(c, perceived) {
+ const B = coordBench(), ros = nextRoster(), mine = top8(ros), rr = coordSeed(c.n + ":needs:" + G.year, G.me.tid), sd = perceived ? (100 - c.r) / 60 : 0;
+ const gaps = NEED_K.map(N => { const v = mine.length ? avgOf(mine.map(N.f)) : 0, z = (B[N.k].m - v) / B[N.k].sd + (rr() + rr() - 1) * 2 * sd; return {...N, z, v}; }).sort((a, b) => b.z - a.z);
+ const cnt = [0, 0, 0, 0, 0]; ros.forEach(p => cnt[p.pos]++);
+ const pos = cnt.map((n, i) => ({i, short: POS_IDEAL[i] - n, n})).filter(x => x.short > 0).sort((a, b) => b.short - a.short);
+ return {skills: gaps.filter(x => x.z > 0.25).slice(0, 3), pos, ros, depth: ros.filter(p => ovr(p) >= teamLevel(T(G.me.tid)) - 18).length};
+}
+function coordValue(p, r, ov, needs, mode) { // how much a player would help next season, judged from ratings r
+ const B = coordBench(), me = T(G.me.tid), pot = mode === "rec" ? (p.pot || ov) : ov;
+ let v = mode === "rec" ? ov * 0.6 + pot * 0.4 : ov;
+ for (const N of needs.skills) { const x = N.f({r}), z = (x - B[N.k].m) / B[N.k].sd; if (z > 0) v += Math.min(2.5, z) * 3 * Math.min(1.5, N.z); }
+ if (needs.pos.some(x => x.i === p.pos)) v += 5;
+ if (mode === "rec") v -= levelPenalty(p, me) * 0.7; else v -= Math.max(0, (p.ask || 0) - (me.pool - payroll(me))) / 40000;
+ return v;
+}
+function coordPool(mode) {
+ if (mode === "portal") return G.portal ? G.portal.pool.map(id => G.P[id]).filter(p => p && p.tid === -2) : [];
+ return G.rc ? G.rc.list.map(id => G.P[id]).filter(p => p && p.cm < 0 && !p.sg).sort((a, b) => prospectRank(b) - prospectRank(a)).slice(0, 220) : [];
+}
+function coordReport(mode) {
+ const c = coordOf(), key = [mode, G.year, G.phase, mode === "portal" ? (G.portal || {}).round : G.wk, G.me.tid, c.n, c.r, (G.rc || {}).list ? G.rc.list.filter(id => G.P[id] && G.P[id].cm === G.me.tid).length : 0].join(":");
+ if (UI.coordC && UI.coordC.k === key) return UI.coordC;
+ const seen = coordNeeds(c, true), truth = coordNeeds(c, false), t = T(G.me.tid);
+ const gone = t.ros.map(id => G.P[id]).filter(p => p && !seen.ros.includes(p)).sort((a, b) => ovr(b) - ovr(a));
+ const pool = coordPool(mode).map(p => { const r = coordEye(p, c), ov = ovrOfR(r, p.pos); return {p, r, ov, sv: coordValue(p, r, ov, seen, mode), tv: coordValue(p, p.r, ovr(p), truth, mode)}; });
+ const picks = pool.sort((a, b) => b.sv - a.sv).slice(0, 6);
+ const why = {}, B = coordBench(), used = {};
+ for (const x of picks) { const z = N => (N.f({r: x.r}) - B[N.k].m) / B[N.k].sd;
+  const need = seen.skills.map(N => ({N, z: z(N)})).filter(y => y.z > 0.3).sort((a, b) => (b.z - (used[b.N.k] || 0) * 0.6) - (a.z - (used[a.N.k] || 0) * 0.6))[0]; // vary the reasons
+  const own = NEED_K.map(N => ({N, z: z(N)})).sort((a, b) => b.z - a.z).find(y => !need || y.N.k !== need.N.k);
+  const bits = []; if (seen.pos.some(q => q.i === x.p.pos)) bits.push(`fills our ${POS_FULL[x.p.pos].toLowerCase()} hole`);
+  if (need) { bits.push(need.N.why); used[need.N.k] = (used[need.N.k] || 0) + 1; } else if (own && own.z > 0.5) bits.push(own.N.why);
+  if (bits.length < 2 && own && own.z > 0.8 && (!need || own.N.k !== need.N.k)) bits.push(own.N.why.replace(/^can /, "can also "));
+  if (!bits.length) bits.push(mode === "rec" ? "the best talent we can realistically land" : "an instant upgrade on what we have");
+  why[x.p.id] = bits.slice(0, 2).join(" and "); }
+ UI.coordC = {k: key, mode, c, needs: seen, gone, picks: picks.map(x => x.p.id), why, seen: Object.fromEntries(picks.map(x => [x.p.id, x.ov])), tv: picks.map(x => x.tv)};
+ return UI.coordC;
+}
+function coordPicks(mode) { return coordReport(mode).picks; }
+function coordTag(p) { const R2 = UI.coordC; return R2 && R2.picks.includes(p.id) ? '<span class="pill cpick">Coordinator\'s pick</span>' : ""; }
+function coordConf(r) { return r >= 82 ? "I'd stake my job on these reads." : r >= 66 ? "Solid reads, but get your own eyes on them before you commit money." : r >= 50 ? "Some of this is educated guessing. Scout before you spend." : "Honestly, I'm guessing on a few of these. A better coordinator would sharpen this up."; }
+function coordCard(mode) {
+ if (!G.me || (mode === "rec" && !G.rc) || (mode === "portal" && !G.portal)) return "";
+ const R2 = coordReport(mode), c = R2.c, N = R2.needs, open = UI.coordOpen !== 0;
+ const gone = R2.gone.slice(0, 4).map(p => `${esc(pShort(p))} (${POS[p.pos]}, ${ovr(p)})`);
+ const needs = N.pos.slice(0, 2).map(x => `<li><b>${POS_FULL[x.i]}</b>: ${x.n === 0 ? "nobody" : `only ${x.n}`} on next year's roster; we want ${POS_IDEAL[x.i]}.</li>`)
+  .concat(N.skills.map(s => `<li><b>${s.l}</b>: ${s.z > 1.2 ? "a real weakness" : s.z > 0.6 ? "below where it needs to be" : "a little light"} for a team at our level.</li>`));
+ if (N.depth < 8) needs.push(`<li><b>Depth</b>: only ${N.depth} returning player${N.depth === 1 ? "" : "s"} I'd trust in a real game.</li>`);
+ const picks = R2.picks.map(id => G.P[id]).filter(Boolean);
+ return `<section class="card coord"><div class="between"><div><h2 class="ttl">Recruiting coordinator's report</h2><p class="small muted">${esc(c.n)}${c.ga ? " (you have no recruiting coordinator)" : `, rated ${c.r}`}, on next season's roster</p></div>${btn("coordtog", open ? "Hide" : "Read it", {c: "sm"})}</div>
+  ${open ? `${gone.length ? `<p class="small"><b>Leaving:</b> ${gone.join(", ")}${R2.gone.length > 4 ? ` and ${R2.gone.length - 4} more` : ""}.</p>` : ""}
+  <div class="coord-s"><b class="small">Where we're thin</b>${needs.length ? `<ul class="small">${needs.join("")}</ul>` : '<p class="small">No glaring holes. Take the best players you can get.</p>'}</div>
+  <div class="coord-s"><b class="small">Who I'd go after</b><div class="list">${picks.map(p => `<div class="li click" data-act="${mode === "rec" ? "prospect" : "player"}" data-k="${p.id}">${posTag(p)}<div class="grow"><b>${esc(pName(p))}</b><small>${mode === "rec" ? `${stars(p.stars)} ${p.st === "INTL" ? "International" : p.st}` : `${yrLbl(p)}, from ${esc(p.prev >= 0 && T(p.prev) ? T(p.prev).n : p.pro ? p.pro.src : "the portal")}`}: ${esc(R2.why[p.id])}</small></div><span class="small muted num" title="His read on the player's overall">~${R2.seen[p.id]}</span></div>`).join("") || '<div class="li small muted">Nobody worth chasing right now.</div>'}</div></div>
+  <p class="small muted coord-c">${coordConf(c.r)}</p>
+  <div class="rowx">${btn(mode === "rec" ? "rf" : "pf", "Show only his picks", mode === "rec" ? {k: "cp", c: "sm", pressed: !!(UI.rf && UI.rf.cp)} : {k: 8, c: "sm", pressed: UI.pf === 8})}</div>` : ""}</section>`;
+}
+
+/* ============ The Sportsman: the newspaper that covers your program ============ */
+// At least three issues a season (preview, midseason, season in review) plus stories when something happens:
+// a hire, a new contract, an upset, a streak, a title, a firing. Seventy story formats rotate so it stays fresh.
+const PW = {beat: ["Sam Ortega", "Beat writer"], col: ["Marcus Bell", "Columnist"], nat: ["Dana Okafor", "National college basketball writer"], stat: ["Theo Lindqvist", "Analytics writer"], rec: ["June Whitaker", "Recruiting reporter"], sr: ["Ruth Calder", "Senior writer"], ed: ["Harold Pruitt", "Editor"], feat: ["Lena Moreau", "Features writer"]};
+const PQ = {
+ coach: {
+  pre: ["We like our guys. Now we have to go prove it.", "Every day in our gym is an audition. Nobody's job is safe, including mine.", "I don't care what anybody picked us to do. Picks don't win games.", "We'll find out who we are in November. I'd rather know than guess.", "This group has a chip on its shoulder. I want to keep it there."],
+  good: ["We're not satisfied. That's the standard here.", "Credit the guys. They bought in when it would've been easy not to.", "Enjoy it tonight. We flush it tomorrow.", "This group plays for each other. You can't coach that.", "I've got the easy job. These kids make me look smart.", "We're not as good as people think and not as bad as we'll look some nights. Right now we're playing well."],
+  bad: ["We have to be better, starting with me.", "Nobody's coming to save us. We fix it in practice.", "I've got a lot of faith in this group, even if the results aren't there yet.", "I'm not going to point fingers. Point them at me.", "We're close. Close doesn't count, but we're close.", "There's no magic play. We have to defend and rebound."],
+  mixed: ["We've shown flashes. Now I want a full forty minutes.", "Some nights we look like a tournament team. Some nights we don't. That's on me to fix.", "The record is what it is. I care about where we're headed.", "We're a work in progress, and that's fine in December. It won't be fine in March."],
+  hire: ["I didn't come here to be good. I came here to win.", "This place has everything you need. It's on me to put it together.", "I told my family: this is the job. This is where we want to be.", "The standard here was set a long time ago. I'm here to meet it.", "We're going to play hard, play together, and recruit like crazy."],
+  ext: ["This is home. My family loves it here, and so do I.", "We've got unfinished business, and I want to be the one to finish it.", "I never wanted to leave. I just wanted to keep building.", "The administration has backed us from day one. This is me backing them."],
+  gone: ["I gave this place everything I had. I hope the next guy loves it as much as I did.", "It's a results business. I understand that.", "I'll always be grateful for these players. They never quit on me."],
+ },
+ star: {
+  pre: ["Coach {Cl} has us ready. We just want to go play somebody else.", "Everybody's talking about last year. I'm talking about this year.", "I came back for this. I want to win something big.", "We know people doubt us. Good."],
+  good: ["We play for each other. It's that simple.", "Coach {Cl} told us we'd be good if we defended. He was right.", "Nobody in that locker room cares who scores.", "We're having fun. Winning makes everything fun."],
+  bad: ["We have to look in the mirror, me first.", "We're better than this. We'll show it.", "It's frustrating, but nobody's pointing fingers.", "Coach {Cl} has been honest with us. We have to respond."],
+  mixed: ["We're getting there. Some games we put it together and some we don't.", "Our ceiling is high. We just haven't hit it yet.", "We know what we need to fix. Now we have to fix it."],
+ },
+ ad: {
+  good: ["Coach {Cl} has done everything we asked and more.", "This is the program we envisioned. We're proud of it.", "You can feel the energy on campus again."],
+  bad: ["We evaluate everything at the end of the season. That's true every year.", "Coach {Cl} has our support. We also have high expectations.", "Nobody here is satisfied with where we are."],
+  hire: ["We found the right person to lead this program. It wasn't close.", "{C} checked every box. Recruiter, teacher, competitor.", "We wanted someone who understood what this place could be."],
+  ext: ["Stability matters in this business. {C} has earned it.", "We're investing in a coach who has invested in us.", "We weren't going to let anybody else have him."],
+  gone: ["We thank {C} for his work. This program needs a new direction.", "These decisions are never easy. It's the right one for {S}."],
+ },
+ fan: {good: ["I've had season tickets for twenty years. This is the most fun I've had.", "My kids know every player's name now. That says it all.", "The building is shaking again. I missed that."], bad: ["I'll be here regardless, but I'd like to see more fight.", "We've been patient. Patience runs out.", "Somebody has to make a shot eventually, right?"], mixed: ["Some nights I love this team. Some nights I want my money back.", "I'm cautiously optimistic, which around here counts as giddy."]},
+};
+const PFILL = (s, F) => String(s).replace(/\{Cl\}/g, F.Cl).replace(/\{C\}/g, F.C).replace(/\{S\}/g, F.S).replace(/\{conf\}/g, F.conf);
+function pOrd(n) { const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+function pNum(n) { return ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][n] || String(n); }
+function pfF(occ, ev) {
+ ev = ev || {};
+ const t = T(G.me.tid), ps = t.ros.map(id => G.P[id]).filter(Boolean), gp = t.w + t.l, rng = mulberry32(((G.paper ? G.paper.n : 0) + 1) * 7919 + G.year * 31 + G.wk);
+ const pk = a => a[Math.floor(rng() * a.length)];
+ const sl = p => { const s = p && p.s, g = s && s[0] || 0; return g ? {g, ppg: s[3] / g, rpg: (s[10] + s[11]) / g, apg: s[12] / g} : {g: 0, ppg: 0, rpg: 0, apg: 0}; };
+ const by = ps.slice().sort((a, b) => (gp ? sl(b).ppg - sl(a).ppg : 0) || ovr(b) - ovr(a));
+ const star = by[0], two = by[1] || by[0], fr = ps.filter(p => p.yr === 1).sort((a, b) => ovr(b) - ovr(a))[0], sr = ps.filter(p => p.yr >= 4).sort((a, b) => ovr(b) - ovr(a))[0];
+ const quiet = ps.filter(p => p !== star && p !== two).sort((a, b) => ovr(b) - ovr(a))[0] || two;
+ const my = G.sched.filter(g => (g.h === t.id || g.a === t.id) && g.a >= 0), done = my.filter(g => g.done), last = done[done.length - 1], next = my.find(g => !g.done);
+ let sk = 0, skw = null; for (let i = done.length - 1; i >= 0; i--) { const g = done[i], won = (g.h === t.id ? g.hs > g.as : g.as > g.hs); if (skw === null) skw = won; if (won !== skw) break; sk++; }
+ const oppOf = g => T(g.h === t.id ? g.a : g.h), score = g => { const me = g.h === t.id ? g.hs : g.as, op = g.h === t.id ? g.as : g.hs; return `${Math.max(me, op)}-${Math.min(me, op)}${g.ot ? (g.ot > 1 ? ` in ${pNum(g.ot)} overtimes` : " in overtime") : ""}`; };
+ const won = g => g && (g.h === t.id ? g.hs > g.as : g.as > g.hs);
+ const hist = t.hist || [], ss = G.me.seasons[G.me.seasons.length - 1];
+ const inSeason = ["season", "ctourn", "selection", "ncaa"].includes(G.phase);
+ const prev = inSeason || G.phase === "preseason" ? hist[hist.length - 1] : hist[hist.length - 2];
+ const st = inSeason || occ === "e" || occ === "f" ? confStandings(t.conf) : [], cpos = st.findIndex(x => x.id === t.id) + 1;
+ const rk = pollRank(t.id), conf = esc(confName(t.conf, G.year)), S = esc(t.n), C = esc(G.me.name), Cl = esc(G.me.name.split(" ").pop());
+ const wp = gp ? t.w / gp : 0.5, post = occ === "e" || occ === "f" ? (ss && ss.y === G.year ? ss.post || 0 : 0) : 0;
+ let mood = {p: "pre", h: "hire", c: "ext", f: "gone", l: "bad", b: "bad"}[occ] || "good";
+ if (occ === "m") mood = wp >= 0.65 ? "good" : wp <= 0.45 ? "bad" : "mixed";
+ if (occ === "e") mood = post >= 4 || wp >= 0.72 ? "good" : post <= 1 && wp < 0.5 ? "bad" : "mixed";
+ const qm = mood === "pre" || mood === "hire" || mood === "ext" || mood === "gone" ? mood : mood;
+ const F = {occ, ev, t, S, C, Cl, conf, yr: seasonLbl(G.year), w: t.w, l: t.l, cw: t.cw, cl: t.cl, gp, wp, rk, rt: t.rt, net: t.rt && t.rt.net, star, two, fr, sr, quiet, last, next, sk, skw, prev, cpos, ncf: st.length, post, mood, rng, pk, sl, oppOf, score, won, ps,
+  cy: G.me.cy, sal: G.me.sal, sec: G.me.sec, yrs: G.me.yrs, cw0: G.me.w + (inSeason ? t.w : 0), cl0: G.me.l + (inSeason ? t.l : 0), stops: G.me.stops || 1, ss};
+ F.rec = `${t.w}-${t.l}`; F.crec = `${t.cw}-${t.cl}`; F.rkS = rk ? `No. ${rk} ${S}` : S;
+ F.nm = p => p ? esc(pName(p)) : "the team"; F.sn = p => p ? esc(pShort(p)) : "the team";
+ F.ln = p => { if (!p) return ""; const x = sl(p); return x.g ? `${f1(x.ppg)} points and ${f1(x.rpg)} rebounds a game` : `a ${ovr(p)}-rated ${POS_FULL[p.pos].toLowerCase()}`; };
+ F.q = (who, m) => { const B = PQ[who] || PQ.coach, L = B[m || qm] || B.mixed || B.good; return PFILL(pk(L), F); };
+ F.postTxt = post === 8 ? "national champions" : post === 7 ? "a loss in the national championship game" : post === 6 ? "a run to the Final Four" : post >= 2 ? `a trip to the ${ROUND_NAMES[post]}` : post === 1 ? "an NIT bid" : "no postseason";
+ F.oppS = ev.opp !== undefined ? esc(T(ev.opp).n) : last ? esc(oppOf(last).n) : "";
+ F.nextTxt = next ? `${next.neu ? "against" : next.h === t.id ? "home against" : "at"} ${esc(oppOf(next).n)} on ${weekDate(weekOf(next.r))}` : "";
+ F.lastTxt = last ? `a ${score(last)} ${won(last) ? "win over" : "loss to"} ${esc(oppOf(last).n)}` : "";
+ F.sit = pSit(F); F.ahead = pAhead(F);
+ return F;
+}
+function pSit(F) {
+ const ev = F.ev, o = F.occ;
+ if (o === "p") return `${F.rkS} opens the ${F.yr} season ${F.prev ? `coming off a ${F.prev.w}-${F.prev.l} year` : "with plenty to prove"}.`;
+ if (o === "m") return `${F.rkS} is ${F.rec} overall and ${F.crec} in the ${F.conf} at the midpoint of the season.`;
+ if (o === "e") return `${F.S}'s ${F.yr} season is over: ${F.rec}, with ${F.postTxt}.`;
+ if (o === "h") return ev.first ? `${F.S} has a new head coach: ${F.C}, introduced this week.` : `${F.S} has hired ${F.C} as its head coach, prying him away from ${esc(ev.from || "his old job")}.`;
+ if (o === "c") return `${F.S} has signed ${F.C} to a new ${F.cy}-year contract worth ${money(F.sal)} a year.`;
+ if (o === "u" || o === "v") return `${F.S} beat ${ev.ork ? `No. ${ev.ork} ` : ""}${F.oppS} ${ev.sc || ""}${o === "v" ? " in a rivalry game that meant everything" : ""}.`;
+ if (o === "s") return `${F.S} has won ${pNum(F.sk) === String(F.sk) ? F.sk : pNum(F.sk)} straight games and is ${F.rec}.`;
+ if (o === "l") return `${F.S} has lost ${pNum(F.sk) === String(F.sk) ? F.sk : pNum(F.sk)} in a row and sits at ${F.rec}.`;
+ if (o === "n") return `${F.S} is the No. 1 team in the country for the first time under ${F.C}.`;
+ if (o === "t") return ev.k === "natl" ? `${F.S} is the national champion.` : ev.k === "ff" ? `${F.S} is going to the Final Four.` : ev.k === "reg" ? `${F.S} has won the ${F.conf} regular-season title.` : `${F.S} won the ${F.conf} tournament and the automatic bid that comes with it.`;
+ if (o === "b") return ev.k === "snub" ? `${F.S} was left out of the NCAA tournament field.` : `${F.S} is ${F.rec}, and the questions about ${F.C}'s future are getting louder.`;
+ if (o === "r") return `${F.S} has signed its recruiting class: ${ev.n || "several"} players, ranked No. ${ev.rk || "?"} nationally.`;
+ if (o === "f") return `${F.S} has fired ${F.C} after ${F.yrs} season${F.yrs === 1 ? "" : "s"}.`;
+ if (o === "x") return `${F.C} won the ${pOrd(ev.n || F.cw0)} game of his career.`;
+ if (o === "a") return ev.ok ? `${F.S} has helped redraw the conference map: the ${esc(ev.nm || "new league")} is real.` : `${F.S}'s push to remake the conference map has failed${ev.kick ? ", and it cost the school its league" : ""}.`;
+ return `${F.S} is ${F.rec}.`;
+}
+function pAhead(F) {
+ const o = F.occ;
+ if (o === "e" || o === "f") return `${F.sr ? `${F.sn(F.sr)} and the seniors are gone soon; ` : ""}the offseason starts now.`;
+ if (o === "h" || o === "c") return F.nextTxt ? `The next game is ${F.nextTxt}.` : `The work starts this summer.`;
+ return F.nextTxt ? `Next up: ${F.nextTxt}.` : `The postseason is next.`;
+}
+const pa = (...a) => a.filter(Boolean);
+// ---------- seventy story formats ----------
+// o: occasions the format fits. p preseason, m midseason, e season over, h hired, c contract, u upset, v rivalry win,
+// s win streak, l losing streak, n No. 1, t title, b snub or hot seat, r recruiting class, f fired, x milestone, a realignment
+const PFMT = [
+ {k: "news", o: "pmeucvslntbrfxah", w: "beat", f: F => ({h: F.sit.replace(/\.$/, ""), d: "The latest from the program", b: pa(F.sit, `${F.C} said it plainly. "${F.q("coach")}"`, F.star ? `${F.nm(F.star)}, ${F.ln(F.star)}, has been the constant. "${F.q("star")}"` : "", F.ahead)})},
+ {k: "column", o: "pmeucvslntbfa", w: "col", f: F => ({h: F.pk(F.mood === "bad" ? ["Time to stop pretending", "Something has to change", "The excuses are running out"] : F.mood === "good" ? ["Believe it", "This is real, and it's spectacular", "Don't overthink it: they're good"] : ["Hold your judgment", "Not yet, but soon", "Patience is a strategy"]), d: `The Sportsman's take on ${F.S}`, b: pa(F.sit, F.mood === "bad" ? `I've watched every minute, and the problem isn't effort. It's a roster that doesn't fit the way ${F.Cl} wants to play.` : F.mood === "good" ? `I've covered this program a long time. This version plays harder and smarter than most I've seen.` : `There's a version of this team that wins a lot of games. We've seen it in flashes.`, `${F.star ? `It starts with ${F.nm(F.star)}. ` : ""}${F.mood === "bad" ? "Someone has to take the big shot and want it." : "When the ball finds him late, good things happen."}`, `My advice: ${F.mood === "bad" ? "fix the defense first. Everything else follows." : "enjoy it. Runs like this don't last forever."}`), q: {t: F.q("fan"), by: "A season-ticket holder"}})},
+ {k: "qa", o: "pmehcetb", w: "sr", f: F => ({h: `Q&A: ${F.C} on ${F.pk(["the season", "the pressure", "what comes next", "his team"])}`, d: "In his own words", b: pa(`<i>${F.sit}</i>`, `<b>The Sportsman:</b> ${F.occ === "p" ? "What do you know about this team?" : F.occ === "h" ? "Why this job?" : F.occ === "c" ? "Why commit long term?" : "How would you grade the season so far?"}`, `<b>${F.Cl}:</b> "${F.q("coach")}"`, `<b>The Sportsman:</b> Who's the player people should know?`, `<b>${F.Cl}:</b> "${F.star ? `${F.sn(F.star)}. He's ${F.ln(F.star)} and he still wants to get better.` : "All of them. I mean that."}"`, `<b>The Sportsman:</b> What keeps you up at night?`, `<b>${F.Cl}:</b> "${F.pk(["Defensive rebounding. Every night.", "Turnovers. You can't win giving it away.", "Our depth. One injury changes everything.", "Free throws. Games are won at the line."])}"`)})},
+ {k: "five", o: "pmeusnlt", w: "beat", f: F => ({h: `Five things we learned about ${F.S}`, d: F.sit, b: pa(`<b>1. ${F.star ? `${F.sn(F.star)} is the guy.` : "It's a group effort."}</b> ${F.star ? `${F.ln(F.star)}.` : "Nobody dominates the ball."}`, `<b>2. The ${F.rt && F.rt.ork && F.rt.ork < (F.rt.drk || 999) ? "offense" : "defense"} carries them.</b> ${F.rt && F.rt.ork ? `They rank No. ${Math.min(F.rt.ork, F.rt.drk)} nationally on that end.` : "The numbers will tell us more soon."}`, `<b>3. ${F.fr ? `${F.sn(F.fr)} can play.` : "The newcomers need time."}</b> ${F.fr ? "The freshman hasn't looked like one." : "That's normal."}`, `<b>4. ${F.Cl} isn't afraid to shake things up.</b> The rotation has changed more than once.`, `<b>5. ${F.mood === "bad" ? "The margin for error is gone." : "They believe."}</b> ${F.ahead}`)})},
+ {k: "numbers", o: "pmeusnt", w: "stat", f: F => ({h: `By the numbers: ${F.S}`, d: "What the stats say", b: pa(F.sit, F.rt ? `<b>${f1(F.rt.o)}</b> points per 100 possessions on offense${F.rt.ork ? `, No. ${F.rt.ork} in the country` : ""}.` : "", F.rt ? `<b>${f1(F.rt.d)}</b> allowed per 100 on defense${F.rt.drk ? `, No. ${F.rt.drk}` : ""}.` : "", F.star && F.sl(F.star).g ? `<b>${f1(F.sl(F.star).ppg)}</b> points a game from ${F.nm(F.star)}.` : "", `<b>${F.cpos || "-"}</b>: their place in the ${F.conf} standings.`, F.net ? `<b>${F.net}</b>: their NET ranking, the number the committee watches.` : "")})},
+ {k: "card", o: "mel", w: "col", f: F => { const g = v => v >= 0.75 ? "A" : v >= 0.62 ? "B" : v >= 0.5 ? "C" : v >= 0.38 ? "D" : "F", oG = F.rt && F.rt.ork ? g(1 - F.rt.ork / G.teams.length) : "B", dG = F.rt && F.rt.drk ? g(1 - F.rt.drk / G.teams.length) : "B"; return {h: `Report card: grading ${F.S}`, d: `${F.rec}, and the grades to match`, b: pa(`<b>Offense: ${oG}.</b> ${oG <= "B" ? "Efficient and hard to guard." : "Too many empty trips."}`, `<b>Defense: ${dG}.</b> ${dG <= "B" ? "They make you work for everything." : "Opponents score too easily."}`, `<b>Star power: ${F.star && ovr(F.star) >= 75 ? "A" : "B"}.</b> ${F.nm(F.star)}, ${F.ln(F.star)}.`, `<b>Coaching: ${g(F.wp)}.</b> ${F.Cl} ${F.wp >= 0.6 ? "has pushed the right buttons." : "has work to do."}`, `<b>Overall: ${g(F.wp)}.</b> ${F.ahead}`)}; }},
+ {k: "notebook", o: "pmusl", w: "beat", f: F => ({h: `${F.S} notebook: ${F.pk(["minutes, matchups and a message", "notes from practice", "five quick hits"])}`, d: "Short takes from the beat", b: pa(`<b>Rotation watch.</b> ${F.Cl} has leaned on ${F.sn(F.star)} and ${F.sn(F.two)}${F.quiet ? `, with ${F.sn(F.quiet)} earning more run` : ""}.`, `<b>Injury report.</b> ${F.ps.filter(p => p.inj > 0).length ? `${F.ps.filter(p => p.inj > 0).map(p => F.sn(p)).slice(0, 2).join(" and ")} ${F.ps.filter(p => p.inj > 0).length > 1 ? "are" : "is"} out.` : "Everybody's healthy, for now."}`, `<b>Overheard.</b> "${F.q("star")}" said ${F.sn(F.star)}.`, `<b>Up next.</b> ${F.ahead}`)})},
+ {k: "profile", o: "pchx", w: "feat", f: F => ({h: `The making of ${F.C}`, d: "A profile of the man running the program", b: pa(F.sit, `${F.Cl} is in his ${pOrd(F.yrs + 1)} season at ${F.S}${F.stops > 1 ? `, his ${pOrd(F.stops)} head-coaching stop` : ""}. His career record is ${F.cw0}-${F.cl0}.`, `People who've worked for him describe the same things: long days, short speeches, and a habit of remembering every player's family.`, `"${F.q("coach")}" he said, and then he went back to the film room.`), q: {t: F.q("ad"), by: "The athletic director"}, img: "coach"})},
+ {k: "spot", o: "pmeusnt", w: "feat", f: F => ({h: `${F.nm(F.star)} is ${F.pk(["the engine", "the difference", "the real deal", "everything"])}`, d: `${F.S}'s best player, up close`, b: pa(`${F.nm(F.star)} is ${F.ln(F.star)}${F.star ? `, a ${YRS[F.star.yr] === "Gr" ? "graduate student" : YRS[F.star.yr] === "Fr" ? "freshman" : YRS[F.star.yr] === "So" ? "sophomore" : YRS[F.star.yr] === "Jr" ? "junior" : "senior"} from ${esc(ST_FULL[F.star.st] || F.star.st || "out of state")}` : ""}.`, `"${F.q("star")}" he said.`, `${F.Cl} doesn't hide his admiration. "He's the first one in and the last one out. That's not a cliché with him."`, F.ahead), img: "star"})},
+ {k: "three", o: "pmb", w: "beat", f: F => ({h: `Three questions facing ${F.S}`, d: F.sit, b: pa(`<b>Can ${F.sn(F.star)} carry the load?</b> He's ${F.ln(F.star)}. They need that every night.`, `<b>Who's the second option?</b> ${F.sn(F.two)} has the talent. Consistency is the question.`, `<b>Will the defense hold up?</b> ${F.rt && F.rt.drk ? `They're No. ${F.rt.drk} in adjusted defense.` : "It's the biggest unknown."}`, F.ahead)})},
+ {k: "mailbag", o: "pmelb", w: "beat", f: F => ({h: "Mailbag: your questions about " + F.S, d: "We answer the readers", b: pa(`<b>"Is ${F.Cl} the right coach?"</b> ${F.sec >= 60 ? "Yes, and the administration agrees." : F.sec >= 35 ? "The jury is still out, and he knows it." : "That's the question everybody's asking, including his bosses."}`, `<b>"Why doesn't ${F.sn(F.quiet)} play more?"</b> Minutes are earned in practice. He's getting closer.`, `<b>"Tournament team?"</b> ${F.rk ? "If they keep this up, absolutely." : F.wp >= 0.6 ? "They're in the conversation." : "They'd need a strong finish."}`, `<b>"Prediction for the next game?"</b> ${F.ahead.replace("Next up: ", "")} I'll say they win, because you asked nicely.`)})},
+ {k: "rival", o: "pmuvt", w: "nat", f: F => ({h: `How the rest of the ${F.conf} sees ${F.S}`, d: "Opposing coaches weigh in, anonymously", b: pa(F.sit, `"${F.mood === "good" ? "They're the team nobody wants to play right now." : "They're dangerous. They just haven't put it all together."}" one ${F.conf} coach said.`, `Another pointed to ${F.sn(F.star)}: "You can't let him get comfortable. If he does, it's over."`, `A third was blunter: "${F.Cl} gets his guys to play hard. I hate playing them."`)})},
+ {k: "film", o: "pmut", w: "stat", f: F => ({h: `Film room: how ${F.S} ${F.pk(["wins", "does it", "gets stops", "scores"])}`, d: "Breaking down the tape", b: pa(`Watch ${F.S} for five minutes and you see the pattern. ${G.strat && G.strat.def === "zone" ? "The zone takes away the paint and dares you to shoot over it." : "The man-to-man is physical, and the help comes early."}`, `On offense, ${F.sn(F.star)} is the trigger. ${F.star && F.star.pos <= 1 ? "Everything starts with him in the pick-and-roll." : "They work it inside, then kick out when the defense collapses."}`, F.rt ? `The result: ${f1(F.rt.o)} points per 100 possessions, ${f1(F.rt.d)} allowed.` : "", `The fix opponents are trying: ${F.pk(["switch everything and make them beat you one-on-one", "pack the paint and live with jumpers", "push the pace and test their depth"])}.`)})},
+ {k: "timeline", o: "ehcft", w: "sr", f: F => ({h: `How we got here: ${F.C} at ${F.S}`, d: "A timeline", b: pa(...G.me.seasons.filter(s => s.tid === F.t.id).slice(-4).map(s => `<b>${seasonLbl(s.y)}:</b> ${s.w}-${s.l}${s.post >= 2 ? `, ${ROUND_NAMES[s.post]}` : s.post === 1 ? ", NIT" : ""}.`), `<b>Now:</b> ${F.sit}`)})},
+ {k: "stock", o: "mus", w: "beat", f: F => ({h: `Stock up, stock down: ${F.S}`, d: "Who's rising and who's sliding", b: pa(`<b>Stock up: ${F.nm(F.star)}.</b> ${F.ln(F.star)}.`, F.fr ? `<b>Stock up: ${F.nm(F.fr)}.</b> The freshman is earning trust.` : "", `<b>Stock down: the free-throw line.</b> Too many points left there.`, `<b>Holding steady: ${F.Cl}.</b> ${F.mood === "bad" ? "He needs a run." : "He's earned the benefit of the doubt."}`)})},
+ {k: "pointcp", o: "pmeb", w: "col", f: F => ({h: `Point/counterpoint: is ${F.S} ${F.pk(["for real", "a tournament team", "overrated", "built to last"])}?`, d: "Two writers, two views", b: pa(`<b>${PW.col[0]}: Yes.</b> ${F.star ? `${F.sn(F.star)} is a problem for anybody.` : ""} The effort is there every night.`, `<b>${PW.nat[0]}: Not so fast.</b> ${F.rt && F.rt.drk > 80 ? "The defense isn't good enough to win in March." : "They haven't beaten enough good teams to convince me."}`, `<b>${PW.col[0]}:</b> You're grading on last year's curve.`, `<b>${PW.nat[0]}:</b> I'm grading on the schedule. ${F.ahead}`)})},
+ {k: "editor", o: "pehcf", w: "ed", f: F => ({h: "From the editor: " + F.pk(["why we cover this team the way we do", "a word to our readers", "on expectations"]), d: "A note from The Sportsman", b: pa(`Every season we promise to cover ${F.S} honestly: the good, the bad and the in-between.`, F.sit, `Our readers have opinions. We hear them, especially after losses. ${F.mood === "bad" ? "This season has tested everyone's patience." : "This season has been fun to write about."}`, `Thanks for reading. We'll be in the building all year.`)})},
+ {k: "oral", o: "etnfc", w: "feat", f: F => ({h: `"${F.pk(["We knew", "Nobody believed us", "It was all worth it", "You had to be there"])}": an oral history`, d: `The people who lived it tell the story of ${F.S}`, b: pa(`<b>${F.nm(F.star)}, player:</b> "${F.q("star")}"`, `<b>${F.C}, head coach:</b> "${F.q("coach")}"`, `<b>The athletic director:</b> "${F.q("ad")}"`, `<b>A fan in section 112:</b> "${F.q("fan")}"`)})},
+ {k: "poll", o: "pmn", w: "nat", f: F => ({h: `Where ${F.S} stands`, d: "Our national snapshot", b: pa(F.rk ? `${F.S} is No. ${F.rk} in this week's AP poll.` : `${F.S} isn't ranked, but ${F.wp >= 0.6 ? "it's knocking on the door" : "there's time"}.`, F.net ? `The NET has them at No. ${F.net}.` : "", `What voters like: ${F.rt && F.rt.ork <= 40 ? "an offense that scores in bunches" : F.rt && F.rt.drk <= 40 ? "a defense that travels" : "a résumé without bad losses"}.`, `What could change it: ${F.ahead.replace("Next up: ", "").replace(/\.$/, "")}.`)})},
+ {k: "case", o: "pmb", w: "col", f: F => ({h: `The case for, and against, ${F.S}`, d: "Both sides of the argument", b: pa(`<b>The case for:</b> ${F.sn(F.star)}, a coach who adjusts, and ${F.rt && F.rt.ork ? `a top-${Math.ceil(Math.min(F.rt.ork, F.rt.drk) / 10) * 10} unit on one end` : "real talent"}.`, `<b>The case against:</b> ${F.rt && Math.max(F.rt.ork, F.rt.drk) > 100 ? `a No. ${Math.max(F.rt.ork, F.rt.drk)} ${F.rt.ork > F.rt.drk ? "offense" : "defense"}` : "not enough proof yet"}, and thin depth.`, `<b>The verdict:</b> ${F.mood === "bad" ? "the case against is winning." : "lean toward the case for."}`)})},
+ {k: "day", o: "phc", w: "feat", f: F => ({h: `A day in the life of ${F.C}`, d: "From 5 a.m. to midnight", b: pa(`<b>5:15 a.m.</b> The alarm. ${F.Cl} is at the office by six, coffee in hand, film already queued.`, `<b>9:00 a.m.</b> Staff meeting. Today's topic: ${F.pk(["transition defense", "the recruiting board", "late-game sets", "practice tempo"])}.`, `<b>3:30 p.m.</b> Practice. He stops it four times in the first ten minutes.`, `<b>8:00 p.m.</b> Calls with recruits. "${F.q("coach")}"`, `<b>11:45 p.m.</b> One more clip. Then home.`), img: "coach"})},
+ {k: "hottake", o: "mulbs", w: "col", f: F => ({h: F.mood === "good" ? `${F.S} can win it all. Yes, really.` : `${F.S} needs to blow it up.`, d: "A hot take, served hot", b: pa(F.sit, F.mood === "good" ? `Laugh if you want. Name a team that wants to see ${F.sn(F.star)} in March.` : `Bench the veterans. Play the kids. What's there to lose now?`, `I could be wrong. I'm not wrong.`)})},
+ {k: "road", o: "mus", w: "beat", f: F => ({h: `Notebook from the road: ${F.pk(["airports, hotels and a win", "life on the road", "away from home"])}`, d: "Traveling with the team", b: pa(`The bus pulled out at dawn. ${F.sn(F.star)} slept the whole way, headphones on.`, F.last ? `The result: ${F.lastTxt}.` : "", `"${F.q("star")}" he said afterward.`, F.ahead)})},
+ {k: "practice", o: "pms", w: "beat", f: F => ({h: `Inside practice: ${F.pk(["what we saw", "the drill that matters", "a closed-door look"])}`, d: "We were in the gym", b: pa(`Practice opened with ${F.pk(["a shell drill", "transition three-on-two", "rebounding wars", "free throws under fatigue"])}, and ${F.Cl} didn't like the first round.`, `"Again," he said. And again.`, `${F.sn(F.quiet)} stood out: ${F.pk(["two charges taken", "three straight threes", "loud on defense"])}.`, `This is where seasons get built.`)})},
+ {k: "analytics", o: "pmeus", w: "stat", f: F => ({h: `Analytics corner: ${F.S}'s ${F.rt && F.rt.ork <= F.rt.drk ? "offense" : "defense"} is ${F.rt && Math.min(F.rt.ork, F.rt.drk) <= 25 ? "elite" : "the key"}`, d: "Efficiency, explained", b: pa(F.rt ? `Adjusted offense: ${f1(F.rt.o)} (No. ${F.rt.ork}). Adjusted defense: ${f1(F.rt.d)} (No. ${F.rt.drk}). Margin: ${sgn(F.rt.em)} per 100 possessions.` : "The numbers aren't in yet.", `Translation: against an average team on a neutral floor, ${F.S} would ${F.rt && F.rt.em > 0 ? `win by about ${Math.round(F.rt.em * 0.68)} points` : "lose a close one"}.`, `The one stat to watch: ${F.pk(["turnover rate", "offensive rebounding", "free-throw rate", "opponents' three-point percentage"])}.`)})},
+ {k: "bracket", o: "mnub", w: "nat", f: F => { const pf = projectField(), sd = pf ? pf.seedOf[F.t.id] || 0 : 0; return {h: sd ? `Bracket watch: ${F.S} as a No. ${sd} seed` : `Bracket watch: ${F.S} on the outside`, d: "Our latest projection", b: pa(sd ? `In our latest bracket, ${F.S} is a No. ${sd} seed.` : `${F.S} isn't in our projected field.`, F.net ? `A NET of ${F.net} ${F.net <= 40 ? "helps" : "hurts"}.` : "", `What they need: ${sd && sd <= 6 ? "keep stacking good wins and protect the seed" : "a few signature wins, and no bad losses"}.`, F.ahead)}; }},
+ {k: "trail", o: "pmr", w: "rec", f: F => { const c = G.rc ? G.rc.list.map(id => G.P[id]).filter(p => p && p.cm === F.t.id) : []; return {h: `On the recruiting trail: ${F.S} ${c.length ? `lands ${c.length}` : "keeps hunting"}`, d: "The next wave", b: pa(c.length ? `${F.S} has ${c.length} commitment${c.length === 1 ? "" : "s"} in the class, led by ${esc(pName(c.sort((a, b) => b.stars - a.stars)[0]))}.` : `${F.S} is still looking for its first commitment.`, `${F.Cl}'s pitch: "${F.q("coach", "pre")}"`, `The staff's priority: ${F.pk(["a big who can protect the rim", "shooting, shooting and more shooting", "a true point guard", "length on the wing"])}.`)}; }},
+ {k: "money", o: "pech", w: "nat", f: F => ({h: `The money behind ${F.S}`, d: "Budgets, boosters and the business of basketball", b: pa(`${F.S} spends about ${money(F.t.ops)} a year to run the program. ${F.Cl} makes ${money(F.sal)}.`, `The NIL pool sits at ${money(F.t.pool)}, ${F.t.pool > 8e6 ? "among the biggest in the sport" : "a number that has to stretch"}.`, `"${F.q("ad", F.mood === "bad" ? "bad" : "good")}" the athletic director said.`)})},
+ {k: "alumni", o: "pmehcf", w: "feat", f: F => ({h: `The old guard weighs in on ${F.S}`, d: "Former players react", b: pa(F.sit, `"${F.mood === "bad" ? "It hurts to watch. I know what this place can be." : "This feels like the old days. The building is alive."}" said a member of the program's last great team.`, `Another former player put it simply: "${F.mood === "bad" ? "Recruit better. That's it." : `Coach ${F.Cl} gets it.`}"`)})},
+ {k: "saying", o: "pmeucvsntbhf", w: "nat", f: F => ({h: `What they're saying about ${F.S}`, d: "A roundup from around the sport", b: pa(F.sit, `<b>Hoops Weekly:</b> "${F.mood === "bad" ? "A program searching for answers." : "One of the stories of the season."}"`, `<b>The Bracket Report:</b> "${F.rk ? "A protected seed if they keep it up." : "Bubble-adjacent, and that's generous."}"`, `<b>A rival broadcaster:</b> "${F.sn(F.star)} is a pro. Watch him while you can."`)})},
+ {k: "history", o: "etnu", w: "sr", f: F => { const ys = G.year - 25 - Math.floor(F.rng() * 20); return {h: `Echoes of ${ys}: ${F.S} channels its past`, d: "History doesn't repeat, but it rhymes", b: pa(F.sit, `Old-timers remember the ${ys} team: tough, unselfish, a little underrated.`, `This group has the same feel. ${F.sn(F.star)} plays like that team's star, all business.`, `Whether it ends the same way is the question.`)}; }},
+ {k: "guest", o: "pehc", w: "ed", f: F => ({h: `Guest column: ${F.C} on ${F.pk(["what this team means to me", "why I coach", "our fans"])}`, d: "In his own words", b: pa(`I've been asked a lot of questions this year. Here's what I keep coming back to.`, `"${F.q("coach")}"`, `To the people who fill our building: you matter more than you know. We feel it every night.`, `- ${F.C}`), img: "coach"})},
+ {k: "supers", o: "e", w: "beat", f: F => ({h: `Season superlatives: ${F.S}`, d: "Our awards for the year", b: pa(`<b>Most valuable:</b> ${F.nm(F.star)}, ${F.ln(F.star)}.`, `<b>Most improved:</b> ${F.nm(F.quiet)}.`, F.fr ? `<b>Best newcomer:</b> ${F.nm(F.fr)}.` : "", `<b>Best moment:</b> ${F.post >= 2 ? `the ${ROUND_NAMES[F.post]} run` : "a home win nobody saw coming"}.`, `<b>Quote of the year:</b> "${F.q("coach")}"`)})},
+ {k: "askbeat", o: "pmlb", w: "beat", f: F => ({h: "Ask the beat writer", d: "Your questions, straight answers", b: pa(`<b>Q: Biggest surprise?</b> ${F.fr ? `${F.sn(F.fr)}, the freshman.` : `${F.sn(F.quiet)}'s growth.`}`, `<b>Q: Biggest worry?</b> ${F.rt && F.rt.drk > F.rt.ork ? "The defense." : "The offense going cold."}`, `<b>Q: Is ${F.Cl} safe?</b> ${F.sec >= 55 ? "Very." : F.sec >= 30 ? "For now." : "Ask me in March."}`)})},
+ {k: "radar", o: "mus", w: "beat", f: F => ({h: `Under the radar: ${F.nm(F.quiet)}`, d: "The player who makes it work", b: pa(`Everybody talks about ${F.sn(F.star)}. Teammates talk about ${F.sn(F.quiet)}.`, `He's ${F.ln(F.quiet)}, and those numbers undersell him.`, `"${F.q("star")}" ${F.sn(F.star)} said. "And he does the stuff nobody sees."`), img: F => F.quiet})},
+ {k: "ahead", o: "pm", w: "beat", f: F => { const nx = G.sched.filter(g => (g.h === F.t.id || g.a === F.t.id) && g.a >= 0 && !g.done).slice(0, 4); return {h: `The road ahead for ${F.S}`, d: "The next stretch, game by game", b: pa(F.sit, ...nx.map(g => `<b>${weekDate(weekOf(g.r))}:</b> ${g.neu ? "vs." : g.h === F.t.id ? "vs." : "at"} ${esc(F.oppOf(g).n)}${pollRank(F.oppOf(g).id) ? ` (No. ${pollRank(F.oppOf(g).id)})` : ""}.`), `Our call: ${nx.length ? Math.max(1, Math.round(nx.length * (0.35 + F.wp * 0.5))) : 0}-${nx.length ? nx.length - Math.max(1, Math.round(nx.length * (0.35 + F.wp * 0.5))) : 0} in this stretch.`)}; }},
+ {k: "odd", o: "mse", w: "stat", f: F => ({h: "Odd numbers: the strange stats of " + F.S, d: "The figures that make you look twice", b: pa(`${F.S} is ${F.rec}${F.cpos ? `, ${pOrd(F.cpos)} in the ${F.conf}` : ""}.`, `${F.sn(F.star)} has outscored the bench ${F.pk(["by himself", "on his own", "single-handedly"])} in ${2 + Math.floor(F.rng() * 4)} games.`, `The team is ${F.pk(["undefeated when leading at halftime", "unbeaten when it makes ten threes", "a different team at home"])}.`)})},
+ {k: "pictures", o: "etnu", w: "feat", f: F => ({h: `In pictures: ${F.S}'s ${F.occ === "e" ? "season" : "big moment"}`, d: "What the camera saw", b: pa(`<i>The huddle:</i> ${F.Cl}, arms crossed, ${F.mood === "good" ? "fighting a smile" : "jaw set"}.`, `<i>The star:</i> ${F.sn(F.star)} at the free-throw line, eyes closed, before the make.`, `<i>The student section:</i> a sea of ${F.pk(["painted faces", "cardboard heads", "towels"])}.`, `<i>The bench:</i> ${F.sn(F.fr || F.quiet)} on his feet, again.`), img: "star"})},
+ {k: "rip", o: "uvntx", w: "col", f: F => ({h: "Rest in peace, doubters", d: "A eulogy for the people who wrote them off", b: pa(`We gather to remember the doubters, who passed away this week after ${F.sit.charAt(0).toLowerCase() + F.sit.slice(1)}`, `They are survived by message-board posts and a bracket that looks silly now.`, `In lieu of flowers, the family asks that you buy a ${F.S} hat.`)})},
+ {k: "letter", o: "elfbc", w: "ed", f: F => ({h: "An open letter to the fans of " + F.S, d: "From the editorial board", b: pa(`Dear ${F.S} fans,`, F.sit, F.mood === "bad" || F.mood === "gone" ? "We know it hurts. Hurting means you care, and this program needs people who care." : "Savor this. It doesn't come around every year.", `See you in the building. - The Sportsman`)})},
+ {k: "building", o: "pmu", w: "feat", f: F => { const hs = homeStrength(F.t); return {h: `The building: why ${F.S}'s home court ${hs >= 1.1 ? "is a nightmare for visitors" : hs <= 0.9 ? "needs more noise" : "matters"}`, d: "Inside the arena", b: pa(`${F.t.cap.toLocaleString()} seats. ${hs >= 1.1 ? "Every one of them loud." : "Plenty of them empty on a Tuesday."}`, `Visiting coaches ${hs >= 1.1 ? "dread the trip" : "don't lose sleep over it"}, and the numbers back it up.`, `"${F.q("fan")}" one longtime fan said.`)}; }},
+ {k: "ballot", o: "me", w: "nat", f: F => ({h: "Our mock awards ballot", d: `Where ${F.S} fits`, b: pa(`<b>All-${F.conf}:</b> ${F.nm(F.star)}${F.two && F.two !== F.star ? `, with ${F.sn(F.two)} on the second team` : ""}.`, F.fr ? `<b>Freshman of the year contender:</b> ${F.nm(F.fr)}.` : "", `<b>Coach of the year:</b> ${F.mood === "good" ? `${F.C}, on our ballot.` : "not this year."}`)})},
+ {k: "rating", o: "pmn", w: "col", f: F => ({h: `Overrated or underrated? ${F.S}`, d: "We settle it", b: pa(F.sit, F.rk && F.rt && F.rt.rk > F.rk + 8 ? "Overrated. The polls love the record; the efficiency numbers don't." : F.rt && (!F.rk || F.rt.rk < F.rk - 8) ? "Underrated. The numbers say this team is better than its ranking." : "About right, which is boring and true.", F.ahead)})},
+ {k: "countdown", o: "p", w: "beat", f: F => ({h: `Countdown to tip-off: ${pNum(3 + Math.floor(F.rng() * 5))} things to watch`, d: F.sit, b: pa(`<b>The star:</b> ${F.nm(F.star)}.`, F.fr ? `<b>The new kid:</b> ${F.nm(F.fr)}.` : "", `<b>The schedule:</b> ${F.nextTxt ? `it opens ${F.nextTxt}` : "brutal in January"}.`, `<b>The coach:</b> ${F.Cl}, year ${F.yrs + 1}.`, `<b>The goal:</b> ${F.prev && F.prev.w >= 22 ? "build on last year" : "get back to March"}.`)})},
+ {k: "brief", o: "mlsuvn", w: "beat", f: F => ({h: `Morning briefing: ${F.S}`, d: "What you need to know", b: pa(`• ${F.sit}`, F.last ? `• Last time out: ${F.lastTxt}.` : "", `• Leading scorer: ${F.nm(F.star)}, ${F.ln(F.star)}.`, `• ${F.ahead}`)})},
+ {k: "rotation", o: "ml", w: "stat", f: F => { const r = F.ps.filter(p => p.s && p.s[0]).sort((a, b) => (b.s[1] || 0) - (a.s[1] || 0)).slice(0, 5); return {h: "Inside the numbers: the rotation", d: "Who's playing, and how much", b: pa(`${F.Cl} has settled on a core. ${r.map(p => F.sn(p)).join(", ") || "The starters"} take most of the minutes.`, `The bench ${F.pk(["gives them about fifteen points a night", "is the question", "has been better than expected"])}.`, `Watch the minutes in close games. They tell you who he trusts.`)}; }},
+ {k: "frosh", o: "pm", w: "rec", f: F => ({h: F.fr ? `Freshman watch: ${F.nm(F.fr)}` : "Freshman watch: patience", d: "The newcomers", b: pa(F.fr ? `${F.nm(F.fr)} is ${F.ln(F.fr)}, and he's improving every week.` : "The freshmen are learning from the bench.", `"${F.q("coach", "pre")}" ${F.Cl} said about the young players.`), img: F => F.fr})},
+ {k: "senior", o: "e", w: "feat", f: F => ({h: F.sr ? `Senior send-off: ${F.nm(F.sr)}` : "Saying goodbye", d: "The ones who are leaving", b: pa(F.sr ? `${F.nm(F.sr)} played his last game for ${F.S}. He leaves as ${F.ln(F.sr)}.` : "Every season ends with goodbyes.", `"I'll miss the locker room more than the games," he said.`, `${F.Cl}: "He changed this program. I mean that."`), img: F => F.sr})},
+ {k: "predict", o: "p", w: "ed", f: F => { const b = Math.round((F.prev ? F.prev.w : 17) * 0.6 + (F.rk ? 25 - F.rk * 0.3 : 16) * 0.4); return {h: "Our staff predicts " + F.S + "'s season", d: "Four writers, four records", b: pa(`<b>${PW.beat[0]}:</b> ${b + 1}-${31 - b - 1}.`, `<b>${PW.col[0]}:</b> ${b - 2}-${31 - b + 2}. "I've been burned before."`, `<b>${PW.nat[0]}:</b> ${b}-${31 - b}.`, `<b>${PW.stat[0]}:</b> ${b + 2}-${31 - b - 2}. "The model likes them."`)}; }},
+ {k: "sliding", o: "ecf", w: "col", f: F => ({h: "Sliding doors: what if " + F.S + " had " + F.pk(["made one more shot", "stayed healthy", "kept its star"]) + "?", d: "A thought experiment", b: pa(F.sit, `Imagine ${F.sn(F.star)} hits the shot in that one-point loss in February. Different seed, different draw, different ending.`, `Seasons turn on inches. This one did.`)})},
+ // hires
+ {k: "presser", o: "h", w: "beat", f: F => ({h: `${F.C} introduced at ${F.S}: "${PFILL(F.pk(PQ.coach.hire), F)}"`, d: "The introductory press conference", b: pa(F.sit, `${F.Cl} stood at the podium in a new tie the color of his new school. He signed a ${F.cy}-year deal worth ${money(F.sal)} a year.`, `"${F.q("coach")}" he said.`, `The athletic director: "${F.q("ad")}"`, F.ahead), img: "coach"})},
+ {k: "whois", o: "h", w: "nat", f: F => ({h: `Who is ${F.C}? What ${F.S} is getting`, d: "An explainer", b: pa(`<b>His record:</b> ${F.cw0}-${F.cl0} as a head coach${F.stops > 1 ? `, with ${F.stops - 1} previous stop${F.stops > 2 ? "s" : ""}` : ""}.`, `<b>His style:</b> ${G.strat && G.strat.pace >= 1 ? "fast, aggressive, lots of threes" : "deliberate, physical, defense first"}.`, `<b>His reputation:</b> ${G.me.rep >= 70 ? "one of the best in the business" : G.me.rep >= 45 ? "a rising name" : "a bet on potential"}.`, `<b>The challenge:</b> ${F.prev ? `a program coming off ${F.prev.w}-${F.prev.l}` : "high expectations"}.`)})},
+ {k: "gradehire", o: "h", w: "col", f: F => ({h: `Grading the hire: ${F.S} gets ${G.me.rep >= 70 ? "an A" : G.me.rep >= 50 ? "a B-plus" : "a solid B"}`, d: "Our columnist's verdict", b: pa(F.sit, `${G.me.rep >= 70 ? "Home run. This is a coach other schools wanted." : "Smart, if not splashy. The fit is good."}`, `The risk: ${F.pk(["recruiting at a new level", "the timeline fans expect", "an unfamiliar league"])}.`)})},
+ {k: "first100", o: "hp", w: "sr", f: F => ({h: `${F.C}'s first ${F.occ === "h" ? "days" : "months"} at ${F.S}`, d: "Early returns", b: pa(`He has met every player individually, ${F.pk(["twice", "over breakfast", "at their homes"])}.`, `The practice schedule changed on day one. So did the music in the weight room.`, `"${F.q("star", "pre")}" ${F.sn(F.star)} said.`)})},
+ // contracts
+ {k: "deal", o: "c", w: "nat", f: F => ({h: `Inside the deal: ${F.C}'s new contract`, d: "The numbers, and what they mean", b: pa(F.sit, `<b>Length:</b> ${F.cy} years. <b>Salary:</b> ${money(F.sal)} a year.`, `<b>The buyout:</b> about ${money(Math.round(F.sal * F.cy * 0.5 / 1e4) * 1e4)} if he leaves early, a number meant to scare off suitors.`, `"${F.q("ad")}" the athletic director said.`)})},
+ {k: "paid", o: "c", w: "col", f: F => ({h: "Paid in full: " + F.S + " made the right call", d: "Our columnist on the extension", b: pa(F.sit, `Coaches like ${F.Cl} don't stay available. ${F.S} didn't wait to find out who else was calling.`, `"${F.q("coach")}"`)})},
+ {k: "stayed", o: "c", w: "feat", f: F => ({h: `Why ${F.C} stayed`, d: "The pitch from the other side, and why he said no", b: pa(`Other schools called. They always do.`, `${F.Cl} listened, then signed: ${F.cy} more years.`, `"${F.q("coach")}"`), img: "coach"})},
+ // departures
+ {k: "farewell", o: "f", w: "col", f: F => ({h: `Farewell, ${F.C}`, d: "A column", b: pa(F.sit, `His record here: ${F.ss ? `${F.cw0}-${F.cl0} overall` : ""}. The numbers weren't good enough. The man was better than the numbers.`, `"${F.q("coach")}"`)})},
+ {k: "wrong", o: "fbl", w: "nat", f: F => ({h: `What went wrong at ${F.S}`, d: "An autopsy", b: pa(F.sit, `<b>Recruiting:</b> ${F.pk(["the classes never matched the expectations", "they missed on the big targets", "too many misses at point guard"])}.`, `<b>Close games:</b> ${F.pk(["they lost too many of them", "the late-game offense stalled", "free throws haunted them"])}.`, `<b>The fit:</b> ${F.pk(["the system never matched the roster", "the league got tougher", "injuries piled up"])}.`)})},
+ {k: "search", o: "f", w: "beat", f: F => ({h: `The search begins: who's next at ${F.S}?`, d: "Early names to watch", b: pa(F.sit, `The athletic director: "${F.q("ad")}"`, `Expect a coach with ${F.pk(["head-coaching experience", "recruiting ties in the region", "a defensive reputation"])}. Expect it fast.`)})},
+ // events
+ {k: "gamer", o: "uvt", w: "beat", f: F => ({h: F.pk([`${F.S} stuns ${F.oppS}`, `${F.S} takes down ${F.oppS}`, `Statement made: ${F.S} beats ${F.oppS}`]), d: F.ev.sc ? `Final: ${F.ev.sc}` : "Final", b: pa(F.sit, `${F.sn(F.star)} led the way. "${F.q("star")}"`, `${F.Cl} kept it short: "${F.q("coach")}"`, F.ahead)})},
+ {k: "streak", o: "s", w: "beat", f: F => ({h: `Streak watch: ${F.S} makes it ${F.sk} straight`, d: "How long can it last?", b: pa(F.sit, `The last loss feels like a long time ago.`, `"${F.q("coach")}" ${F.Cl} said, refusing to talk about the streak.`, F.ahead)})},
+ {k: "top", o: "n", w: "nat", f: F => ({h: `Top of the world: ${F.S} is No. 1`, d: "The view from the top", b: pa(F.sit, `It's the first time ${F.S} has been No. 1 since ${G.year - 3 - Math.floor(F.rng() * 20)}.`, `"${F.q("coach")}"`, `Now everybody's best shot comes at them. ${F.ahead}`)})},
+ {k: "heat", o: "bl", w: "col", f: F => ({h: `Temperature check: how hot is ${F.Cl}'s seat?`, d: "We take the reading", b: pa(F.sit, `Our reading: ${F.sec >= 45 ? "warm, not hot" : F.sec >= 25 ? "hot" : "scorching"}.`, `"${F.q("ad", "bad")}" the athletic director said, which is not a vote of confidence.`, `What saves him: ${F.pk(["a run in the conference tournament", "beating the rival", "a strong finish"])}.`)})},
+ {k: "champs", o: "t", w: "sr", f: F => ({h: F.ev.k === "natl" ? `CHAMPIONS: ${F.S} wins it all` : F.ev.k === "ff" ? `${F.S} punches its Final Four ticket` : `${F.S} are ${F.conf} champions`, d: "A special edition", b: pa(F.sit, `${F.sn(F.star)}: "${F.q("star")}"`, `${F.Cl}: "${F.q("coach")}"`, `They'll hang a banner for this one.`), img: "star"})},
+ {k: "bubble", o: "b", w: "nat", f: F => ({h: F.ev.k === "snub" ? `Snubbed: ${F.S} left out of the field` : `${F.S} is running out of time`, d: F.ev.k === "snub" ? "The committee said no" : "The math, and the mood", b: pa(F.sit, F.net ? `A NET of ${F.net} wasn't enough.` : "", `"${F.q("coach")}"`)})},
+ {k: "haul", o: "r", w: "rec", f: F => ({h: `Signing day haul: ${F.S} reels in a ${F.ev.rk && F.ev.rk <= 10 ? "top-10" : F.ev.rk <= 25 ? "top-25" : "solid"} class`, d: "The newcomers", b: pa(F.sit, F.ev.top ? `The headliner: ${esc(F.ev.top)}.` : "", `"${F.q("coach", "pre")}"`)})},
+ {k: "kingmaker", o: "a", w: "nat", f: F => ({h: F.ev.ok ? `Kingmaker: ${F.C} reshapes the map` : `Overplayed: ${F.S}'s realignment gamble backfires`, d: "Realignment", b: pa(F.sit, F.ev.ok ? "Fans are thrilled. Recruits noticed." : "The presidents remembered.", `"${F.q("ad")}"`)})},
+ {k: "mile", o: "x", w: "sr", f: F => ({h: `${F.C} reaches ${F.ev.n || F.cw0} wins`, d: "A milestone", b: pa(F.sit, `He did it in his ${pOrd(F.yrs + 1)} season at ${F.S}.`, `"${F.q("coach")}"`), img: "coach"})},
+ {k: "turn", o: "lm", w: "beat", f: F => ({h: `Can ${F.S} turn it around?`, d: "Three reasons for hope, two for worry", b: pa(F.sit, `<b>Hope:</b> ${F.sn(F.star)}. <b>Hope:</b> the schedule softens. <b>Hope:</b> they're healthy.`, `<b>Worry:</b> close games. <b>Worry:</b> confidence.`, F.ahead)})},
+];
+// ---------- issuing ----------
+function paperInit() { if (!G.paper) G.paper = {a: [], used: {}, n: 0, got: {}, unread: -1}; return G.paper; }
+function paperPick(occ) {
+ const PP = paperInit(), hist = G.me.seasons.filter(s => s.tid === G.me.tid).length, L = PFMT.filter(f => f.o.includes(occ) && (f.k !== "timeline" || hist >= 1)); if (!L.length) return PFMT[0];
+ const age = f => PP.used[f.k] === undefined ? -999 : PP.used[f.k];
+ const sorted = L.slice().sort((a, b) => age(a) - age(b)), cut = sorted.slice(0, Math.max(1, Math.ceil(sorted.length / 2)));
+ return cut[Math.floor(R() * cut.length)];
+}
+function paperIssue(occ, ev, key) {
+ if (!G || !G.me) return null; const PP = paperInit(); key = key || occ + ":" + G.year;
+ if (PP.got[key]) return null;
+ const fm = paperPick(occ), F = pfF(occ, ev);
+ let x; try { x = fm.f(F); } catch (e) { noteSimError && noteSimError(e); x = PFMT[0].f(F); }
+ const img = typeof x.img === "function" ? x.img(F) : x.img === "star" ? F.star : x.img === "coach" ? "coach" : x.img;
+ PP.n++; PP.used[fm.k] = PP.n; PP.got[key] = 1;
+ const art = {id: PP.n, y: G.year, wk: G.wk, ph: G.phase, occ, k: fm.k, h: x.h, d: x.d, w: fm.w, b: x.b.filter(Boolean), q: x.q || null, img: img && img.id !== undefined ? img.id : img === "coach" ? "coach" : null, tid: G.me.tid};
+ PP.a.push(art); if (PP.a.length > 80) PP.a.splice(0, PP.a.length - 80);
+ PP.unread = art.id;
+ addNews(`The Sportsman: "${String(art.h).replace(/<[^>]+>/g, "").replace(/&#39;/g, "'").replace(/&amp;/g, "&")}"`, "paper");
+ return art;
+}
+// stories that happen: called after each of your games and at the end of each week
+function paperAfterGame(g) {
+ if (!G.me || !g || !g.done) return; const me = G.me.tid, won = (g.h === me ? g.hs > g.as : g.as > g.hs), opp = g.h === me ? g.a : g.h, ork = pollRank(opp), mrk = pollRank(me);
+ const sc = `${Math.max(g.hs, g.as)}-${Math.min(g.hs, g.as)}`;
+ if (won && ork && ork <= 10 && (!mrk || mrk > ork + 8)) paperIssue("u", {opp, ork, sc}, "u:" + G.year + ":" + g.id);
+ else if (won && g.rv && G.phase === "season") paperIssue("v", {opp, ork, sc}, "v:" + G.year);
+ const tot = G.me.w + T(me).w; if (won && tot % 100 === 0 && tot > 0) paperIssue("x", {n: tot}, "x:" + tot);
+}
+function paperWeek() {
+ if (!G.me || G.phase !== "season") return; const t = T(G.me.tid);
+ const PP = paperInit();
+ if (G.wk >= 8 && !PP.got["m:" + G.year]) { paperIssue("m"); return; }
+ const recent = PP.a.length && PP.a[PP.a.length - 1].y === G.year && G.wk - PP.a[PP.a.length - 1].wk < 2; if (recent) return;
+ const F = pfF("s");
+ if (pollRank(t.id) === 1) { paperIssue("n", {}, "n:" + G.year); return; }
+ if (F.skw === true && F.sk >= 7) { paperIssue("s", {}, "s:" + G.year + ":" + Math.floor(F.sk / 7)); return; }
+ if (F.skw === false && F.sk >= 4) { paperIssue("l", {}, "l:" + G.year + ":" + Math.floor(F.sk / 4)); return; }
+ if (G.wk === 12 && G.me.sec < 28) paperIssue("b", {k: "hot"}, "b:" + G.year);
+}
+// ---------- reading it ----------
+function paperCard() {
+ const PP = G.paper; if (!PP || PP.unread < 0) return "";
+ const a = PP.a.find(x => x.id === PP.unread); if (!a) return "";
+ return `<section class="card spm" data-act="paper" data-k="${a.id}"><div class="spm-mast">The Sportsman</div><h3 class="spm-h">${a.h}</h3><p class="small muted">${a.d}</p><div class="rowx">${btn("paper", "Read the story", {k: a.id, c: "sm pri"})}${btn("paperarch", "All issues", {c: "sm"})}</div></section>`;
+}
+function paperDate(a) { return a.ph === "season" ? `${weekDate(a.wk)}, ${a.y - (a.wk < 9 ? 1 : 0)}` : a.ph === "preseason" ? `Nov. 1, ${a.y - 1}` : ["ctourn", "selection", "ncaa"].includes(a.ph) ? `March ${a.ph === "ncaa" ? 28 : 15}, ${a.y}` : `April ${20}, ${a.y}`; }
+function mPaper(m) {
+ const PP = paperInit(), a = PP.a.find(x => x.id === +m.id);
+ if (!a) return mPaperArch();
+ if (PP.unread === a.id) PP.unread = -1;
+ const W = PW[a.w] || PW.beat, p = a.img !== null && a.img !== "coach" ? G.P[a.img] : null;
+ const pic = p ? `<figure class="sp-fig">${face(p, 120)}<figcaption>${esc(pName(p))}${p.tid >= 0 ? `, ${esc(T(p.tid).n)}` : ""}</figcaption></figure>` : a.img === "coach" ? `<figure class="sp-fig sp-coach">${mono(a.tid, 96)}<figcaption>${esc(G.me.name)}, head coach</figcaption></figure>` : "";
+ const idx = PP.a.indexOf(a), more = PP.a.slice(Math.max(0, idx - 3), idx).reverse();
+ return `<div class="sp"><div class="sp-mast"><div class="sp-top"><span>Vol. ${a.y - G.me.start + 1}</span><span>No. ${a.id}</span><span>$2.00</span></div><h1 class="sp-name">The Sportsman</h1><div class="sp-date">${paperDate(a)} · College Basketball</div></div>
+  <article class="sp-art"><h2 class="sp-h">${a.h}</h2><p class="sp-d">${a.d}</p><p class="sp-by">By ${W[0]}, ${W[1]}</p>${pic}
+   <div class="sp-body">${a.b.map((x, i) => `<p${i === 0 ? ' class="sp-first"' : ""}>${x}</p>`).join("")}${a.q ? `<blockquote class="sp-q">“${esc(a.q.t)}”<cite>${esc(a.q.by)}</cite></blockquote>` : ""}</div></article>
+  ${more.length ? `<div class="sp-more"><b>Earlier in The Sportsman</b>${more.map(x => `<button class="link" data-act="paper" data-k="${x.id}">${x.h}</button>`).join("")}</div>` : ""}
+  <div class="rowx sp-nav">${btn("paperarch", "All issues", {c: "sm"})}${btn("close", "Close", {c: "sm pri"})}</div></div>`;
+}
+function mPaperArch() {
+ const PP = paperInit(), ys = [...new Set(PP.a.map(a => a.y))].sort((a, b) => b - a);
+ return `${sheetHead("The Sportsman", `${PP.a.length} stor${PP.a.length === 1 ? "y" : "ies"} about your program`)}${ys.map(y => `<section class="card"><h2 class="ttl">${seasonLbl(y)}</h2><div class="list">${PP.a.filter(a => a.y === y).reverse().map(a => `<button class="li click sp-li" data-act="paper" data-k="${a.id}"><span class="grow"><b>${a.h}</b><small>${paperDate(a)} · ${(PW[a.w] || PW.beat)[0]}</small></span></button>`).join("")}</div></section>`).join("") || '<section class="card"><p class="small muted">Nothing yet. The Sportsman writes about you at least three times a season.</p></section>'}`;
+}
+
 /* ============ UI frame: top bar, progress, tabs, call-to-action, shared widgets ============ */
 const ICON = {
  home: '<path d="M3.5 11 12 4.5l8.5 6.5v8.5a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
@@ -7622,7 +7987,7 @@ function closeModal() {
 }
 function renderModal() {
  const m = UI.modal, el = $("#modal"); if (!m) return;
- const f = {neg: mNeg, capt: mCaptains, simto: simAheadSheet, gloss: mGlossary, keys: mKeys, careers: mCareers, player: mPlayer, box: mBox, game: mGame, menu: mMenu, how: mHow, hall: mHall, prospect: mProspect, offer: mOffer, confirm: mConfirm, backup: mBackup, history: mHistory, scout: mScout, share: mShare}[m.k];
+ const f = {paper: mPaper, neg: mNeg, capt: mCaptains, simto: simAheadSheet, gloss: mGlossary, keys: mKeys, careers: mCareers, player: mPlayer, box: mBox, game: mGame, menu: mMenu, how: mHow, hall: mHall, prospect: mProspect, offer: mOffer, confirm: mConfirm, backup: mBackup, history: mHistory, scout: mScout, share: mShare}[m.k];
  const full = m.k === "game", old = el.querySelector(".sheet"), keep = old && el.dataset.k === m.k + (m.id || "") + (m.k === "game" && UI.game ? UI.game.stage + (UI.game.dec || "") : "") ? old.scrollTop : 0;
  el.innerHTML = `<div class="sheet${full ? " full" : ""}" role="dialog" aria-modal="true">${f(m)}</div>`;
  el.dataset.k = m.k + (m.id || "") + (m.k === "game" && UI.game ? UI.game.stage + (UI.game.dec || "") : "");
@@ -7893,11 +8258,12 @@ function bidOdds(t) {
 }
 function rHome() {
  const P = G.phase, off = {review: rReview, jobs: rJobs, draft: rDraft, realign: rRealign, draftdec: rDraftDec, departures: rDepartures, portal: rPortal, signing: rSigning, develop: rDevelop, budget: rBudgetPhase, schedule: rSchedule, summer: rSummer, over: rOver}[P];
- if (off) return offBoard() + off();
+ if (off) return offBoard() + paperCard() + off();
  if (DASH_PH.includes(P)) return rDashboard();
  const t = T(G.me.tid), out = [];
  out.push(tipBox("home1", "Each week you can play or sim your games, spend recruiting points, and answer what comes up around the program. The lit button at the bottom always moves the calendar forward."));
  if (G.lastEv) { out.push(`<div class="banner ${G.lastEv.ok ? "ok" : "no"}"><span>${esc(G.lastEv.t)}: “${esc(G.lastEv.l)}” ${G.lastEv.ok ? "worked" : "backfired"}. ${esc(cap1(G.lastEv.txt))}.</span></div>`); }
+ out.push(paperCard());
  if (G.ev) out.push(eventCard());
  if (G.case) out.push(caseCard());
  if (banned(G.me.tid) && ["season", "preseason", "ctourn"].includes(P)) out.push('<div class="banner no">Your program is banned from the postseason this year. Every game counts for next season.</div>');
@@ -8082,12 +8448,13 @@ function posTag(p) { return `<span class="pill c pos">${POS[p.pos]}</span>`; }
 function rPortal() {
  const P = G.portal, me = T(G.me.tid), need = teamNeed(me), poolLeft = me.pool - payroll(me) - sum(Object.keys(P.offers).map(portalCost)) - (G.rc ? sum(G.rc.list.map(id => G.P[id]).filter(p => p && p.cm === me.id).map(p => p.off || 0)) : 0);
  const pf = UI.pf === undefined ? -1 : UI.pf;
- const list = P.pool.map(id => G.P[id]).filter(p => p && p.tid === -2 && (pf < 0 || p.pos === pf || (pf === 9 && p.pro))).slice(0, 60);
+ const cps = pf === 8 ? coordPicks("portal") : null;
+ const list = P.pool.map(id => G.P[id]).filter(p => p && p.tid === -2 && (pf < 0 || p.pos === pf || (pf === 9 && p.pro) || (pf === 8 && cps.includes(p.id)))).slice(0, 60);
  return `${tipBox("portal", "The portal stays open for three windows. Make offers, then close the window: each player picks the best deal he has. Players you don't sign may still be there next window, unless someone else gets them first.")}
   <section class="card"><h2 class="ttl">Window ${P.round} of 3</h2><div class="kpis">${kpi(Math.max(0, need), "Can still sign")}${kpi(money(poolLeft), "NIL left")}${kpi(Object.keys(P.offers).length, "Offers out")}${kpi(P.mine.length, "Signed")}</div>
    ${P.log.filter(x => !/over your offer/.test(x)).length ? `<div class="small muted">${P.log.filter(x => !/over your offer/.test(x)).slice(-6).map(esc).join("<br>")}</div>` : ""}</section>
-  ${portalClassCard()}${portalResults(P)}${promiseBook()}
-  <div class="chips">${[-1, 0, 1, 2, 3, 4].concat(P.pool.some(id => G.P[id] && G.P[id].pro) ? [9] : []).map(k => `<button class="chip" data-act="pf" data-k="${k}" aria-pressed="${pf === k}">${k < 0 ? "All" : k === 9 ? "Former pros" : POS[k]}</button>`).join("")}</div>
+  ${coordCard("portal")}${portalClassCard()}${portalResults(P)}${promiseBook()}
+  <div class="chips">${[-1, 0, 1, 2, 3, 4].concat(P.pool.some(id => G.P[id] && G.P[id].pro) ? [9] : []).concat([8]).map(k => `<button class="chip" data-act="pf" data-k="${k}" aria-pressed="${pf === k}">${k < 0 ? "All" : k === 9 ? "Former pros" : k === 8 ? "Coordinator's picks" : POS[k]}</button>`).join("")}</div>
   <section class="card"><div class="list">${list.map(p => portalRow(p, need, poolLeft)).join("") || '<div class="li small muted">No one left at this position.</div>'}</div></section>`;
 }
 // every offer you made, and what the player did with it, newest window first
@@ -8342,6 +8709,7 @@ function dashMore() { return loadJ("mg_prefs", {}).dmore === 1; }
 function rDashboard() {
  const P = G.phase, t = T(G.me.tid), feat = [];
  if (G.lastEv) feat.push(`<div class="banner ${G.lastEv.ok ? "ok" : "no"}"><span>${esc(G.lastEv.t)}: “${esc(G.lastEv.l)}” ${G.lastEv.ok ? "worked" : "backfired"}. ${esc(cap1(G.lastEv.txt))}.</span></div>`);
+ feat.push(paperCard());
  if (G.ev) feat.push(eventCard());
  if (G.case) feat.push(caseCard());
  if (banned(G.me.tid) && ["season", "preseason", "ctourn"].includes(P)) feat.push('<div class="banner no">Your program is banned from the postseason this year. Every game counts for next season.</div>');
@@ -8867,13 +9235,13 @@ function prospectStatus(p) {
 }
 function rBoard() {
  const ps = G.rec.board.map(id => G.P[id]).filter(Boolean).sort((a, b) => prospectRank(b) - prospectRank(a));
- if (!ps.length) return `<section class="card"><p class="small muted">Your board is empty. Add prospects from the finder.</p>${btn("sub", "Find prospects", {k: "find"})}</section>`;
- return ps.map(p => prospectCard(p)).join("");
+ if (!ps.length) return `${coordCard("rec")}<section class="card"><p class="small muted">Your board is empty. Add prospects from the finder.</p>${btn("sub", "Find prospects", {k: "find"})}</section>`;
+ return coordCard("rec") + ps.map(p => prospectCard(p)).join("");
 }
 function prospectCard(p) {
  const od = p.sg ? {} : commitOdds(p), mine = od[G.me.tid], ids = Object.keys(od).map(Number).sort((a, b) => od[b] - od[a]).slice(0, 4);
  const done = p.sg || (p.cm >= 0 && isMe(p.cm));
- return `<section class="card ${isMe(p.cm) ? "flat" : ""}"><div class="rowx">${face(p, 40)}${posTag(p)}<div class="grow"><b class="click" data-act="prospect" data-k="${p.id}">${esc(pName(p))}</b><div class="small muted">${stars(p.stars)}, ${htStr(p.ht)}, ${p.st === "INTL" ? "International" : p.st}, OVR ${rt(shownOvr(p))} POT ${rt(potLabel(p, p.sc >= 2))}</div>${p.rk || pbFits(p) || tieOf(p) ? `<div class="small rkline">${rankTag(p)} ${rankLine(p)} ${pbTag(p)}</div>` : ""}</div>${prospectStatus(p)}</div>
+ return `<section class="card ${isMe(p.cm) ? "flat" : ""}"><div class="rowx">${face(p, 40)}${posTag(p)}<div class="grow"><b class="click" data-act="prospect" data-k="${p.id}">${esc(pName(p))}</b><div class="small muted">${stars(p.stars)}, ${htStr(p.ht)}, ${p.st === "INTL" ? "International" : p.st}, OVR ${rt(shownOvr(p))} POT ${rt(potLabel(p, p.sc >= 2))}</div>${p.rk || pbFits(p) || tieOf(p) || coordTag(p) ? `<div class="small rkline">${rankTag(p)} ${rankLine(p)} ${pbTag(p)}</div>` : ""}</div>${prospectStatus(p)}</div>
   ${predLine(p) ? `<div class="small muted pred">${predLine(p)}</div>` : ""}
   <details class="more"><summary class="small link">What he wants, make-up and the battle for him</summary>${profileCard(p, true)}${p.sc >= 1 && tr(p).length ? `<div class="rowx">${traitPills(p)}</div>` : p.sc < 1 ? '<div class="small muted">Scout him to learn his make-up.</div>' : ""}
   ${p.sc >= 2 ? `<div class="small">Asks about ${money(p.v)} NIL</div>` : ""}
@@ -8889,13 +9257,14 @@ function rFind() {
  let ps = G.rc.list.map(id => G.P[id]).filter(p => p && !p.sg);
  if (F.s) ps = ps.filter(p => p.stars === F.s); if (F.pos >= 0) ps = ps.filter(p => p.pos === F.pos);
  if (F.near) ps = ps.filter(p => proximity(p.st, me.st) >= 0.6); if (F.open) ps = ps.filter(p => p.cm < 0);
+ if (F.cp) { const L = coordPicks("rec"); ps = ps.filter(p => L.includes(p.id)); }
  ps.sort((a, b) => prospectRank(b) - prospectRank(a)); ps = ps.slice(0, 40);
  const lvl = teamLevel(me);
- return `<div class="chips">${[0, 5, 4, 3, 2].map(s => `<button class="chip" data-act="rf" data-k="s" data-k2="${s}" aria-pressed="${F.s === s}">${s ? s + "-star" : "All"}</button>`).join("")}</div>
- <div class="chips">${[-1, 0, 1, 2, 3, 4].map(k => `<button class="chip" data-act="rf" data-k="pos" data-k2="${k}" aria-pressed="${F.pos === k}">${k < 0 ? "All positions" : POS[k]}</button>`).join("")}<button class="chip" data-act="rf" data-k="near" aria-pressed="${F.near}">Near ${me.st}</button><button class="chip" data-act="rf" data-k="open" aria-pressed="${F.open}">Uncommitted</button></div>
+ return `${coordCard("rec")}<div class="chips">${[0, 5, 4, 3, 2].map(s => `<button class="chip" data-act="rf" data-k="s" data-k2="${s}" aria-pressed="${F.s === s}">${s ? s + "-star" : "All"}</button>`).join("")}</div>
+ <div class="chips">${[-1, 0, 1, 2, 3, 4].map(k => `<button class="chip" data-act="rf" data-k="pos" data-k2="${k}" aria-pressed="${F.pos === k}">${k < 0 ? "All positions" : POS[k]}</button>`).join("")}<button class="chip" data-act="rf" data-k="near" aria-pressed="${F.near}">Near ${me.st}</button><button class="chip" data-act="rf" data-k="open" aria-pressed="${F.open}">Uncommitted</button><button class="chip" data-act="rf" data-k="cp" aria-pressed="${!!F.cp}">Coordinator's picks</button></div>
  <section class="card"><div class="list">${ps.map(p => { const fit = levelPenalty(p, me) > 8 ? '<span class="pill l">Reach</span>' : prospectLevel(p) < lvl - 12 ? '<span class="pill">Below level</span>' : '<span class="pill w">Good fit</span>';
   const on = G.rec.board.includes(p.id);
-  return `<div class="li">${posTag(p)}<div class="grow"><b class="click" data-act="prospect" data-k="${p.id}">${esc(pName(p))}</b><small>${p.rk ? `${rankTag(p)} #${p.rk}, #${p.prk} ${POS[p.pos]} · ` : ""}${stars(p.stars)}, ${p.st}, OVR ${rt(shownOvr(p))} POT ${rt(potLabel(p, p.sc >= 2))}${p.cm >= 0 ? ", committed to " + esc(abbr(T(p.cm).n)) : ""}${fillsNeed(p) ? ' <span class="pill a">Fills a need</span>' : ""}${pbFits(p) ? " " + pbTag(p) : ""}</small></div>${fit}${btn(on ? "unboard" : "board", on ? "On board" : "Add", {k: p.id, c: "sm", pressed: on})}</div>`; }).join("") || '<div class="li small muted">No prospects match.</div>'}</div></section>`;
+  return `<div class="li">${posTag(p)}<div class="grow"><b class="click" data-act="prospect" data-k="${p.id}">${esc(pName(p))}</b><small>${p.rk ? `${rankTag(p)} #${p.rk}, #${p.prk} ${POS[p.pos]} · ` : ""}${stars(p.stars)}, ${p.st}, OVR ${rt(shownOvr(p))} POT ${rt(potLabel(p, p.sc >= 2))}${p.cm >= 0 ? ", committed to " + esc(abbr(T(p.cm).n)) : ""}${fillsNeed(p) ? ' <span class="pill a">Fills a need</span>' : ""}${pbFits(p) || tieOf(p) || coordTag(p) ? " " + pbTag(p) : ""}</small></div>${fit}${btn(on ? "unboard" : "board", on ? "On board" : "Add", {k: p.id, c: "sm", pressed: on})}</div>`; }).join("") || '<div class="li small muted">No prospects match.</div>'}</div></section>`;
 }
 function mProspect(m) { const p = G.P[m.id]; if (!p) return sheetHead("Prospect"); return faceHead(p, esc(pName(p)), `${stars(p.stars)} ${POS[p.pos]}, Class of ${G.rc ? G.rc.y - 1 : ""}${p.recl ? ", reclassified" : ""}`) + prospectCard(p) + tieCard(p) + predCard(p) + `<section class="card flat"><h2 class="ttl">Ratings${p.sc >= 2 ? "" : " (estimated: scout him for exact numbers)"}</h2><div class="ratings">${AK.map((k, i) => { const v = p.sc >= 2 || arch().scout ? p.r[i] : Math.round(p.r[i] / 5) * 5; return `<div class="rat"><span>${ALBL[i]}</span><b class="num">${p.sc >= 2 || arch().scout ? v : "~" + v}</b>${meter(v)}</div>`; }).join("")}</div></section>`; }
 function mOffer(m) {
@@ -9308,6 +9677,7 @@ function gameSimRest() { const U = UI.game; if (!U || !U.gs) return; U.auto = 1;
 function gameDecide(i) { try { gameDecide0(i); } catch (e) { noteSimError(e); gameQuick(); } }
 function gameDecide0(i) {
  const U = UI.game, g = G.sched[U.gid], ui = sideOf(g), gs = U.gs, sd = gs.s[ui], o = U.opts[i];
+ if (!o) { if (U.dec === "play") act("gplaynone"); return; } // the playbook has no list of options: no pick means "let them play"
  if (o.dis) return;
  if (o.to) { U.calls = (U.calls || []).concat([`${perLbl(gs.per, gs.clock, gs.q)}: Timeout`]); U.dec = null; U.cpuMsg = ""; liveTimeout(); return; } // a real timeout: make the call and the subs yourself
  if (U.dec === "late" && U.lateFx) undoAdj(sd, U.lateFx.eff, U.lateFx.k);
@@ -9909,7 +10279,7 @@ async function backupCode() { const txt = packG(); return "mg1." + (await gz(txt
 function mMenu() {
  const pr = loadJ("mg_prefs", {});
  return `${sheetHead("Menu")}<div class="stack">
-  ${G && G.me ? `<p class="small muted">${saveStatus()}</p>` + btn("saveNow", "Save now", {}) : ""}${btn("careers", "Careers and save slots", {})}${btn("how", "How it works", {})}${btn("glossary", "Glossary", {})}${window.matchMedia && matchMedia("(pointer: fine)").matches ? btn("keys", "Keyboard shortcuts", {}) : ""}${btn("hallview", "Hall of fame and badges", {})}${G && G.me ? btn("dlnow", "Download a backup file", {}) : ""}${btn("backup", "Backup code and restore", {})}
+  ${G && G.me ? `<p class="small muted">${saveStatus()}</p>` + btn("saveNow", "Save now", {}) : ""}${btn("careers", "Careers and save slots", {})}${G && G.me ? btn("paperarch", "The Sportsman: every story about you", {}) : ""}${btn("how", "How it works", {})}${btn("glossary", "Glossary", {})}${window.matchMedia && matchMedia("(pointer: fine)").matches ? btn("keys", "Keyboard shortcuts", {}) : ""}${btn("hallview", "Hall of fame and badges", {})}${G && G.me ? btn("dlnow", "Download a backup file", {}) : ""}${btn("backup", "Backup code and restore", {})}
   ${btn("pref", `Animations: ${pr.anim === "off" ? "off" : "on"}`, {k: "anim"})}${btn("pref", `Tips: ${pr.tips === false ? "off" : "on"}`, {k: "tips"})}
   ${G && G.me ? btn("dmore", dashMore() ? "Home screen: full view (switch to simple)" : "Home screen: simple view (switch to full)", {k: dashMore() ? 0 : 1}) : ""}
   ${G && G.me ? btn("cmode", coachMode() ? "Mode: Coach mode (staff runs the business side)" : "Mode: GM mode (you make every call)", {}) : ""}
@@ -9951,6 +10321,8 @@ function mHow() {
  <p><b>Scheduling calls.</b> In the summer scheduling step, each open week has "Call another school." Pick any program outside your conference and a format (you host, you visit, a neutral site or a home-and-home), see their terms and the chance they agree, then ask for more money or sweeten the offer. You get five calls a summer; a school that says no won't take another call until next year.</p>
  <p><b>Realignment push.</b> Coaches in power conferences can try to redraw the map at the offseason Conference changes step: merge two leagues into a mega-conference or lead a breakaway of the biggest brands. Your odds depend on your program's clout and your reputation. Success brings fans, donors and a recruiting bump; failure can get you voted out of your league, and you'll have to take whatever league will have you. Put it on the agenda from Program, Conference so the offseason stops there.</p>
  <p><b>Signing papers.</b> When a recruit commits, a mock athlete agreement pops up with his aid, revenue share and both signatures. ${loadJ("mg_prefs", {}).sig === "off" ? `They're turned off. ${btn("sigon", "Turn them back on", {c: "sm"})}` : "Tap \"Don't show these\" on one to turn them off."}</p>
+ <p><b>The Sportsman.</b> The local paper covers you: a season preview at tip-off, a midseason report and a season in review, plus stories when you're hired, sign a new contract, pull an upset, beat your rival, go on a streak, reach No. 1, win a title, land a top class, get snubbed or get fired. Seventy story formats rotate, from Q&As and report cards to mailbags, oral histories and point/counterpoint debates. New stories show up on Home; every story is in the menu.</p>
+ <p><b>Recruiting coordinator's report.</b> On the recruiting board, the finder and the transfer portal, your recruiting coordinator lists who's leaving, where next season's roster is thin (positions and skills like shooting, rim protection or rebounding) and the players he'd chase. "Coordinator's picks" filters the list to his targets. A better coordinator reads players and needs more accurately; a weak one guesses.</p>
  <p><b>Betting lines.</b> Every game you play has a point spread, an over/under and a moneyline, built from both teams' current ratings (injured and suspended players are already out of the rotation), the home building's strength or the neutral-site crowd split, travel and rest. You'll see them on your schedule, the pregame screen and the scorebug; the line locks at tip-off, and afterward your schedule shows whether you covered and whether the game went over. Your record against the spread sits atop the schedule. The lines are for fun: there's no wagering in the game.</p>
  <p><b>Selection Sunday.</b> When the field is set, the bracket is revealed as a TV show: your watch party, the No. 1 seeds, each region line by line (your region last), the last four in and first four out, then your road with the odds for each round. Watch it again from the Selection Sunday card.</p>
  <p><b>The scorebug.</b> Coached games show a TV-style scorebug from whichever network has the game (the schedule tags each upcoming game with its network). It shows the score, clock, timeouts left, the bonus once a team reaches seven fouls in a half, and a run tag when either team gets hot (seven unanswered, or something like 12-2 over a few minutes). Every game you play names a player of the game from the winning side; you'll see him on the final and in the box score.</p>
@@ -10047,7 +10419,9 @@ function act(a, k, k2, el) {
  }
  // ---- season ----
  if (a === "ev") { if (G.ev) { resolveEvent(+k); save(); render(); } return; }
- if (a === "tipoff") { pjFinishNow(); G.phase = "season"; G.lastEv = null; addNews(`Tip-off: ${seasonLbl(G.year)} is under way.`, ""); save(); render(); return; }
+ if (a === "tipoff") { pjFinishNow(); G.phase = "season"; G.lastEv = null; addNews(`Tip-off: ${seasonLbl(G.year)} is under way.`, ""); paperIssue("p"); save(); render(); return; }
+ if (a === "paper") { if (UI.modal && UI.modal.k === "paper") UI.modal = null; openModal({k: "paper", id: +k}); save(); return; }
+ if (a === "paperarch") { if (UI.modal && UI.modal.k === "paper") UI.modal = null; openModal({k: "paper", id: -1}); return; }
  if (a === "pregame") { G.lastEv = null; wirMark(); UI.simStop = ""; const g = pend() || (G.phase === "season" ? advanceToMyGame() : null); if (g && g.a < 0) { simMine(g); toast("Beat a non-Division I opponent"); save(); render(); return; } if (g) { save(); openPregame(g); } else { save(); render(); } return; }
  if (a === "simgame") { G.lastEv = null; const g = pend() || advanceToMyGame(); if (g) simMine(g); save(); render(); return; }
  if (a === "simweek") { G.lastEv = null; wirMark(); UI.simStop = ""; simWeek(); save(); render(); return; }
@@ -10131,7 +10505,7 @@ function act(a, k, k2, el) {
  if (a === "prospect") { openModal({k: "prospect", id: +k}); return; }
  if (a === "offer") { openModal({k: "offer", id: +k}); return; }
  if (a === "offerset") { const p = P(); const v = +k2; if (v < 0) { p.off = 0; if (p.cm === G.me.tid && !p.sg) { T(p.cm).ncm--; p.cm = -1; } } else { if (!p.off && openSpots() <= 0) { toast(`No room: you're already ${OVERSIGN} over next season's limit.`); return; } p.off = Math.max(1, v); if (!G.rec.board.includes(p.id)) G.rec.board.push(p.id); } closeModal(); save(); render(); toast(v < 0 ? "Offer pulled" : "Offer made"); return; }
- if (a === "rf") { const F = UI.rf; if (k === "near" || k === "open") F[k] = !F[k]; else F[k] = +k2; render(); return; }
+ if (a === "rf") { const F = UI.rf || (UI.rf = {s: 0, pos: -1, near: false, open: true}); if (k === "near" || k === "open" || k === "cp") F[k] = !F[k]; else F[k] = +k2; if (k === "cp" && F.cp) UI.sub = "find"; render(); return; }
  // ---- offseason ----
  if (a === "toJobs") { toJobs(); offAdvance(); save(); render(); scrollTo({top: 0}); return; }
  if (a === "takeJob") { const j = G.jobs.find(x => x.tid === +k); takeJob(j.tid, j.sal, j); toRealign(); save(); render(); scrollTo({top: 0}); return; }
@@ -10164,7 +10538,8 @@ function act(a, k, k2, el) {
  if (a === "rpick") { const c = G.dep.choice[+k] || (G.dep.choice[+k] = {}); if (k2 === "raise") { const p = P(); c.raise = c.raise ? 0 : Math.max(0, Math.round((marketValue(p) * 0.95 - (p.pay || 0)) / 1000) * 1000); c.extOn = 0; c.ext = 0; } else if (k2 === "ext") { const p = P(); c.extOn = c.extOn ? 0 : 1; c.ext = c.extOn ? extendAmt(p) : 0; if (c.extOn) c.raise = 0; } else c.promise = c.promise ? 0 : 1; save(); render(); return; }
  if (a === "pterm") { const T2 = G.portal.term || (G.portal.term = {}); T2[+k] = +k2; save(); render(); return; }
  if (a === "depDone") { resolveDepartures(); offAdvance(); save(); render(); scrollTo({top: 0}); return; }
- if (a === "pf") { UI.pf = +k; render(); return; }
+ if (a === "pf") { UI.pf = UI.pf === +k && +k === 8 ? -1 : +k; render(); return; }
+ if (a === "coordtog") { UI.coordOpen = UI.coordOpen === 0 ? 1 : 0; render(); return; }
  if (a === "poffer") { if (+k2 > 0) G.portal.offers[+k] = +k2; else delete G.portal.offers[+k]; save(); render(); return; }
  if (a === "pprom") { G.portal.prom = G.portal.prom || {}; G.portal.prom[+k] = G.portal.prom[+k] ? 0 : 1; save(); render(); return; }
  if (a === "portalRound") { const done = portalResolve(); if (done) { G.phase = "signing"; G.signedLog = null; } offAdvance(); save(); render(); scrollTo({top: 0}); return; }
