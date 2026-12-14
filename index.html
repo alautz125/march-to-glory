@@ -2671,6 +2671,7 @@ function genNonConf(userGames) {
 }
 function mteNextDay(day) { // create day-2 and day-3 games from results
  for (const m of G.mte) {
+  if (G.sched.some(g => g.k === "mte" && g.e === m.n && g.r === MTE_ROUNDS[day])) continue; // this event's next day is already set
   const prev = G.sched.filter(g => g.k === "mte" && g.e === m.n && g.r === MTE_ROUNDS[day - 1]);
   if (prev.length !== 4 || prev.some(g => !g.done)) continue;
   const W = prev.map(g => g.hs > g.as ? g.h : g.a), L = prev.map(g => g.hs > g.as ? g.a : g.h);
@@ -5516,7 +5517,7 @@ function firstSeasonMoney() { // the real schedule was already set: estimate gua
 }
 // ---------- regular season ----------
 function curWeekRounds() { return WEEKS[G.wk] || []; }
-function prepRound(r) { if (r === MTE_ROUNDS[1] && !G.sched.some(g => g.r === r && g.k === "mte")) mteNextDay(1); if (r === MTE_ROUNDS[2] && !G.sched.some(g => g.r === r && g.k === "mte")) mteNextDay(2); }
+function prepRound(r) { if (r === MTE_ROUNDS[1]) mteNextDay(1); if (r === MTE_ROUNDS[2]) mteNextDay(2); }
 function afterTeamPlayed(t) { for (const id of t.ros) { const p = G.P[id]; if (p.sus > 0) p.sus--; } }
 function playRoundCPU(r) { for (const g of gamesInRound(r)) { if (isMe(g.h) || isMe(g.a)) continue; playGame(g); afterTeamPlayed(T(g.h)); if (g.a >= 0) afterTeamPlayed(T(g.a)); } }
 // Advance the season until the user's next game (returns it) or the end of the current week.
@@ -5533,6 +5534,7 @@ function advanceToMyGame() {
 }
 function endRound() {
  const r = G.round; G.round++;
+ if (r === MTE_ROUNDS[0] || r === MTE_ROUNDS[1]) mteNextDay(r === MTE_ROUNDS[0] ? 1 : 2); // the bracket's next day goes up the moment a day ends, so Home shows your next event game
  const w = weekOf(r);
  if (WEEKS[w] && WEEKS[w][WEEKS[w].length - 1] === r) weekEnd();
 }
