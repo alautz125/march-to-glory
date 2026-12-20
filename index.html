@@ -3562,6 +3562,7 @@ function myCandScore(t) {
 }
 // where you stand on an opening's list (1 = their top choice), 0 when you're not on it
 function carRank(o) {
+ if (G.me && G.me.start > G.year && !G.me.seasons.length) return 0; // just hired: no one calls before he's coached a game
  if (o.off) return 1;
  const me = myCandScore(T(o.tid)) + (G.car && G.car.exp.includes(o.tid) ? 8 : 0);
  if (me < jobNeed(T(o.tid)) - 12) return 0;
@@ -5829,7 +5830,7 @@ function acceptInvite(code) {
 function toSigning() { G.phase = "signing"; }
 function doSigning() { finalSigning(); G.signedLog = T(G.me.tid).ros.filter(id => G.P[id].yr === 1 && !G.P[id].walk).map(id => id); }
 function toDevelop() { develop(); newAcademicYear(); G.phase = "develop"; }
-function toBudget() { staffDepartures(); G.phase = "budget"; const t = T(G.me.tid); programMoney(t); t.pool = Math.round(t.pool * (1 + clamp(((G.me.seasons.slice(-1)[0] || {}).w - 16) / 60, -0.1, 0.25)) * (G.me.poolBonus || 1) / 1e4) * 1e4; G.fin.spentRec = 0; G.fin.asked = ""; G.fin.askedY = 0; G.fin.evOps = G.fin.fine || 0; G.fin.one = G.fin.fine ? [["NCAA fine", G.fin.fine, ""]] : []; G.fin.fine = 0; G.fin.gate = 0; G.fin.att = 0; G.fin.hg = 0; G.fin.guar = 0; G.fin.guarPaid = 0; G.fin.tfeeRev = 0; G.fin.buyIn = 0; G.fin.buyOut = 0; G.staffPool = Object.keys(STAFF_ROLES).flatMap(r => [0, 1].map(k => staffMember(r, confTier(t.conf), 40 + t.pres * 0.35 + k * 7 - 4 - (r === "ga" ? 22 : r === "video" ? 14 : r === "ops" ? 8 : r === "assoc" ? -4 : 0)))); G.staffPool = alumCandidates(confTier(t.conf)).concat(G.staffPool); if (G.fin.exitFee) { G.fin.evOps += G.fin.exitFee; G.fin.one.push(["Conference exit fee", G.fin.exitFee, ""]); G.fin.exitFee = 0; } }
+function toBudget() { staffDepartures(); G.phase = "budget"; const t = T(G.me.tid); programMoney(t); const lastS = G.me.seasons[G.me.seasons.length - 1]; t.pool = Math.round(t.pool * (1 + (lastS && Number.isFinite(lastS.w) ? clamp((lastS.w - 16) / 60, -0.1, 0.25) : 0)) * (G.me.poolBonus || 1) / 1e4) * 1e4; G.fin.spentRec = 0; G.fin.asked = ""; G.fin.askedY = 0; G.fin.evOps = G.fin.fine || 0; G.fin.one = G.fin.fine ? [["NCAA fine", G.fin.fine, ""]] : []; G.fin.fine = 0; G.fin.gate = 0; G.fin.att = 0; G.fin.hg = 0; G.fin.guar = 0; G.fin.guarPaid = 0; G.fin.tfeeRev = 0; G.fin.buyIn = 0; G.fin.buyOut = 0; G.staffPool = Object.keys(STAFF_ROLES).flatMap(r => [0, 1].map(k => staffMember(r, confTier(t.conf), 40 + t.pres * 0.35 + k * 7 - 4 - (r === "ga" ? 22 : r === "video" ? 14 : r === "ops" ? 8 : r === "assoc" ? -4 : 0)))); G.staffPool = alumCandidates(confTier(t.conf)).concat(G.staffPool); if (G.fin.exitFee) { G.fin.evOps += G.fin.exitFee; G.fin.one.push(["Conference exit fee", G.fin.exitFee, ""]); G.fin.exitFee = 0; } }
 function toSchedule() { G.phase = "schedule"; G.ncOffers = scheduleOffers(); G.userNC = []; G.mteChoice = undefined; }
 function toSummer() { proRulings(); G.phase = "summer"; genClass(0); G.summerLeft = 3; G.rec.rp = rpPerWeek(); }
 function summerStep() { circuitAuto(); recruitWeek(); G.summerLeft--; G.rec.rp = rpPerWeek(); G.rec.hc = 0; G.rec.ov = 0; G.rec.tw = {}; if (G.summerLeft <= 0) { startSeason(); fallHold(); captainsAuto2(); setGoal(); mediaPicks(); G.phase = "preseason"; addNews(`${seasonLbl(G.year)} begins. The AD's goal: ${G.goal.lbl.charAt(0).toLowerCase() + G.goal.lbl.slice(1)}.`, "big"); } }
@@ -8806,7 +8807,7 @@ function succeed(o) {
  if (same) { G.staff = prevStaff; if (o.role && G.staff[o.role]) G.staff[o.role] = staffCandidate(o.role, confTier(t.conf), 40 + t.pres * 0.35); ensureStaff(); }
  else { G.strat = {...inh}; G.inh = {...inh}; G.rot = {auto: true}; G.learn = 0; G.focus = {}; initFinances(); initLeadership(); }
  G.tree = []; G.poach = (G.poach || []).filter(x => x.n !== o.name); G.jobs = []; G.counter = null; G.pursued = null; G.me.startRk = t.rt ? t.rt.rk : 150;
- if (G.car) { G.car.open = G.car.open.filter(x => x.tid !== t.id); G.car.exp = []; G.car.heard = 1; }
+ if (G.car) { G.car.open = G.car.open.filter(x => x.tid !== t.id); G.car.open.forEach(x => { x.off = 0; x.pass = 0; }); G.car.exp = []; G.car.heard = 1; }
  if (G.review) G.review.verdict = "new";
  if (G.rc) G.rc.list.forEach(id => { const p = G.P[id]; if (p) { p.ue = 0; p.off = p.cm === t.id ? p.off : 0; } });
  G.rec.board = []; recruitTies(); UI.ret = null; G.fw = null;
@@ -11306,7 +11307,7 @@ function rJobs() {
  const sel = C.open.find(o => o.tid === UI.carSel) || mine[0] || rest[0];
  if (sel && rest.indexOf(sel) >= 8) UI.carAll = true;
  return `${fired ? `<div class="banner no">The athletic director let you go.${G.review.ext && G.review.ext.buyout ? ` You'll collect a ${money(G.review.ext.buyout)} buyout.` : ""} ${G.jobs.length ? "A few programs called." : "No one has called."}${showCause() ? " Your show-cause order scared some schools off." : ""}</div>` : ""}
-  ${poachCard()}${counterCard()}
+  ${poachCard()}${counterCard()}${G.me.start > G.year && !G.me.seasons.length ? `<div class="banner info">You've just taken over at ${esc(T(G.me.tid).n)}. Other schools won't talk to you until you've coached a season there.</div>` : ""}
   <section class="card"><div class="between"><div><h2 class="h-disp">Coaching carousel</h2><p class="sub">${C.open.length} head-coaching opening${C.open.length === 1 ? "" : "s"}</p></div><div class="bigfig num">${C.exp.length}/${C.lim}<small>interest</small></div></div>
    <p class="small muted">${C.heard ? "You've heard back." : `Schools at the top of their lists may call on their own. Express interest in up to ${C.lim} openings to move up their lists, then hear back.`}${G.jobs.length ? ` ${G.jobs.length} offer${G.jobs.length > 1 ? "s" : ""} on the table.` : ""}</p></section>
   ${C.open.length ? `<div class="car">
@@ -11641,6 +11642,8 @@ function migrate() { // lazy migrations for older saves
  if (G.me && G.me.stops === undefined) G.me.stops = 1; if (!G.units) seedUnits();
  if (G.me && !G.lead) initLeadership(); if (G.me && G.me.trust === undefined) G.me.trust = 70; if (G.portal && !G.portal.res) G.portal.res = [];
  if (G.me) repairWorld();
+ if (G.teams) for (const t of G.teams) for (const k of ["pool", "ops", "donors"]) if (!Number.isFinite(t[k])) { const keep = {cap: t.cap, price: t.price, pool: t.pool, ops: t.ops, donors: t.donors}; programMoney(t); for (const j in keep) if (j !== k && Number.isFinite(keep[j])) t[j] = keep[j]; }
+ if (G.fin && /NaN/.test(G.fin.asked || "")) { G.fin.asked = ""; G.fin.askedY = 0; }
  // (older saves with the NBA decisions still pending in "departures" now carry them past the portal)
  if (G.rc && G.rc.list.some(id => G.P[id] && !G.P[id].rk)) rankClass(); // recruiting ranks arrived later
  if (G.me && !G.kInit && dealsOn() && G.teams) initContracts(); // revenue-share contracts arrived
