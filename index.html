@@ -3222,6 +3222,7 @@ function recruitScore(p, tid) {
  if (mine && p.tie && p.tie.tid === tid) s += 2; // hometown, legacy or a teammate
  if (mine && typeof realignBuzz === "function") s += realignBuzz(); // a realignment push, won or lost
  if (mine && typeof ciwLean === "function") s += ciwLean(p); // a named successor
+ if (mine) s += spRec(p); // apparel brand, a named facility, a sportsbook flap
  if (mine && p.lt !== undefined && G.rc && G.rc.rw - p.lt <= 1) s += 3; // you were the last school in his living room
  return s;
 }
@@ -3452,7 +3453,7 @@ const LV3 = ["Basic", "Strong", "Elite"], LV4 = ["Low", "Standard", "High", "Max
 function opsLines(f, t) { // spending by category for the operating budget
  const B = t.ops;
  const staff = sum(Object.values(G.staff).map(s => s.sal)), opsCut = 1 - clamp((staffR("ops") - 50) / 600, -0.04, 0.07);
- return {staff, rec: B * [0.07, 0.13, 0.2, 0.28][f.rec] + (f.spentRec || 0), travel: B * (f.charter ? 0.27 : 0.15), med: B * [0.03, 0.06, 0.09][f.med], mkt: B * [0.02, 0.05, 0.08][f.mkt], tut: B * [0, 0.012, 0.025, 0.04][f.tut === undefined ? 1 : f.tut], misc: B * (0.2 * opsCut - 0.012) + (f.evOps || 0),
+ return {staff, rec: B * [0.07, 0.13, 0.2, 0.28][f.rec] + (f.spentRec || 0), travel: B * (f.charter ? 0.27 : 0.15) * spCut("travel"), med: B * [0.03, 0.06, 0.09][f.med] * spCut("med"), mkt: B * [0.02, 0.05, 0.08][f.mkt], tut: B * [0, 0.012, 0.025, 0.04][f.tut === undefined ? 1 : f.tut], misc: B * (0.2 * opsCut - 0.012) + (f.evOps || 0),
   proj: 0};
 }
 function opsTotal(f, t) { return sum(Object.values(opsLines(f, t))); }
@@ -3488,8 +3489,8 @@ function seasonRevenue(t, f) {
  const gate = f.gate || 0, media = confMedia(t.conf), ncaa = unitShare(t.conf);
  const succ = clamp((t.w - t.l) / 30, -0.5, 0.8);
  const donors = t.donors * (0.85 + succ * 0.5 + [0, 0.05, 0.1][f.mkt]);
- const apparel = [0, 1.4e6, 0.35e6, 0.11e6, 0.05e6][tier] * (0.6 + p);
- return {gate, donors, media, ncaa, apparel, guar: Math.max(0, f.guar || 0), conc: Math.round((f.att || 0) * CONC[tier]), camps: campRev(t)};
+ const apparel = [0, 1.4e6, 0.35e6, 0.11e6, 0.05e6][tier] * (0.6 + p) * (isMe(t.id) ? 0.38 + 0.62 * spAppMult() : 1);
+ return {gate, donors, media, ncaa, apparel, guar: Math.max(0, f.guar || 0), conc: Math.round((f.att || 0) * CONC[tier]), camps: campRev(t), spons: isMe(t.id) ? spSeason(G.year) : 0};
 }
 function attendanceFill(t) { const gp = t.w + t.l || 1; return clamp(0.3 + t.fans / 160 + 0.3 * (t.w / gp - 0.5) + (pollRank(t.id) ? 0.1 : 0) + [0, 0.04, 0.08][G.fin.mkt] + (isMe(t.id) ? tixOf()[2] : 0) - (isMe(t.id) && typeof tfeeFillHit === "function" ? tfeeFillHit() : 0), 0.15, 1); }
 
@@ -3518,7 +3519,7 @@ function seasonEnd() {
  treeSeason();
  const ss = {y: G.year, tid: me.id, team: me.n, conf: me.conf, w: me.w, l: me.l, cw: me.cw, cl: me.cl, rk: me.rt.rk, em: +me.rt.em.toFixed(1), o: +me.rt.o.toFixed(1), d: +me.rt.d.toFixed(1), ork: me.rt.ork, drk: me.rt.drk, post, seed: N.seed[me.id] || 0, ct: me.hist[me.hist.length - 1].ct, ap: pollRank(me.id), sec: G.me.sec, nit: G.nit && G.nit.champ === me.id ? 1 : 0, crown: G.crown && G.crown.champ === me.id ? 1 : 0, coy: G.awards.coy === me.id ? 1 : 0, goal: G.goal ? G.goal.lbl : "", met: rep.met};
  ss.cr = me.hist[me.hist.length - 1].cr;
- G.me.seasons.push(ss); G.montage = {y: G.year}; springGrades(); coachGrowth(ss); staffSeason(ss); tfeeSeasonEnd(); rulesVote(); pbSeasonEnd(); G.off = {y: G.year, log: {}, cur: "review"};
+ G.me.seasons.push(ss); spSeasonEnd(post); G.montage = {y: G.year}; springGrades(); coachGrowth(ss); staffSeason(ss); tfeeSeasonEnd(); rulesVote(); pbSeasonEnd(); G.off = {y: G.year, log: {}, cur: "review"};
  G.me.w += me.w; G.me.l += me.l;
  checkBadges(ss); mediaSettle(); checkMilestones();
  hallUpdate();
@@ -4646,6 +4647,7 @@ function adReview(t, post) {
  const rv = rivalrySeason(); if (rv.n) d += add(`Rivalry games: ${rv.w}-${rv.l}`, clamp((rv.w - rv.l) * 2, -4, 4), "res");
  const L = G.fin.ledger, over = (L.ops - L.opsB) / L.opsB;
  d += add(over > 0.03 ? `Operating budget ${pct(over)} over` : "Stayed within the operating budget", over > 0.03 ? -Math.round(over * 60) : 2, "bud");
+ d += spReview(add, t);
  if (G.lead && (G.lead.ad.p === "money" || G.lead.pres.p === "money") && G.fin.hg) { const fill = G.fin.att / G.fin.hg / t.cap; d += add(`Arena ${pct(fill)} full`, Math.round((fill - 0.7) * 15), "bud"); }
  if (G.me.scandal) { d += add("Off-court controversies", -G.me.scandal, "img"); G.me.scandal = 0; }
  if (G.ruling && G.ruling.y === G.year) d += add(`NCAA ruling (${LVL[G.ruling.lvl]})`, G.ruling.sec, "img");
@@ -5662,7 +5664,7 @@ function weekEnd() {
  if (G.wk + 1 === DEAD_WEEKS[0]) addNews("Recruiting dead period: no calls or visits until the last four weeks of the regular season. Recruits can still commit.", "rec");
  if (G.wk + 1 === DEAD_WEEKS[1] + 1) addNews("The dead period is over: recruiting contact reopens for the stretch run.", "rec");
  if (G.wk === 5) fallGrades(); // fall semester grades, mid-December
- rulesWeek(); wirRecord(); try { raceWeek(); pcsaWeek(); } catch (e) {} G.wk++; snMark();
+ rulesWeek(); wirRecord(); try { raceWeek(); pcsaWeek(); spWeek(); } catch (e) {} G.wk++; snMark();
  G.weekStop = 1;
  if (G.wk >= NWEEKS) { startConfTourneys(); G.weekStop = 0; return; }
  maybeEvent();
@@ -5835,7 +5837,7 @@ function acceptInvite(code) {
 function toSigning() { G.phase = "signing"; }
 function doSigning() { finalSigning(); G.signedLog = T(G.me.tid).ros.filter(id => G.P[id].yr === 1 && !G.P[id].walk).map(id => id); }
 function toDevelop() { develop(); newAcademicYear(); G.phase = "develop"; }
-function toBudget() { staffDepartures(); G.phase = "budget"; const t = T(G.me.tid); programMoney(t); const lastS = G.me.seasons[G.me.seasons.length - 1]; t.pool = Math.round(t.pool * (1 + (lastS && Number.isFinite(lastS.w) ? clamp((lastS.w - 16) / 60, -0.1, 0.25) : 0)) * (G.me.poolBonus || 1) / 1e4) * 1e4; G.fin.spentRec = 0; G.fin.asked = ""; G.fin.askedY = 0; G.fin.evOps = G.fin.fine || 0; G.fin.one = G.fin.fine ? [["NCAA fine", G.fin.fine, ""]] : []; G.fin.fine = 0; G.fin.gate = 0; G.fin.att = 0; G.fin.hg = 0; G.fin.guar = 0; G.fin.guarPaid = 0; G.fin.tfeeRev = 0; G.fin.buyIn = 0; G.fin.buyOut = 0; G.staffPool = Object.keys(STAFF_ROLES).flatMap(r => [0, 1].map(k => staffMember(r, confTier(t.conf), 40 + t.pres * 0.35 + k * 7 - 4 - (r === "ga" ? 22 : r === "video" ? 14 : r === "ops" ? 8 : r === "assoc" ? -4 : 0)))); G.staffPool = alumCandidates(confTier(t.conf)).concat(G.staffPool); if (G.fin.exitFee) { G.fin.evOps += G.fin.exitFee; G.fin.one.push(["Conference exit fee", G.fin.exitFee, ""]); G.fin.exitFee = 0; } pcsaBudget(); }
+function toBudget() { staffDepartures(); G.phase = "budget"; const t = T(G.me.tid); programMoney(t); const lastS = G.me.seasons[G.me.seasons.length - 1]; t.pool = Math.round(t.pool * (1 + (lastS && Number.isFinite(lastS.w) ? clamp((lastS.w - 16) / 60, -0.1, 0.25) : 0)) * (G.me.poolBonus || 1) / 1e4) * 1e4; G.fin.spentRec = 0; G.fin.asked = ""; G.fin.askedY = 0; G.fin.evOps = G.fin.fine || 0; G.fin.one = G.fin.fine ? [["NCAA fine", G.fin.fine, ""]] : []; G.fin.fine = 0; G.fin.gate = 0; G.fin.att = 0; G.fin.hg = 0; G.fin.guar = 0; G.fin.guarPaid = 0; G.fin.tfeeRev = 0; G.fin.buyIn = 0; G.fin.buyOut = 0; G.staffPool = Object.keys(STAFF_ROLES).flatMap(r => [0, 1].map(k => staffMember(r, confTier(t.conf), 40 + t.pres * 0.35 + k * 7 - 4 - (r === "ga" ? 22 : r === "video" ? 14 : r === "ops" ? 8 : r === "assoc" ? -4 : 0)))); G.staffPool = alumCandidates(confTier(t.conf)).concat(G.staffPool); if (G.fin.exitFee) { G.fin.evOps += G.fin.exitFee; G.fin.one.push(["Conference exit fee", G.fin.exitFee, ""]); G.fin.exitFee = 0; } pcsaBudget(); spBudget(); }
 function toSchedule() { G.phase = "schedule"; G.ncOffers = scheduleOffers(); G.userNC = []; G.mteChoice = undefined; }
 function toSummer() { proRulings(); G.phase = "summer"; genClass(0); G.summerLeft = 3; G.rec.rp = rpPerWeek(); }
 function summerStep() { circuitAuto(); recruitWeek(); G.summerLeft--; G.rec.rp = rpPerWeek(); G.rec.hc = 0; G.rec.ov = 0; G.rec.tw = {}; if (G.summerLeft <= 0) { startSeason(); fallHold(); captainsAuto2(); setGoal(); mediaPicks(); G.phase = "preseason"; addNews(`${seasonLbl(G.year)} begins. The AD's goal: ${G.goal.lbl.charAt(0).toLowerCase() + G.goal.lbl.slice(1)}.`, "big"); } }
@@ -7480,8 +7482,9 @@ function ledger() {
   ["Seat licenses and booster club", "Priority-seating gifts", rv.donors * 0.28, pro(rv.donors * 0.28)],
   ["Conference media rights", `Your share of the ${confName(t.conf, G.year)} TV deal`, rv.media, pro(rv.media)],
   ["NCAA tournament units", "Your league's six-year payout, split among members", rv.ncaa, pro(rv.ncaa)],
-  ["Apparel contract", "Shoes, uniforms and a cash stipend", rv.apparel * 0.62, pro(rv.apparel * 0.62)],
-  ["Corporate sponsors and radio", "Arena signage and the radio network", rv.apparel * 0.38, pro(rv.apparel * 0.38)],
+  ["Apparel contract", `${G.spons && G.spons.tid === G.me.tid ? G.spons.apparel.b + ": shoes" : "Shoes"}, uniforms and a cash stipend`, rv.apparel * 0.62 * spAppMult() / (0.38 + 0.62 * spAppMult()), pro(rv.apparel * 0.62 * spAppMult() / (0.38 + 0.62 * spAppMult()))],
+  ["Corporate sponsors and radio", "Arena signage and the radio network", rv.apparel * 0.38 / (0.38 + 0.62 * spAppMult()), pro(rv.apparel * 0.38 / (0.38 + 0.62 * spAppMult()))],
+  ...spLedger(act, pro),
   ["Guarantees received", "Road guarantee games and your November event", rv.guar, recvA],
   ["Summer camps", "Youth and team camps, paid in June", rv.camps, act ? rv.camps : null],
  ];
@@ -9364,6 +9367,228 @@ function pcsaAct(a) {
  return false;
 }
 
+/* ============ Update S: sponsorships ============ */
+// Sponsors pay for the program's reach: prestige, fans, winning, March runs, stars and TV time. Offers come in each
+// offseason and now and then during a good season. The money goes where you choose: the operating budget (the AD's
+// number), player pay (the NIL pool), or half each. A brand NIL partner always pays players directly.
+// Real-world anchor: the NCAA allows commercial patches on uniforms from 2026-27 (up to two; off for NCAA tournament games).
+// Sponsor names are invented.
+const SP_CAT = {
+ patch: {n: "Jersey patch", base: [0, 900e3, 260e3, 80e3, 35e3], yrs: [3, 5], bonus: 1, names: ["Tidewell Insurance", "Vesper Biologics", "Quillfeather Tech", "Ironbark Logistics", "Solstice Energy"],
+  d: "A small patch on your jerseys and warmups. NCAA rules allow two, from 2026-27; they come off for NCAA tournament games.", fans: t => BLUEBLOOD[t.n] || t.fans >= 80 ? -1 : 0},
+ court: {n: "Court naming rights", base: [0, 800e3, 220e3, 70e3, 30e3], yrs: [6, 10], names: ["Brightwater Financial", "Harrowgate Health", "Cobalt Mutual"],
+  d: "The sponsor's name goes on your home court, on TV every home game. Traditional fans grumble.", fans: t => BLUEBLOOD[t.n] ? -5 : t.fans >= 75 ? -3 : -2},
+ facility: {n: "Practice facility naming gift", base: [0, 3e6, 900e3, 250e3, 100e3], once: 1, names: [],
+  d: "A one-time gift to name your practice facility. The upgrade helps recruiting for good.", fans: () => 1},
+ health: {n: "Official health partner", base: [0, 250e3, 90e3, 35e3, 15e3], yrs: [2, 4], perk: "med", names: ["Larkspur Health", "Clearwater Orthopedics", "Northfield Medical"],
+  d: "Cash, plus team doctors and rehab at cost: sports medicine costs a quarter less."},
+ air: {n: "Official airline", base: [0, 200e3, 70e3, 25e3, 10e3], yrs: [2, 4], perk: "travel", names: ["Copperline Air", "Meridian Charter"],
+  d: "Cash, plus discounted flights: team travel costs a fifth less."},
+ bank: {n: "Bank partner", base: [0, 280e3, 100e3, 40e3, 16e3], yrs: [2, 4], names: ["Riverbend Credit Union", "Brightwater Bank", "Oakhollow Bank"],
+  d: "Branding on the concourse and the scoreboard."},
+ auto: {n: "Auto dealer partner", base: [0, 180e3, 70e3, 28e3, 12e3], yrs: [2, 3], names: ["Halvorsen Auto Group", "Redline Motors"],
+  d: "Courtesy cars for the staff and ads at home games."},
+ media: {n: "Radio and coach's show", base: [0, 400e3, 120e3, 40e3, 15e3], yrs: [3, 4], bonus: 1, names: ["Lantern Sports Media", "Keystone Sports Properties"],
+  d: "The radio network and a weekly coach's show. It pays bonuses for March runs, and the show builds your fan base.", fans: () => 1},
+ nil: {n: "Brand NIL partner", base: [0, 1.1e6, 320e3, 90e3, 30e3], yrs: [1, 2], to: "pool", names: ["Foxglove Grocers", "Zephyr Energy Drink", "Ember Burgers"],
+  d: "A brand pays your players for appearances and social posts. It all goes to player pay, through the College Sports Commission's review."},
+ book: {n: "Sportsbook partner", base: [0, 750e3, 230e3, 75e3, 30e3], yrs: [3, 5], risk: 1, names: ["Driftwood Sportsbook", "PlayLine Sportsbook"],
+  d: "Top dollar, but critics say it puts players in bettors' sights, and some schools have ended these deals under pressure. Expect a controversy now and then.", fans: () => -1},
+ game: {n: "Presenting sponsor", base: [0, 120e3, 40e3, 15e3, 6e3], once: 1, names: ["Brightwater Bank", "Halvorsen Auto Group", "Larkspur Health", "Foxglove Grocers"],
+  d: "A one-game deal: the sponsor presents a marquee home game."},
+ apparel: {n: "Apparel contract", yrs: [6, 8], names: [], d: "Shoes, uniforms and cash, usually for six to eight years."}
+};
+const SP_BRANDS = [
+ {b: "Vantage", k: "leader", mult: 1, rec: 1.2, d: "The biggest brand in the sport. Less cash, but recruits notice the gear and the exposure.", min: 50},
+ {b: "Kinetic", k: "challenger", mult: 1.35, rec: 0, d: "A strong challenger. More cash, solid gear."},
+ {b: "Rally", k: "upstart", mult: 1.7, rec: -0.8, d: "An upstart buying its way in. The most cash, but some recruits shrug at the gear."}
+];
+const SP_TO = {ops: "Operating budget", pool: "Player pay", split: "Half each"};
+function spOk() { return !!G && !!G.me && !G.over; }
+function spState() {
+ if (!G.spons || G.spons.tid !== G.me.tid) {
+  if (G.spons && G.spons.app && G.spons.app.tid !== undefined && T(G.spons.app.tid)) { const o = T(G.spons.app.tid); o.ops -= G.spons.app.ops; o.pool -= G.spons.app.pool; } // deals stay with the school you left
+  const t = T(G.me.tid), tier = confTier(t.conf);
+  G.spons = {tid: G.me.tid, deals: [], offers: [], to: "ops", carry: {}, app: null, gen: 0, seq: 1, log: [], named: 0,
+   apparel: {b: tier === 1 && R() < 0.7 ? "Vantage" : pick(["Vantage", "Kinetic", "Kinetic", "Rally"]), end: G.year + ri(1, 5), mult: 1}};
+  const B = SP_BRANDS.find(x => x.b === G.spons.apparel.b); G.spons.apparel.mult = B.mult; G.spons.apparel.rec = B.rec;
+ }
+ const S = G.spons;
+ if (["budget", "schedule", "summer", "preseason"].includes(G.phase) && S.gen !== G.year) spGen();
+ return S;
+}
+// ---------- what the program is worth to sponsors ----------
+function spAppeal(t) {
+ t = t || T(G.me.tid); const s = (G.me.seasons || []).filter(x => x.tid === t.id).slice(-1)[0], h = (t.hist || []).slice(-1)[0];
+ const w = s ? s.w : h ? h.w : t.w, l = s ? s.l : h ? h.l : t.l, wp = w + l ? w / (w + l) : 0.5, post = s ? s.post || 0 : 0;
+ const star = Math.max(0, ...t.ros.map(id => G.P[id] ? ovr(G.P[id]) : 0));
+ const v = 0.42 * t.pres + 0.22 * t.fans + 16 * (wp - 0.5) + (s && s.ap ? 6 : 0) + Math.min(10, post * 1.6) + (star >= 82 ? 5 : star >= 76 ? 2 : 0) + (BLUEBLOOD[t.n] || 0) * 0.6;
+ return Math.round(clamp(v, 5, 99));
+}
+function spAppealLbl(v) { return v >= 80 ? "Elite" : v >= 65 ? "Strong" : v >= 45 ? "Solid" : v >= 30 ? "Modest" : "Small"; }
+function spValue(cat, t) { const tier = confTier(t.conf); return Math.round(SP_CAT[cat].base[tier] * (0.25 + Math.pow(spAppeal(t) / 75, 1.5)) * (0.85 + R() * 0.3) / 1000) * 1000; } // the biggest brands get paid the most
+// ---------- offers ----------
+function spSeasonNow() { return ["review", "jobs", "realign", "draft", "departures", "draftdec", "portal", "signing"].includes(G.phase) ? G.year + 1 : G.year; }
+function spActive(y) { y = y || G.year; return G.spons ? G.spons.deals.filter(d => y >= d.y0 && y < d.y0 + d.yrs) : []; }
+function spHas(cat, y) { return spActive(y).some(d => d.cat === cat); }
+function spMake(cat, extra) {
+ const S = G.spons, t = T(G.me.tid), C = SP_CAT[cat];
+ const o = {id: S.seq++, cat, n: cat === "facility" ? `the ${genName()[1]} family` : pick(C.names), amt: spValue(cat, t), yrs: C.once ? 1 : ri(C.yrs[0], C.yrs[1]), exp: "tip", ...(extra || {})};
+ if (cat === "book") o.veto = G.lead && (G.lead.pres.p === "image" || G.lead.ad.p === "image");
+ return o;
+}
+function spGen() {
+ const S = G.spons, t = T(G.me.tid); S.gen = G.year; S.offers = S.offers.filter(o => o.exp !== "tip"); // last year's offers lapse
+ const y = G.year, pool = [];
+ if (y >= 2027 && spActive(y).filter(d => d.cat === "patch").length < 2) pool.push(["patch", 3]);
+ if (!spHas("court", y) && !S.court) pool.push(["court", 1.4]);
+ if (!S.named) pool.push(["facility", 0.5]);
+ for (const c of ["health", "air", "bank", "auto"]) if (!spHas(c, y)) pool.push([c, 1.2]);
+ if (!spHas("media", y)) pool.push(["media", 1.6]);
+ pool.push(["nil", 1.1]);
+ if (!spHas("book", y) && !(S.bookNo && y - S.bookNo < 2)) pool.push(["book", 0.6]);
+ const n = clamp(2 + Math.round(spAppeal(t) / 40) + (R() < 0.4 ? 1 : 0), 2, 5), picks = [];
+ for (let i = 0; i < n && pool.length; i++) { const k = wpick(pool.map(x => x[0]), pool.map(x => x[1])); picks.push(k); pool.splice(pool.findIndex(x => x[0] === k), 1); }
+ for (const k of picks) S.offers.push(spMake(k));
+ if (y >= S.apparel.end) { // the apparel contract is up: brands bid
+  const v = spAppeal(t);
+  for (const B of SP_BRANDS) if (!B.min || v >= B.min) S.offers.push({id: S.seq++, cat: "apparel", n: B.b, b: B.b, mult: B.mult, rec: B.rec, yrs: ri(6, 8), amt: spAppExtra(B.mult), exp: "tip"});
+ }
+}
+function spAppBase() { const t = T(G.me.tid), tier = confTier(t.conf); return [0, 1.4e6, 0.35e6, 0.11e6, 0.05e6][tier] * (0.6 + t.pres / 100) * 0.62; }
+function spAppExtra(mult) { return Math.round(spAppBase() * (mult - 1) / 1000) * 1000; }
+function spAppMult() { const S = G.spons; return S && S.tid === G.me.tid ? S.apparel.mult || 1 : 1; }
+// ---------- money by season ----------
+function spDealSeason(d, y) {
+ if (y < d.y0 || y >= d.y0 + d.yrs) return 0;
+ if (y === d.y0 && d.first !== undefined) return d.first;
+ return Math.round(d.amt * Math.pow(1.03, y - d.y0) / 1000) * 1000;
+}
+function spSeason(y) { y = y || G.year; const S = G.spons; if (!S || S.tid !== G.me.tid) return 0; return sum(S.deals.filter(d => d.cat !== "apparel").map(d => spDealSeason(d, y))) + (S.carry[y] || 0); }
+function spMoney(y) { y = y || G.year; const S = G.spons; if (!S || S.tid !== G.me.tid) return {ops: 0, pool: 0}; let ops = 0, pool = 0;
+ for (const d of S.deals) { const v = spDealSeason(d, y); if (!v) continue; if (SP_CAT[d.cat].to === "pool") pool += v; else if (S.to === "pool") pool += v; else if (S.to === "split") { ops += v / 2; pool += v / 2; } else ops += v; }
+ const c = S.carry[y] || 0; if (S.to === "pool") pool += c; else if (S.to === "split") { ops += c / 2; pool += c / 2; } else ops += c;
+ return {ops: Math.round(ops / 1000) * 1000, pool: Math.round(pool / 1000) * 1000};
+}
+function spApply() { // put this season's sponsorship money on the books (the budget step resets the base numbers)
+ if (!spOk()) return; const S = spState(), t = T(G.me.tid), y = G.year, prev = S.app && S.app.y === y && S.app.tid === t.id ? S.app : {ops: 0, pool: 0};
+ const m = spMoney(y); t.ops += m.ops - prev.ops; t.pool += m.pool - prev.pool; S.app = {y, tid: t.id, ops: m.ops, pool: m.pool};
+}
+function spBudget() { const S = spState(); S.app = null; spApply(); } // called at the budget step, after the AD's base numbers are set
+// ---------- accepting and passing ----------
+function spAccept(id) {
+ const S = spState(), o = S.offers.find(x => x.id === +id); if (!o || o.veto) return false;
+ const t = T(G.me.tid), C = SP_CAT[o.cat], y = spSeasonNow(), inSeason = ["season", "ctourn", "selection", "ncaa"].includes(G.phase);
+ if (o.cat === "patch" && spActive(y).filter(d => d.cat === "patch").length >= 2) return false;
+ const d = {id: o.id, cat: o.cat, n: o.n, amt: o.amt, yrs: o.yrs, y0: y};
+ if (inSeason && !C.once) d.first = Math.round(o.amt * clamp(1 - G.wk / NWEEKS, 0.2, 1) / 1000) * 1000; // a partial first season
+ if (o.cat === "apparel") { S.deals = S.deals.filter(x => x.cat !== "apparel"); S.apparel = {b: o.b, end: y + o.yrs, mult: o.mult, rec: o.rec}; d.b = o.b; }
+ if (o.cat === "court") S.court = o.n;
+ if (o.cat === "facility") S.named = o.n;
+ if (o.g !== undefined) d.g = o.g;
+ S.deals.push(d); S.offers = S.offers.filter(x => x.id !== o.id && !(o.cat === "apparel" && x.cat === "apparel"));
+ if (C.fans) t.fans = clamp(t.fans + C.fans(t), 5, 99);
+ S.log.unshift([G.year, `${C.n}: ${o.n}`, o.amt * (C.once ? 1 : o.yrs)]);
+ addNews(spNews(o), "big");
+ if (y === G.year) spApply();
+ return true;
+}
+function spNews(o) {
+ const t = T(G.me.tid), tot = money(o.cat === "apparel" ? 0 : o.amt * (SP_CAT[o.cat].once ? 1 : o.yrs));
+ return {patch: `${t.n} signs ${o.n} as a jersey patch sponsor: ${tot} over ${o.yrs} seasons.`,
+  court: `${t.n}'s home floor becomes ${o.n} Court in a ${o.yrs}-year, ${tot} deal. Not every longtime fan is happy.`,
+  facility: `${cap1(o.n)} gives ${tot} to name ${t.n}'s practice facility.`,
+  apparel: `${t.n} signs a ${o.yrs}-year apparel deal with ${o.n}.`,
+  nil: `${o.n} signs ${t.n}'s players to group NIL deals worth ${tot}.`,
+  book: `${t.n} signs a ${tot} partnership with ${o.n}. Critics aren't happy.`,
+  game: `${o.n} will present ${t.n}'s home game against ${o.g !== undefined ? T(o.g).n : "a marquee opponent"}.`}[o.cat] || `${t.n} adds ${o.n} as its ${SP_CAT[o.cat].n.toLowerCase()}: ${tot} over ${o.yrs} seasons.`;
+}
+function spPass(id) { const S = spState(), o = S.offers.find(x => x.id === +id); if (!o) return; S.offers = S.offers.filter(x => x.id !== o.id); if (o.cat === "book") S.bookNo = G.year; }
+function spEnd(id) { // only the sportsbook deal can be ended early
+ const S = spState(), d = S.deals.find(x => x.id === +id); if (!d || d.cat !== "book") return;
+ d.yrs = Math.max(1, G.year - d.y0 + 1); S.bookNo = G.year; addNews(`${T(G.me.tid).n} ends its partnership with ${d.n} after this season.`, "");
+}
+function spSetTo(v) { const S = spState(); if (!SP_TO[v] || ["season", "ctourn", "selection", "ncaa"].includes(G.phase)) return; S.to = v; spApply(); }
+// ---------- effects ----------
+function spCut(k) { if (!G.spons || G.spons.tid !== G.me.tid) return 1; const y = G.year; return spActive(y).some(d => SP_CAT[d.cat].perk === k) ? (k === "med" ? 0.75 : 0.8) : 1; }
+function spRec(p) { // apparel cachet, a named facility, a sportsbook controversy
+ const S = G.spons; if (!S || S.tid !== G.me.tid) return 0;
+ return (S.apparel.rec || 0) + (S.named ? 1 : 0) - (S.heat === G.year ? 1 : 0);
+}
+function spWeek() { // in season: a good run brings calls; a sportsbook deal brings trouble now and then
+ if (!spOk() || G.phase !== "season") return; const S = spState(), t = T(G.me.tid);
+ if (S.offers.some(o => o.exp === "tip")) { // offseason offers lapse at tipoff; an expired apparel deal renews with the current brand
+  if (S.apparel.end <= G.year) { const a = S.offers.find(o => o.cat === "apparel" && o.b === S.apparel.b) || S.offers.find(o => o.cat === "apparel"); if (a) { a.veto = 0; spAccept(a.id); } else S.apparel.end = G.year + 6; }
+  S.offers = S.offers.filter(o => o.exp !== "tip");
+ }
+ S.offers = S.offers.filter(o => o.exp === "tip" || (typeof o.exp === "number" && o.exp > G.wk) || false);
+ S.offers = S.offers.filter(o => o.g === undefined || !G.sched.some(g => g.done && g.h === t.id && g.a === o.g));
+ if (spActive().some(d => d.cat === "book") && S.heat !== G.year && R() < 0.035) {
+  S.heat = G.year; G.me.scandal = (G.me.scandal || 0) + 3; t.fans = clamp(t.fans - 1, 5, 99);
+  addNews(`Bettors flood a ${t.n} player's social media after a missed late free throw. Critics point to the school's sportsbook partnership.`, "bad");
+ }
+ if (S.offers.some(o => typeof o.exp === "number")) return;
+ const rk = pollRank(t.id), stk = t.stk || 0, p = 0.05 + (rk ? 0.06 : 0) + (stk >= 5 ? 0.05 : 0);
+ if (R() >= p) return;
+ const big = G.sched.filter(g => !g.done && g.h === t.id && g.a >= 0 && g.r < REG_ROUNDS && (isRival(t.id, g.a) || pollRank(g.a))).sort((a, b) => a.r - b.r)[0];
+ if (big && R() < 0.6) { const o = spMake("game", {exp: G.wk + 2, g: big.a}); o.amt = Math.round(o.amt * (pollRank(big.a) ? 1.5 : 1) * (isRival(t.id, big.a) ? 1.3 : 1) / 1000) * 1000; S.offers.push(o); }
+ else { const free = ["bank", "auto", "health", "air", "nil"].filter(c => c === "nil" || !spHas(c)); if (free.length) S.offers.push(spMake(pick(free), {exp: G.wk + 2})); }
+ addNews(`A sponsor calls about ${t.n}${rk ? `, ranked No. ${rk},` : ""}: there's an offer waiting in Program, Sponsors.`, "");
+}
+function spSeasonEnd(post) { // March bonuses, paid into next season's money
+ if (!G.spons || G.spons.tid !== G.me.tid) return; const S = G.spons, y = G.year;
+ const k = post >= 8 ? 1 : post >= 6 ? 0.5 : post >= 4 ? 0.25 : post >= 2 ? 0.1 : 0; if (!k) return;
+ const b = Math.round(sum(spActive(y).filter(d => SP_CAT[d.cat].bonus).map(d => spDealSeason(d, y) * k)) / 1000) * 1000; if (!b) return;
+ S.carry[y + 1] = (S.carry[y + 1] || 0) + b; addNews(`Sponsors pay ${money(b)} in bonuses for ${T(G.me.tid).n}'s March run. It goes on next season's books.`, "big");
+}
+function spReview(add, t) { const v = spSeason(G.year); return v > 0 ? add(`Sponsorship deals: ${money(v)}`, clamp(Math.round(v / Math.max(1, t.ops) * 14), 1, 4), "bud") : 0; }
+// ---------- the ledger ----------
+function spLedger(act, pro) {
+ if (!G.spons || G.spons.tid !== G.me.tid) return []; const y = G.year, S = G.spons, rows = [];
+ for (const d of spActive(y)) { if (d.cat === "apparel") continue; const v = spDealSeason(d, y), C = SP_CAT[d.cat]; rows.push([`${C.n}: ${d.n}`, C.once ? "One-time" : `Season ${y - d.y0 + 1} of ${d.yrs}`, v, act ? (C.once ? v : pro(v)) : null]); }
+ if (S.carry[y]) rows.push(["Sponsor bonuses", "Earned with last season's March run", S.carry[y], act ? S.carry[y] : null]);
+ return rows;
+}
+// ---------- screens ----------
+function spOfferRow(o) {
+ const C = SP_CAT[o.cat], t = T(G.me.tid), fx = C.fans ? C.fans(t) : 0, perk = C.perk ? (C.perk === "med" ? "Sports medicine 25% cheaper" : "Travel 20% cheaper") : "";
+ const pays = o.cat === "apparel" ? (o.amt > 0 ? `${money(o.amt)} a season more than standard` : "Standard money") + `, ${o.yrs} seasons` : C.once ? `${money(o.amt)}, one time` : `${money(o.amt)} a season for ${o.yrs} seasons (${money(o.amt * o.yrs)} total)`;
+ const notes = [pays, o.cat === "apparel" ? (o.rec > 0 ? "recruits like the gear" : o.rec < 0 ? "some recruits shrug" : "") : "", perk, fx > 0 ? "fans like it" : fx < 0 ? `fans ${fx <= -3 ? "won't like it" : "grumble"}` : "", C.to === "pool" ? "all to player pay" : "", o.g !== undefined ? `vs ${T(o.g).n}` : "", typeof o.exp === "number" ? `answer within ${Math.max(1, o.exp - G.wk)} week${o.exp - G.wk > 1 ? "s" : ""}` : ""].filter(Boolean);
+ return `<div class="li wrap sp-o"><div class="grow"><b>${esc(C.n)}: ${esc(o.cat === "facility" ? cap1(o.n) : o.n)}</b><small>${esc(o.cat === "apparel" ? SP_BRANDS.find(b => b.b === o.b).d : C.d)}</small><small class="sp-terms">${notes.map(esc).join(" · ")}</small>${o.veto ? '<small class="bad">The president won\'t sign off on a sportsbook deal.</small>' : ""}</div>
+  <div class="rowx">${btn("spyes", o.cat === "apparel" ? "Sign" : "Accept", {k: o.id, c: "sm", dis: !!o.veto})}${o.cat === "apparel" ? "" : btn("spno", "Pass", {k: o.id, c: "sm ghost"})}</div></div>`;
+}
+function spDealRow(d) {
+ const C = SP_CAT[d.cat], y = G.year, left = d.y0 + d.yrs - y;
+ if (d.cat === "apparel") return "";
+ return `<div class="li"><div class="grow"><b>${esc(C.n)}: ${esc(d.cat === "facility" ? cap1(d.n) : d.n)}</b><small>${C.once ? `Paid in ${seasonLbl(d.y0)}` : `${seasonLbl(d.y0)} to ${seasonLbl(d.y0 + d.yrs - 1)}, ${left} season${left === 1 ? "" : "s"} left`}${C.perk ? `. ${C.perk === "med" ? "Sports medicine 25% cheaper" : "Travel 20% cheaper"}` : ""}${C.bonus ? ". March bonuses" : ""}</small>${d.cat === "book" && left > 1 ? btn("spend", "End it after this season", {k: d.id, c: "sm ghost"}) : ""}</div><b class="num amt">${money(spDealSeason(d, y) || d.amt)}</b></div>`;
+}
+function sponsView() {
+ const S = spState(), t = T(G.me.tid), v = spAppeal(t), y = G.year, m = spMoney(y), act = spActive(y).filter(d => d.cat !== "apparel"), inS = ["season", "ctourn", "selection", "ncaa"].includes(G.phase);
+ const B = SP_BRANDS.find(b => b.b === S.apparel.b) || SP_BRANDS[1];
+ return `<section class="card"><div class="between"><h2 class="ttl">Sponsorships</h2><span class="pill ${v >= 65 ? "w" : ""}">Appeal ${v}: ${spAppealLbl(v)}</span></div>
+  <div class="kpis" style="--cn:3">${kpi(money(m.ops + m.pool), `This season (${seasonLbl(y)})`)}${kpi(act.length, "Active deals")}${kpi(S.offers.length, "Open offers")}</div>
+  <p class="small muted">Sponsors pay for reach: prestige, fans, winning, March runs, stars. Offers come each offseason, and during a good season.</p>
+  <div class="li wrap"><div class="grow"><b>Where the money goes</b><small>${m.ops || m.pool ? `This season: ${money(m.ops)} to the operating budget, ${money(m.pool)} to player pay. ` : ""}${inS ? "Locked once the season starts." : "The AD lets you choose; you can change it until tipoff."}</small></div><div class="seg">${Object.entries(SP_TO).map(([k, l]) => btn("spto", l, {k, c: "sm", pressed: S.to === k, dis: inS})).join("")}</div></div></section>
+  ${S.offers.length ? `<section class="card"><h2 class="ttl">Offers</h2><div class="list">${S.offers.map(spOfferRow).join("")}</div></section>` : ""}
+  <section class="card"><h2 class="ttl">Your deals</h2><div class="list">
+   <div class="li"><div class="grow"><b>Apparel: ${esc(S.apparel.b)}</b><small>${esc(B.d)} Through ${seasonLbl(S.apparel.end - 1)}.</small></div><b class="num amt">${S.apparel.mult > 1 ? "+" + money(spAppExtra(S.apparel.mult)) : "Standard"}</b></div>
+   ${act.map(spDealRow).join("") || '<div class="li"><small class="muted">No other deals yet.</small></div>'}
+   ${S.named ? `<div class="li"><div class="grow"><b>Practice facility</b><small>Named for ${esc(S.named)}. It helps recruiting.</small></div></div>` : ""}</div></section>`;
+}
+function spTeaser() { // on Home and the budget step
+ if (!spOk()) return ""; const S = spState(), n = S.offers.filter(o => !o.veto).length; if (!n) return "";
+ const hot = S.offers.find(o => typeof o.exp === "number");
+ return `<section class="card flat sp-t"><div class="between"><div><b>${n} sponsorship offer${n > 1 ? "s" : ""}</b><small class="muted"> ${hot ? `${esc(SP_CAT[hot.cat].n)} from ${esc(hot.n)}, worth ${money(hot.amt)}` : `including ${esc(SP_CAT[S.offers[0].cat].n.toLowerCase())}`}</small></div>${btn("spgo", "See offers", {c: "sm"})}</div></section>`;
+}
+function spAct(a, k) {
+ if (a === "spgo") { UI.tab = "prog"; UI.sub = "spons"; render(); scrollTo(0, 0); return true; }
+ if (a === "spyes") { if (spAccept(k)) { save(); toast("Deal signed"); } render(); return true; }
+ if (a === "spno") { spPass(k); save(); render(); return true; }
+ if (a === "spend") { spEnd(k); save(); render(); return true; }
+ if (a === "spto") { spSetTo(k); save(); render(); return true; }
+ return false;
+}
+
 /* ============ UI frame: top bar, progress, tabs, call-to-action, shared widgets ============ */
 const ICON = {
  home: '<path d="M3.5 11 12 4.5l8.5 6.5v8.5a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
@@ -10040,7 +10265,7 @@ function rBudgetPhase() {
  const v = UI.bsub === "staff" ? "staff" : "money";
  return tipBox("budget", "Set next season's operating budget and staff. Spending more than the AD's budget costs job security at season's end; staying under it earns a little.")
   + `<div class="seg bsub" role="group" aria-label="Budget step">${btn("bsub", "Budget", {k: "money", pressed: v === "money"})}${btn("bsub", `Staff${(G.staffLeft || []).length ? ` (${G.staffLeft.length} left)` : ""}`, {k: "staff", pressed: v === "staff"})}</div>`
-  + (v === "staff" ? staffHireView() : budgetView(true) + staffTeaser());
+  + (v === "staff" ? staffHireView() : spTeaser() + budgetView(true) + staffTeaser());
 }
 function rSchedule() {
  const O = G.ncOffers, me = G.me.tid;
@@ -10057,7 +10282,7 @@ function rSchedule() {
   <section class="card"><h2 class="ttl">Thanksgiving event</h2><div class="opts">${O.ev.map((e, i) => `<button class="opt" data-act="mpick" data-k="${i}" aria-pressed="${(O.evPick < 0 ? 1 : O.evPick) === i}"><b>${esc(e.n)}</b><small>${e.lvl}: ${e.teams.slice(1, 5).map(id => esc(T(id).n)).join(", ")}…</small><span class="fx good">${e.pe ? `${money(e.nil)} in NIL for your players, $1M more to the champion` : `earn ${money(e.pay)}`}</span></button>`).join("")}</div></section>${extraCard()}${rowsH}`;
 }
 // sosCard (projected non-conference SOS) lives in race.js
-function rSummer() { return `${circuitCard()}${tourCard()}<section class="card"><h2 class="ttl">Summer recruiting, Class of ${G.rc.y - 1}</h2><p class="small">July evaluation periods: ${G.summerLeft} left. Each period gives you a fresh set of recruiting points. Elite prospects decide late; many lower-rated ones commit early.</p>${btn("tab", "Open the recruiting board", {k: "rec"})}</section>${recQuickCard()}${newsCard()}`; }
+function rSummer() { return `${circuitCard()}${spTeaser()}${tourCard()}<section class="card"><h2 class="ttl">Summer recruiting, Class of ${G.rc.y - 1}</h2><p class="small">July evaluation periods: ${G.summerLeft} left. Each period gives you a fresh set of recruiting points. Elite prospects decide late; many lower-rated ones commit early.</p>${btn("tab", "Open the recruiting board", {k: "rec"})}</section>${recQuickCard()}${newsCard()}`; }
 function rOver() {
  const s = G.me.seasons;
  return `<section class="band hero">${nightCanvas(17, 0.6)}<h2>The lights go down</h2><p>${esc(G.me.name)}: ${s.length} season${s.length === 1 ? "" : "s"}, ${G.me.w}-${G.me.l}, ${s.filter(x => x.post >= 1).length} NCAA bids, ${s.filter(x => x.post >= 6).length} Final Fours and ${s.filter(x => x.post === 8).length} title${s.filter(x => x.post === 8).length === 1 ? "" : "s"}.</p></section>
@@ -10246,11 +10471,11 @@ function rDashboard() {
  if (P === "selection") feat.push(sideInviteCard(), selectionCard());
  if (!compact) feat.push(nextCard());
  // the simple Home, top to bottom: what needs you, the next game, how the last one went, the week's results, then the paper (only when there's a new issue)
- if (compact) return `<div class="dash-c">${firstWeekCard()}${feat.join("")}${needsCard()}${nextCard()}${scrimCard()}${raceCard()}${rLastGame()}${wirCard()}${followCard()}${paperCard()}${G.phase === "preseason" || (G.phase === "season" && T(G.me.tid).w + T(G.me.tid).l === 0) ? mediaCard(true) : ""}<button class="btn ghost full" data-act="dmore" data-k="1">Full view: calendar, schedule, standings and inbox</button></div>`;
+ if (compact) return `<div class="dash-c">${firstWeekCard()}${feat.join("")}${needsCard()}${nextCard()}${spTeaser()}${scrimCard()}${raceCard()}${rLastGame()}${wirCard()}${followCard()}${paperCard()}${G.phase === "preseason" || (G.phase === "season" && T(G.me.tid).w + T(G.me.tid).l === 0) ? mediaCard(true) : ""}<button class="btn ghost full" data-act="dmore" data-k="1">Full view: calendar, schedule, standings and inbox</button></div>`;
  return `${tipBox("dash", "Your office: the inbox, the next game and a two-week calendar, the schedule and the conference table. The lit button moves the calendar forward.")}${dashBar()}
 ${rafters()}
   <div class="dash">
-   <div class="dcol c2"><div class="p-feature">${feat.join("")}</div>${scrimCard()}${raceCard()}<div class="duo">${rOppReport()}${rLastGame()}</div>${pjDash()}${G.phase === "preseason" || (G.phase === "season" && T(G.me.tid).w + T(G.me.tid).l === 0) ? mediaCard(true) : ""}${rCalendar()}</div>
+   <div class="dcol c2"><div class="p-feature">${feat.join("")}</div>${spTeaser()}${scrimCard()}${raceCard()}<div class="duo">${rOppReport()}${rLastGame()}</div>${pjDash()}${G.phase === "preseason" || (G.phase === "season" && T(G.me.tid).w + T(G.me.tid).l === 0) ? mediaCard(true) : ""}${rCalendar()}</div>
    <div class="dcol c3">${rFixtures()}${rTable()}${rSnapshot()}${rDashGoal()}${rDashRec()}</div>
    <div class="dcol c1">${wirCard()}${needsCard()}${followCard()}${rInbox()}</div>
   </div><button class="btn ghost full" data-act="dmore" data-k="0">Back to the simple view</button>`;
@@ -10827,8 +11052,8 @@ function fillsNeed(p) { const n = [0, 0, 0, 0, 0]; returningNext().forEach(q => 
 
 /* ============ Program office: budget, staff, AD, history, conference ============ */
 function rProgram() {
- const sub = ["budget", "staff", "ad", "hist", "alum", "conf"].includes(UI.sub) ? UI.sub : "budget";
- return `<div class="subtabs">${[["budget", "Budget"], ["staff", "Staff"], ["ad", "AD & contract"], ["hist", "History"], ["alum", "Alumni"], ["conf", "Conference"]].map(([k, l]) => `<button data-act="sub" data-k="${k}" aria-pressed="${sub === k}">${l}</button>`).join("")}</div>` + ({budget: () => budgetView(G.phase === "budget" || (G.phase === "preseason" && G.me.seasons.length === 0)), staff: staffView, ad: adView, hist: histView, alum: alumniView, conf: confView})[sub]();
+ const sub = ["budget", "spons", "staff", "ad", "hist", "alum", "conf"].includes(UI.sub) ? UI.sub : "budget";
+ return `<div class="subtabs">${[["budget", "Budget"], ["spons", "Sponsors"], ["staff", "Staff"], ["ad", "AD & contract"], ["hist", "History"], ["alum", "Alumni"], ["conf", "Conference"]].map(([k, l]) => `<button data-act="sub" data-k="${k}" aria-pressed="${sub === k}">${l}</button>`).join("")}</div>` + ({budget: () => budgetView(G.phase === "budget" || (G.phase === "preseason" && G.me.seasons.length === 0)), spons: sponsView, staff: staffView, ad: adView, hist: histView, alum: alumniView, conf: confView})[sub]();
 }
 function poolSplit(t) { // how the player pool breaks down: the school's revenue share, then outside NIL
  const tier = confTier(t.conf), rs = Math.min(t.pool, Math.round([0, 3.6e6, 1e6, 0.2e6, 0.04e6][tier] * (0.6 + 0.8 * t.pres / 100) / 1e4) * 1e4); return {rs, nil: t.pool - rs}; }
@@ -11958,7 +12183,7 @@ const PH_ACT = {toJobs: "review", stay: "jobs", realignDone: "realign", draftDec
 function act(a, k, k2, el) {
  if (G && G.me && PH_ACT[a] && G.phase !== PH_ACT[a]) return; // a stage button from a screen that has moved on
  const P = () => G.P[+k];
- if (officeAct(a, k, k2) || ssAct(a) || scoutAct(a, k, k2) || legacyAct(a, k) || qAct(a, k, k2) || pcsaAct(a)) return;
+ if (officeAct(a, k, k2) || ssAct(a) || scoutAct(a, k, k2) || legacyAct(a, k) || qAct(a, k, k2) || pcsaAct(a) || spAct(a, k)) return;
  if (a === "tab") { UI.sub = null; go(k); return; }
  if (a === "dashgo") { UI.sub = k2 || null; go(k); return; }
  if (a === "calnav") { UI.calOff = +k === 0 ? 0 : (UI.calOff || 0) + +k; render(); return; }
