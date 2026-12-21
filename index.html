@@ -2019,7 +2019,7 @@ function emptyStats() { return [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 
 const SI = {g: 0, gs: 1, min: 2, pts: 3, fgm: 4, fga: 5, tpm: 6, tpa: 7, ftm: 8, fta: 9, orb: 10, drb: 11, ast: 12, stl: 13, blk: 14, tov: 15, pf: 16};
 
 // ---------- default rotation ----------
-function healthy(p) { return !!p && p.inj <= 0 && p.sus <= 0 && !p.rsh; }
+function healthy(p) { return !!p && p.inj <= 0 && p.sus <= 0 && !p.rsh && p.sit !== G.year; }
 function autoRotation(team) {
  const OV = {}; for (const id of team.ros) OV[id] = ovr(G.P[id]);
  const ps = team.ros.map(id => G.P[id]).filter(healthy).sort((a, b) => OV[b.id] - OV[a.id]);
@@ -2859,7 +2859,7 @@ function medK(t) { return isMe(t.id) && G.fin ? [1.15, 1, 0.8][G.fin.med] * (G.f
 function injuryRisk(p, t, sec) { let r = 0.02 * ((sec || 1800) / 1800) * traitInj(p) * medK(t); if (p.r[12] < 45) r *= 1.2; if (p.rinj > 0) r *= 1.8; return r; }
 function injure(p, t, where) {
  const k = wpick(INJ.map((x, i) => i), INJ.map(x => x[3])); const [nm, a, b] = INJ[k], w = ri(a, b);
- p.injn = nm; p.injw = w;
+ p.injn = nm; p.injw = w; if (isMe(t.id) && w >= 3) pcsaMed(p, w); // the school covers injury costs under the federal law
  if (isMe(t.id)) { G.injLog = (G.injLog || []).concat([{id: p.id, n: pName(p), nm, w, y: G.year, wk: G.wk, where: where || "game"}]).slice(-150); }
  if (w === 0) { // day to day: a game-time decision next time out
   p.dtd = 1; p.dtdG = R() < 0.5 ? 1 : 0;
@@ -3243,7 +3243,7 @@ function commitOdds(p) { // probability per school if he decided today (offered 
 // The College Sports Commission reviews outside NIL deals (NIL Go). Pay well above a player's fair market value and the deal
 // can be rejected: it clears only up to what the market supports.
 function cscFmv(p) { return Math.max(30000, marketValue(p)); }
-function cscRisk(p, amt) { const f = cscFmv(p); return amt > f * 1.2 ? clamp((amt / f - 1.2) * 1.5, 0.05, 0.6) : 0; }
+function cscRisk(p, amt) { const f = cscFmv(p), K = pcsaCscK(); return amt > f * K.th ? clamp((amt / f - K.th) * K.k, 0.05, K.mx) : 0; } // stricter once the law's anti-circumvention rules start
 function cscReview(p, amt) {
  const r = cscRisk(p, amt); if (!r || R() >= r) return amt;
  const ok = Math.round(cscFmv(p) * 1.2 / 1000) * 1000; p.mor = clamp((p.mor || 70) - 6, 20, 99);
@@ -3481,7 +3481,8 @@ function payRoster(t) {
  const s = clamp(0.88 * t.pool / Math.max(1, tot), 0.02, 2.6); // programs spend what they have: rich ones pay above market to keep their players
  ps.forEach((p, i) => p.pay = Math.round(V[i] * s * (0.8 + 0.4 * R()) / 1000) * 1000);
 }
-function payroll(t) { return sum(t.ros.map(id => G.P[id]).map(p => p.pay || 0)); }
+function payroll(t) { return sum(t.ros.map(id => G.P[id]).map(p => p.pay || 0)) - retCredit(t); } // net of the athlete retention fund
+function payGross(t) { return sum(t.ros.map(id => G.P[id]).map(p => p.pay || 0)); }
 function seasonRevenue(t, f) {
  const tier = confTier(t.conf), p = t.pres / 100;
  const gate = f.gate || 0, media = confMedia(t.conf), ncaa = unitShare(t.conf);
@@ -3636,7 +3637,7 @@ function takeJob(tid, sal, j) {
  old.coach = (typeof ciwTakeover === "function" && ciwTakeover(old)) || newCoachFor(old); old.newCoach = 1;
  const inh = t.coach.s ? {...t.coach.s} : defStrat();
  t.coach = {n: G.me.name, r: G.me.rep, yrs: 0, hot: 0, s: inh};
- const fromN = T(G.me.tid).n; G.me.tid = tid; G.me.sal = sal; G.me.cy = 5; G.me.sec = 68; G.me.yrs = 0; G.me.stops = (G.me.stops || 1) + 1; // the story runs once he's moved in
+ const fromN = T(G.me.tid).n; G.me.tid = tid; G.me.sal = sal; G.me.cy = 5; pcsaContract(); G.me.sec = 68; G.me.yrs = 0; G.me.stops = (G.me.stops || 1) + 1; // the story runs once he's moved in
  G.me.startRk = t.rt ? t.rt.rk : 150; badge("job"); G.me.poolBonus = j && j.asks && j.asks.pool === "yes" ? 1.2 : 1; G.counter = null;
  if (bo) addNews(`${t.n} paid your ${money(bo)} buyout at ${old.n}.`, "");
  t.newCoach = 1; G.rot = {auto: true}; G.strat = {...inh}; G.inh = {...inh}; G.learn = 0;
@@ -3713,6 +3714,7 @@ function transferOdds(p, t, opt) {
  if (!p.broke) P *= teamHold(t);
  if (isMe(t.id)) P *= captainK(p, t); // good captains keep the room together
  if (buyoutOf(p) || opt.ext) P *= 0.6; // a buyout clause: his next school would owe yours
+ P *= pcsaTransferK(p, t); // the one-transfer rule and the retention fund
  return clamp(P * PORTAL_K, 0.01, 0.9);
 }
 // Winning and a good locker room keep players: an elite team with good chemistry loses about half as many to the
@@ -3808,9 +3810,10 @@ function portalPrep() {
  const shop = teams.filter(t => need[t.id] > 0).sort((a, b) => lv[b.id] - lv[a.id]);
  for (const id of P.pool) {
   const p = G.P[id]; if (p.tid !== -2) continue; let best = null;
+  if (pcsaSits(p) && R() < 0.75) { P.best[id] = null; continue; } // few schools want a player who'd sit out a year
   const L = prospectLevel(p), up = shop.filter(t => lv[t.id] >= L - 2 && lv[t.id] <= L + 16);
   for (let k = 0; k < 22; k++) {
-   const t = k < 8 && up.length ? up[Math.floor(R() * up.length)] : teams[Math.floor(R() * teams.length)]; if (t.id === p.prev || need[t.id] <= 0) continue;
+   const t = k < 8 && up.length ? up[Math.floor(R() * up.length)] : teams[Math.floor(R() * teams.length)]; if (t.id === p.prev || need[t.id] <= 0 || pcsaIntlBlock(p, t)) continue;
    if (lv[t.id] > L + 16 || lv[t.id] < L - 22) continue;
    const offer = Math.min(Math.max(0, bud[t.id]) * 0.55, p.ask * (0.75 + R() * 0.45)); if (offer < p.ask * 0.35 && p.ask > 20000) continue;
    const u = portalUtility(p, t, offer); if (!best || u > best.u) best = {tid: t.id, offer: Math.round(offer / 1000) * 1000, u};
@@ -3836,7 +3839,7 @@ function portalResolve() {
   if (dest === null && off && P.res) P.res.push({id, r: P.round, out: "waiting", mine: off});
   if (dest !== null) {
    if (dest === me.id) amt = cscReview(p, amt);
-   const t = T(dest), bo = payBuyout(p, dest); p.tid = dest; p.tY = G.year; p.pay = amt; t.ros.push(id); if (p.ex) p.ex.y = G.year + 1; need[dest]--; bud[dest] -= amt + bo; p.mor = 74; delete p.ask;
+   const t = T(dest), bo = payBuyout(p, dest); p.tid = dest; p.tY = G.year; p.pay = amt; t.ros.push(id); pcsaLanded(p, p.prev); if (p.ex) p.ex.y = G.year + 1; need[dest]--; bud[dest] -= amt + bo; p.mor = 74; delete p.ask;
    if (dealsOn()) newDeal(p, amt, isMe(dest) ? portalTerm(id) : cpuDealYears(t));
    P.pool = P.pool.filter(x => x !== id);
    if (dest === me.id) { signedMe.push(p); P.mine.push(id); p.inc = 1; p.incT = 1; if (P.prom && P.prom[id]) p.prm = 2; if (P.res) P.res.push({id, r: P.round, out: "signed", amt}); }
@@ -3853,7 +3856,7 @@ function portalCleanup() {
  const P = G.portal;
  for (const id of P.pool) { const p = G.P[id]; if (!p || p.tid !== -2) continue; // late landing spots
   const t = G.teams.filter(t => !isMe(t.id) && teamNeed(t) > 0 && teamLevel(t) <= prospectLevel(p) + 6).sort(() => R() - 0.5)[0];
-  if (t) { p.tid = t.id; p.tY = G.year; p.pay = Math.round(p.ask * 0.4 / 1000) * 1000; t.ros.push(id); delete p.ask; if (dealsOn()) newDeal(p, p.pay, 1); } else delete G.P[id];
+  if (t) { p.tid = t.id; p.tY = G.year; p.pay = Math.round(p.ask * 0.4 / 1000) * 1000; t.ros.push(id); pcsaLanded(p, p.prev); delete p.ask; if (dealsOn()) newDeal(p, p.pay, 1); } else delete G.P[id];
  }
  P.pool = [];
 }
@@ -4138,6 +4141,7 @@ function genPros() {
   const s = PRO_SRC[wpick(PRO_SRC.map((x, j) => j), PRO_SRC.map(x => x[2]))], gl = s[0] === "G League";
   const p = newPlayer({pos: ri(0, 4), yr: R() < 0.6 ? 3 : 4, tid: -2, st: (gl ? R() < 0.7 : R() < 0.2) ? pick(Object.keys(PROSPECT_STATES)) : "INTL"});
   p.el = p.yr === 3 ? 2 : 1;
+  if (!pcsaPro(p, gl)) continue; // out of clock under the federal eligibility rule
   const lv = 63 + R() * 10 + (s[1] >= 0.35 ? 3 : 0) + (R() < 0.15 ? 5 : 0), nz = AK.map(() => gauss() * 6), base = AK.map(() => lv);
   for (let it = 0; it < 3; it++) { setRatings(p, base, 0, nz); const d = lv - ovr(p); for (let k = 0; k < 13; k++) base[k] += d; }
   p.pot = clamp(ovr(p) + ri(0, 4), 30, 95); p.stars = 0; p.pay = 0; p.s = emptyStats(); p.car = []; p.prev = -1;
@@ -4659,11 +4663,11 @@ function adReview(t, post) {
  else if (G.me.sec >= 78 && G.me.cy <= 3) { verdict = "extend"; const raise = Math.round(G.me.sal * (0.12 + (post >= 5 ? 0.25 : 0)) / 1e4) * 1e4; ext = {yrs: 5, sal: Math.max(G.me.sal, Math.min(G.me.sal + raise, Math.round(salaryCap(T(G.me.tid)) / 1e4) * 1e4))}; }
  else if (G.me.sec < 35) verdict = "hot";
  if (G.me.cy <= 0 && verdict !== "fired") { if (G.me.sec >= 45) { verdict = "extend"; ext = {yrs: 3, sal: G.me.sal}; } else verdict = "fired"; }
- if (verdict === "fired" && G.me.cy > 0) { const b = Math.round(G.me.sal * G.me.cy * 0.6 / 1e4) * 1e4; G.me.earn = (G.me.earn || 0) + b; ext = {buyout: b}; }
+ if (verdict === "fired" && G.me.cy > 0) { const b = pcsaBuyout(Math.round(G.me.sal * G.me.cy * 0.6 / 1e4) * 1e4); G.me.earn = (G.me.earn || 0) + b; ext = {buyout: b}; }
  return {lines, d: Math.round(d), before, after: G.me.sec, verdict, ext, met, rd: Math.round(rd)};
 }
 // ---------- contracts: job offers, buyouts, counteroffers, extensions ----------
-function buyoutOwed() { return Math.round(G.me.sal * Math.max(0, G.me.cy) * 0.5 / 1e4) * 1e4; }
+function buyoutOwed() { return pcsaBuyout(Math.round(G.me.sal * Math.max(0, G.me.cy) * 0.5 / 1e4) * 1e4); }
 function jobNeed(t) { return t.pres * 0.8 + [0, 12, 4, 0, -4][confTier(t.conf)]; }
 function jobWant(j) { return clamp(0.55 + (G.me.rep - jobNeed(T(j.tid))) / 35 - buyoutOwed() / Math.max(1, j.sal * 8), 0.15, 0.92); }
 const NEG = {sal: {lbl: "Ask for 15% more salary", k: 0.95}, pool: {lbl: "Ask for a bigger NIL pool (+20% for the contract)", k: 0.85}};
@@ -4681,10 +4685,10 @@ function makeCounter() {
 }
 // what this school will pay its head coach: the market rate for the job, more for a proven winner
 function salaryCap(t) { return coachSalaryFor(t) * (1.1 + clamp((G.me.rep - 60) / 140, 0, 0.25)); }
-function acceptCounter() { const c = G.counter; G.me.sal = c.sal; G.me.cy = c.yrs; paperIssue("c", {}, "c:" + G.year + ":stay"); G.me.poolBonus = Math.max(G.me.poolBonus || 1, c.pool); G.counter = null; G.jobs = []; addNews(`You signed a new ${c.yrs}-year deal at ${money(c.sal)} to stay.`, "big"); }
+function acceptCounter() { const c = G.counter; G.me.sal = c.sal; G.me.cy = c.yrs; pcsaContract(); paperIssue("c", {}, "c:" + G.year + ":stay"); G.me.poolBonus = Math.max(G.me.poolBonus || 1, c.pool); G.counter = null; G.jobs = []; addNews(`You signed a new ${c.yrs}-year deal at ${money(c.sal)} to stay.`, "big"); }
 function extOdds() { return clamp(0.3 + (G.me.sec - 60) / 50, 0.2, 0.85); }
 function pushExtension() { const e = G.review.ext; if (!e || e.pushed) return; if (R() < extOdds()) { e.sal = Math.round(e.sal * 1.12 / 1e4) * 1e4; e.pushed = "yes"; } else { e.sal = G.me.sal; e.pushed = "no"; G.me.sec = clamp(G.me.sec - 3, 0, 100); } }
-function acceptExtension() { const e = G.review && G.review.ext; if (!e || e.done || !e.yrs) return; G.me.cy = e.yrs; G.me.sal = e.sal; e.done = 1; paperIssue("c", {}, "c:" + G.year); addNews(`Contract extended: ${e.yrs} years at ${money(e.sal)} a year.`, "big"); }
+function acceptExtension() { const e = G.review && G.review.ext; if (!e || e.done || !e.yrs) return; G.me.cy = e.yrs; G.me.sal = e.sal; pcsaContract(); e.done = 1; paperIssue("c", {}, "c:" + G.year); addNews(`Contract extended: ${e.yrs} years at ${money(e.sal)} a year.`, "big"); }
 // ---------- assistants hired away, and the coaching tree ----------
 function poachStaff(open) {
  G.poach = [];
@@ -4984,7 +4988,7 @@ const CLPS_TARGET = {ACC: 6, BE: 4};
 function clpsPull(t) { return programScore(t) + (BLUEBLOOD[t.n] || 0) * 1.5; } // who the raiders want first
 function clpsDest(t, cap) { // geography decides between the Big Ten, the SEC and the Big 12
  const reg = REGION[t.st], w = reg === 2 ? {SEC: 6, B10: 2.5, B12: 1.5} : reg <= 1 ? {B10: 6.5, SEC: 1.5, B12: 2} : reg === 4 ? {B10: 6, B12: 3, SEC: 1} : reg === 3 ? {SEC: 4, B12: 5, B10: 1} : {B12: 6, B10: 2.5, SEC: 1.5};
- const ok = Object.keys(w).filter(c => G.confs[c] && G.confs[c].t === 1 && G.confs[c].m.length < (cap || 20));
+ const ok = Object.keys(w).filter(c => G.confs[c] && G.confs[c].t === 1 && G.confs[c].m.length < Math.min(cap || 20, pcsaOn() ? 22 : 99));
  return ok.length ? wpick(ok, ok.map(c => w[c])) : null;
 }
 // where a school lands when its league breaks up: every surviving power conference, by geography and room
@@ -5008,7 +5012,7 @@ function collapseStep(invites) {
  const moves = []; if (G.clps && G.clps.endY && G.year - G.clps.endY >= 8 && G.clps.st !== "gone") G.clps = null;
  const C = G.clps;
  if (!C) {
-  const opts = Object.keys(CLPS_TARGET).filter(c => G.confs[c] && G.confs[c].t === 1 && G.confs[c].m.length >= 8);
+  const opts = Object.keys(CLPS_TARGET).filter(c => G.confs[c] && G.confs[c].t === 1 && G.confs[c].m.length >= 8 && !pcsaFrozen(c)); // no Power Four raids while the federal freeze lasts
   if (!opts.length || G.year < (G.me.start || G.year) + 1 || R() > 0.09) return moves;
   const code = wpick(opts, opts.map(c => CLPS_TARGET[c])), tg = G.confs[code].m.map(T).sort((a, b) => clpsPull(b) - clpsPull(a)).slice(0, 2).map(t => t.id);
   G.clps = {code, st: "rumor", y: G.year, tg, lost: [], quiet: 0};
@@ -5032,6 +5036,7 @@ function collapseStep(invites) {
  return moves;
 }
 function clpsWave(C, ids, moves, invites) {
+ if (pcsaFrozen(C.code)) { if (!C.pcsa) { C.pcsa = 1; C.st = "held"; C.endY = G.year; addNews(`The ${confName(C.code, G.year)} raid is off: under the Protect College Sports Act, a school leaving it would have to spend a year outside the Power Four before joining another.`, "big"); } return; }
  for (const id of ids) {
   const t = T(id), to = clpsDest(t); if (!to) continue;
   if (isMe(id)) { invites.push({code: to, gap: 0, fee: 0, media: confMedia(to), clps: 1}); continue; } // your call
@@ -5601,7 +5606,7 @@ function newCareer(o) {
  const inh = t.coach.s ? {...t.coach.s} : defStrat();
  t.coach = {n: G.me.name, r: G.me.rep, yrs: 0, hot: 0, s: inh};
  G.strat = {...inh}; G.inh = {...inh}; G.rot = {auto: true}; G.learn = 0; G.focus = {}; G.rec = {rp: 0, board: []};
- seedUnits(); initSkills(); initFinances(); initLeadership(); G.me.trust = 70;
+ seedUnits(); initSkills(); initFinances(); initLeadership(); G.me.trust = 70; pcsaInit(false);
  genClass(0);
  for (let k = 0; k < 4; k++) recruitWeek(); // the class of next year is already part-way through its cycle
  const lvl = teamLevel(t), cand = G.rc.list.map(id => G.P[id]).filter(p => p.cm < 0 && Math.abs(prospectLevel(p) - lvl) < 6).slice(0, 40);
@@ -5657,7 +5662,7 @@ function weekEnd() {
  if (G.wk + 1 === DEAD_WEEKS[0]) addNews("Recruiting dead period: no calls or visits until the last four weeks of the regular season. Recruits can still commit.", "rec");
  if (G.wk + 1 === DEAD_WEEKS[1] + 1) addNews("The dead period is over: recruiting contact reopens for the stretch run.", "rec");
  if (G.wk === 5) fallGrades(); // fall semester grades, mid-December
- rulesWeek(); wirRecord(); try { raceWeek(); } catch (e) {} G.wk++; snMark();
+ rulesWeek(); wirRecord(); try { raceWeek(); pcsaWeek(); } catch (e) {} G.wk++; snMark();
  G.weekStop = 1;
  if (G.wk >= NWEEKS) { startConfTourneys(); G.weekStop = 0; return; }
  maybeEvent();
@@ -5830,7 +5835,7 @@ function acceptInvite(code) {
 function toSigning() { G.phase = "signing"; }
 function doSigning() { finalSigning(); G.signedLog = T(G.me.tid).ros.filter(id => G.P[id].yr === 1 && !G.P[id].walk).map(id => id); }
 function toDevelop() { develop(); newAcademicYear(); G.phase = "develop"; }
-function toBudget() { staffDepartures(); G.phase = "budget"; const t = T(G.me.tid); programMoney(t); const lastS = G.me.seasons[G.me.seasons.length - 1]; t.pool = Math.round(t.pool * (1 + (lastS && Number.isFinite(lastS.w) ? clamp((lastS.w - 16) / 60, -0.1, 0.25) : 0)) * (G.me.poolBonus || 1) / 1e4) * 1e4; G.fin.spentRec = 0; G.fin.asked = ""; G.fin.askedY = 0; G.fin.evOps = G.fin.fine || 0; G.fin.one = G.fin.fine ? [["NCAA fine", G.fin.fine, ""]] : []; G.fin.fine = 0; G.fin.gate = 0; G.fin.att = 0; G.fin.hg = 0; G.fin.guar = 0; G.fin.guarPaid = 0; G.fin.tfeeRev = 0; G.fin.buyIn = 0; G.fin.buyOut = 0; G.staffPool = Object.keys(STAFF_ROLES).flatMap(r => [0, 1].map(k => staffMember(r, confTier(t.conf), 40 + t.pres * 0.35 + k * 7 - 4 - (r === "ga" ? 22 : r === "video" ? 14 : r === "ops" ? 8 : r === "assoc" ? -4 : 0)))); G.staffPool = alumCandidates(confTier(t.conf)).concat(G.staffPool); if (G.fin.exitFee) { G.fin.evOps += G.fin.exitFee; G.fin.one.push(["Conference exit fee", G.fin.exitFee, ""]); G.fin.exitFee = 0; } }
+function toBudget() { staffDepartures(); G.phase = "budget"; const t = T(G.me.tid); programMoney(t); const lastS = G.me.seasons[G.me.seasons.length - 1]; t.pool = Math.round(t.pool * (1 + (lastS && Number.isFinite(lastS.w) ? clamp((lastS.w - 16) / 60, -0.1, 0.25) : 0)) * (G.me.poolBonus || 1) / 1e4) * 1e4; G.fin.spentRec = 0; G.fin.asked = ""; G.fin.askedY = 0; G.fin.evOps = G.fin.fine || 0; G.fin.one = G.fin.fine ? [["NCAA fine", G.fin.fine, ""]] : []; G.fin.fine = 0; G.fin.gate = 0; G.fin.att = 0; G.fin.hg = 0; G.fin.guar = 0; G.fin.guarPaid = 0; G.fin.tfeeRev = 0; G.fin.buyIn = 0; G.fin.buyOut = 0; G.staffPool = Object.keys(STAFF_ROLES).flatMap(r => [0, 1].map(k => staffMember(r, confTier(t.conf), 40 + t.pres * 0.35 + k * 7 - 4 - (r === "ga" ? 22 : r === "video" ? 14 : r === "ops" ? 8 : r === "assoc" ? -4 : 0)))); G.staffPool = alumCandidates(confTier(t.conf)).concat(G.staffPool); if (G.fin.exitFee) { G.fin.evOps += G.fin.exitFee; G.fin.one.push(["Conference exit fee", G.fin.exitFee, ""]); G.fin.exitFee = 0; } pcsaBudget(); }
 function toSchedule() { G.phase = "schedule"; G.ncOffers = scheduleOffers(); G.userNC = []; G.mteChoice = undefined; }
 function toSummer() { proRulings(); G.phase = "summer"; genClass(0); G.summerLeft = 3; G.rec.rp = rpPerWeek(); }
 function summerStep() { circuitAuto(); recruitWeek(); G.summerLeft--; G.rec.rp = rpPerWeek(); G.rec.hc = 0; G.rec.ov = 0; G.rec.tw = {}; if (G.summerLeft <= 0) { startSeason(); fallHold(); captainsAuto2(); setGoal(); mediaPicks(); G.phase = "preseason"; addNews(`${seasonLbl(G.year)} begins. The AD's goal: ${G.goal.lbl.charAt(0).toLowerCase() + G.goal.lbl.slice(1)}.`, "big"); } }
@@ -5946,7 +5951,7 @@ function pbFit(p, k) {
  return v;
 }
 function pbFits(p) { const k = G.strat ? G.strat.sys : 0; return !!k && pbFit(p, k) >= 0; }
-function pbTag(p) { return (pbFits(p) ? `<span class="pill fit">Fits your ${esc(SYS[G.strat.sys].lbl.toLowerCase())}</span>` : "") + tieTag(p) + coordTag(p) + (typeof ciwTag === "function" ? ciwTag(p) : ""); }
+function pbTag(p) { return (pbFits(p) ? `<span class="pill fit">Fits your ${esc(SYS[G.strat.sys].lbl.toLowerCase())}</span>` : "") + tieTag(p) + coordTag(p) + (typeof ciwTag === "function" ? ciwTag(p) : "") + pcsaTag(p); }
 function pbCard() {
  const k = G.strat ? G.strat.sys : 0, B = pbInit(), L = pbLevel();
  if (!k) return `<div class="small muted">Playbook identity: run one of the systems below season after season to build mastery, and recruits who suit it will notice.</div>`;
@@ -8802,7 +8807,7 @@ function succeed(o) {
  const rep = clamp(Math.round(o.rep), 15, 92);
  G.me = {name: o.name, arch: o.arch, tid: t.id, rep, sec: same ? 70 : 66, sal: coachSalaryFor(t), cy: 5, yrs: o.yrs || 0, w: 0, l: 0, seasons: [], stops: 1, start: G.year + 1, trust: 70, from: o.from, follows: oldName};
  t.coach = {n: o.name, r: rep, yrs: o.yrs || 0, hot: 0, s: inh}; t.newCoach = 1;
- G.careerId = "c" + Date.now().toString(36) + Math.floor(R() * 1e6).toString(36);
+ pcsaContract(); G.careerId = "c" + Date.now().toString(36) + Math.floor(R() * 1e6).toString(36);
  initSkills(); if (o.sk) Object.assign(G.me.sk, o.sk);
  if (same) { G.staff = prevStaff; if (o.role && G.staff[o.role]) G.staff[o.role] = staffCandidate(o.role, confTier(t.conf), 40 + t.pres * 0.35); ensureStaff(); }
  else { G.strat = {...inh}; G.inh = {...inh}; G.rot = {auto: true}; G.learn = 0; G.focus = {}; initFinances(); initLeadership(); }
@@ -9198,6 +9203,164 @@ function qAct(a, k) {
  if (a === "scrim") { if (scrimGo(+k)) { save(); render(); } return true; }
  if (a === "ciw") { if (ciwName()) { save(); render(); toast("Coach-in-waiting named"); } return true; }
  if (a === "ciwend") { ciwEnd(); save(); render(); return true; }
+ return false;
+}
+
+/* ============ The Protect College Sports Act (federal law) ============ */
+// Congress passed the Protect College Sports Act in December 2026. In this game it takes effect for 2027-28 in a new
+// career, and for the next season in a career already under way. The parts that touch a men's basketball program:
+//  - Transfers: one free undergraduate transfer. A second one means sitting out a season, unless the head coach left or
+//    he's a graduate transfer. Transfers before the law don't count.
+//  - Eligibility: five seasons, with the clock starting at first enrollment or the 19th birthday, whichever is first.
+//    Older former pros run out of clock, so fewer qualify.
+//  - Money: a new athlete retention fund (for nine years) pays players who've spent a full season at the school and are
+//    in good academic standing. From the second season, stricter rules against collectives getting around the cap.
+//  - Coaches: at schools with $80 million or more in athletics revenue, new contracts cap a buyout at one year's salary.
+//  - Athletes: scholarships can't be pulled for performance, injury or roster decisions; schools pay injury costs.
+//  - Realignment: for six years, no school moves straight between the SEC, Big Ten, ACC and Big 12.
+//  - International players: from the third season, at most 20% of a roster (three of 15).
+const PCSA_PRE = ["review", "jobs", "realign", "draft", "departures", "draftdec", "portal", "signing"];
+const PCSA_P4 = ["SEC", "B10", "ACC", "B12"];
+const RET_YRS = 9, PCSA_FREEZE = 6;
+function pcsaY() { return G.pcsa ? G.pcsa.y : 9999; }
+function pcsaSeason() { return G.phase && PCSA_PRE.includes(G.phase) ? G.year + 1 : G.year; } // the season today's roster and money moves are for
+function pcsaOn(y) { return !!G.pcsa && (y === undefined ? pcsaSeason() : y) >= G.pcsa.y; }
+function pcsaStrict(y) { return pcsaOn(y) && (y === undefined ? pcsaSeason() : y) >= pcsaY() + 1; } // anti-circumvention rules
+function pcsaIntlOn(y) { return pcsaOn(y) && (y === undefined ? pcsaSeason() : y) >= pcsaY() + 2; }
+function pcsaInit(late) {
+ if (G.pcsa) return;
+ G.pcsa = {y: Math.max(2028, G.year + 1), signed: 0, seen: 0, owe: []};
+ const pre = G.year === G.pcsa.y - 1 && (G.phase === "preseason" || (G.phase === "season" && G.wk < 7));
+ if (late && !pre) pcsaSign(true);
+}
+function pcsaSign(late) {
+ if (!G.pcsa || G.pcsa.signed) return; G.pcsa.signed = G.year;
+ addNews(`${late ? "Congress has passed, and the President has signed," : "It's law:"} the Protect College Sports Act. Starting in ${seasonLbl(G.pcsa.y)}: one free transfer, a five-year eligibility clock, a new athlete retention fund, capped coaching buyouts and a freeze on Power Four realignment.`, "big");
+}
+function pcsaWeek() { if (G.pcsa && !G.pcsa.signed && G.phase === "season" && G.year >= G.pcsa.y - 1 && G.wk >= 6) pcsaSign(false); }
+
+// ---------- transfers ----------
+function pcsaGrad(p, landed) { return landed ? p.yr >= 5 : p.yr >= 4; } // a graduate transfer: four seasons done
+function pcsaExcept(p, prevTid, landed) { const t = prevTid >= 0 ? T(prevTid) : null; return pcsaGrad(p, landed) ? "graduate transfer" : t && t.newCoach ? "his head coach left" : ""; }
+function pcsaSits(p) { return pcsaOn() && p.prev >= 0 && (p.xfc || 0) >= 1 && !pcsaExcept(p, p.prev, true); } // in the portal: a second transfer would cost him a season
+function pcsaLanded(p, from) { // he's signed with a new school out of the portal
+ if (!pcsaOn() || from === undefined || from < 0) return;
+ const ex = pcsaExcept(p, from, true);
+ if (ex) { p.xfe = (p.xfe || 0) + 1; return; }
+ if (!p.xfc) { p.xfc = 1; return; }
+ p.xfc++; p.sit = G.year + 1;
+ if (isMe(p.tid)) addNews(`${pName(p)} will sit out ${seasonLbl(G.year + 1)}: it's his second transfer, and the season counts against his five.`, "rec");
+}
+function pcsaTransferK(p, t) { // the law's pull on whether a player leaves
+ if (!pcsaOn()) return 1;
+ let k = 1;
+ if ((p.xfc || 0) >= 1 && !pcsaExcept(p, t.id, false)) k *= 0.2; // he'd have to sit out a year
+ if (retCap(t) > 0 && retOk(p, t.id)) k *= 0.85; // the school can pay him to stay
+ return k;
+}
+function pcsaTag(p) {
+ if (!pcsaOn() || !p || p.tid !== -2 || !(p.prev >= 0)) return "";
+ if (pcsaSits(p)) return `<span class="pill l" title="A second transfer under the Protect College Sports Act">Would sit out ${seasonLbl(G.year + 1)}</span> `;
+ const ex = pcsaExcept(p, p.prev, true);
+ return ex ? `<span class="pill" title="Exception to the one-transfer rule">Free to play: ${esc(ex)}</span> ` : (p.xfc ? "" : '<span class="pill" title="His one free transfer under the Protect College Sports Act">Free transfer</span> ');
+}
+function pcsaStatus(p) { return p && p.sit === G.year ? '<span class="pill l" title="Second transfer: he sits out this season">Sitting out (transfer rule)</span>' : ""; }
+
+// ---------- eligibility: the age-based clock ----------
+// The clock starts at first enrollment or the 19th birthday, whichever is first. A former pro of 22 has two seasons
+// left; at 24 he has none.
+function pcsaPro(p, gl) {
+ if (!pcsaOn()) return true;
+ p.age = gl ? ri(20, 23) : ri(21, 26);
+ p.el = Math.min(p.el, 24 - p.age);
+ return p.el >= 1;
+}
+
+// ---------- money: the athlete retention fund ----------
+function retOn(y) { y = y === undefined ? pcsaSeason() : y; return pcsaOn(y) && y < pcsaY() + RET_YRS; }
+function retCap(t, y) { if (!retOn(y)) return 0; const tier = confTier(t.conf); return Math.round(poolSplit(t).rs * 0.75 * [0, 1, 0.8, 0.6, 0.5][tier] / 1e4) * 1e4; } // basketball's share of the school's fund
+function retOk(p, tid) { // a full season at the school and in good academic standing
+ const been = (p.car || []).some(c => c[1] === tid) || (p.yr >= 2 && p.tY === undefined);
+ return been && !(p.gpa !== undefined && p.gpa < 2.0) && p.sit !== G.year;
+}
+function retCredit(t) { const cap = retCap(t); if (!cap) return 0; let s = 0; for (const id of t.ros) { const p = G.P[id]; if (p && p.pay && retOk(p, t.id)) s += p.pay; } return Math.min(cap, s); }
+function retNext(t, sumRet) { return Math.min(retCap(t, G.year + 1), sumRet); } // next season, for returning players' pay
+function capAll(y) { return Math.round(20.5e6 * Math.pow(1.04, Math.max(0, (y || G.year) - 2026)) / 1e5) * 1e5; }
+function retAll(y) { return retOn(y) ? Math.round(22.5e6 * Math.pow(1.04, Math.max(0, (y || G.year) - pcsaY())) / 1e5) * 1e5 : 0; }
+function pcsaPayRow(t) {
+ const cap = retCap(t); if (!cap) return "";
+ const used = retCredit(t), n = t.ros.map(id => G.P[id]).filter(p => p && p.pay && retOk(p, t.id)).length;
+ return `<div class="li"><div class="grow"><b>Athlete retention fund</b><small>New under the Protect College Sports Act, through ${seasonLbl(pcsaY() + RET_YRS - 1)}. It pays players who've spent a full season here and are in good academic standing (a 2.0 or better): ${n} on your roster now. Up to ${money(cap)} for basketball, part of ${money(retAll())} across all sports. It comes off your payroll, so the room goes to newcomers.</small></div><b class="num amt">${money(used)}</b></div>`;
+}
+function pcsaCscK() { return pcsaStrict() ? {th: 1.1, k: 2.2, mx: 0.75} : {th: 1.2, k: 1.5, mx: 0.6}; }
+
+// ---------- coaches ----------
+function pcsaBigRev(t) { return confTier(t.conf) === 1 && (t.conf !== "BE" || t.pres >= 80); } // about $80 million or more in athletics revenue
+function pcsaContract() { if (G.me) G.me.kPC = pcsaOn() && pcsaBigRev(T(G.me.tid)) ? 1 : 0; }
+function pcsaBuyout(b) { return G.me && G.me.kPC ? Math.min(b, Math.round(G.me.sal / 1e4) * 1e4) : b; }
+
+// ---------- athletes: scholarships and injuries ----------
+const COA = [0, 72000, 60000, 52000, 46000];
+function pcsaRelease(p) { // a roster cut doesn't take his scholarship away
+ if (!pcsaOn() || !p) return 0; const v = COA[confTier(T(G.me.tid).conf)];
+ G.pcsa.owe.push([`Scholarship kept by ${pName(p)} after his release`, v]); return v;
+}
+function pcsaBudget() { // charges carried into the new budget year
+ if (!G.pcsa || !G.pcsa.owe || !G.pcsa.owe.length) return;
+ for (const [l, v] of G.pcsa.owe) opsCharge(v, l, ""); G.pcsa.owe = [];
+}
+function pcsaMed(p, w) { if (pcsaOn(G.year) && G.fin) opsCharge(Math.round((20000 + w * 6000) / 1000) * 1000, "Injury medical costs (now the school's to cover)", "med:" + G.year); }
+
+// ---------- realignment ----------
+function pcsaFrozen(code) { return pcsaOn() && pcsaSeason() < pcsaY() + PCSA_FREEZE && PCSA_P4.includes(code); }
+
+// ---------- international players ----------
+const INTL_SHARE = 0.2;
+function intlCount(t, extra) { return t.ros.filter(id => G.P[id] && G.P[id].st === "INTL").length + (extra || 0); }
+function intlMax(t) { return Math.floor(rosterLimit(G.year + 1) * INTL_SHARE); }
+function pcsaIntlBlock(p, t) {
+ t = t || T(G.me.tid); if (!pcsaIntlOn() || !p || p.st !== "INTL") return false;
+ const pend = t.id === G.me.tid && G.portal ? Object.keys(G.portal.offers).map(id => G.P[id]).filter(q => q && q.st === "INTL" && q.id !== p.id).length : 0;
+ return intlCount(t, pend) >= intlMax(t);
+}
+
+// ---------- tampering: reports now have teeth ----------
+(function () {
+ const e = typeof EVENTS !== "undefined" && EVENTS.find(x => x.k === "tamper"); if (!e) return; const o = e.o[0], l0 = o.l, p0 = o.p;
+ Object.defineProperty(o, "l", {get: () => pcsaOn() ? "Report it to the NCAA (federal law backs it now)" : l0, configurable: true});
+ Object.defineProperty(o, "p", {get: () => pcsaOn() ? 0.8 : p0, configurable: true});
+})();
+
+// ---------- what changes, and when ----------
+function pcsaLines() {
+ const y = pcsaY(), L = seasonLbl;
+ return [
+  [L(y), "Transfers", "One free transfer. A second one means sitting out a season, unless his head coach left or he's a graduate transfer. Transfers before the law don't count. Fewer players will leave, and the portal will be smaller."],
+  [L(y), "Eligibility", "Five seasons in five years, with the clock starting at enrollment or the 19th birthday, whichever comes first. Former pros 24 and older are out of clock, so fewer reach the market."],
+  [L(y), "Retention fund", `For nine seasons, through ${L(y + RET_YRS - 1)}: new money for players who've spent a full season at the school and keep a 2.0. It comes off your payroll, freeing room for newcomers, and it keeps players home.`],
+  [L(y), "Coaches", "At schools with $80 million or more in athletics revenue (most of the Power Four), a new contract's buyout is capped at one year's salary, both ways."],
+  [L(y), "Athletes", "Scholarships can't be pulled for performance, injury or roster decisions: release a player and you keep paying his scholarship. Schools cover injury medical costs."],
+  [L(y), "Tampering", "Reports of other schools tampering with your players are enforceable, and they stick more often."],
+  [L(y), "Realignment", `Through ${L(y + PCSA_FREEZE - 1)}, no school moves straight between the SEC, Big Ten, ACC and Big 12, and none can grow past 22 members. The Big East isn't covered.`],
+  [L(y + 1), "Collectives", "Federal rules against getting around the cap: the College Sports Commission rejects more deals priced above a player's value."],
+  [L(y + 2), "International players", "At most 20% of a roster: three of your 15."]
+ ];
+}
+function pcsaCard() {
+ if (!G.pcsa || !G.pcsa.signed || G.pcsa.seen || G.year > pcsaY()) return "";
+ return `<section class="card pcsa"><div class="between"><h2 class="ttl">The Protect College Sports Act</h2><span class="pill a">From ${seasonLbl(pcsaY())}</span></div>
+  <p class="small">A federal law sets new rules for college sports. Here's what changes for your program, and when.</p>
+  <div class="list">${pcsaLines().map(([w, h, d]) => `<div class="li"><div class="grow"><b>${esc(h)}</b><small>${esc(d)}</small></div><span class="pill">${w}</span></div>`).join("")}</div>
+  <div class="rowx">${btn("pcsaok", "Got it", {c: "sm"})}<span class="small muted">It's in How it works, under Federal law, any time.</span></div></section>`;
+}
+function pcsaHelp() {
+ if (!G || !G.pcsa) return "";
+ return `<details class="how-g"><summary><b>Federal law</b><small>The Protect College Sports Act, from ${seasonLbl(pcsaY())}</small></summary><div class="stack small">
+  ${pcsaLines().map(([w, h, d]) => `<p><b>${esc(h)} (${w}).</b> ${esc(d)}</p>`).join("")}
+  <p class="muted">Not in the game: its football-only rules, money for women's and Olympic sports, pooled media rights, agent certification and the 5% cap on agent fees, NIL reporting above $600, and the congressional commission.</p></div></details>`;
+}
+function pcsaAct(a) {
+ if (a === "pcsaok") { if (G.pcsa) G.pcsa.seen = 1; save(); render(); return true; }
  return false;
 }
 
@@ -9626,8 +9789,8 @@ function bidOdds(t) {
 }
 function rHome() {
  const P = G.phase, off = {review: rReview, jobs: rJobs, draft: rDraft, realign: rRealign, draftdec: rDraftDec, departures: rDepartures, portal: rPortal, signing: rSigning, develop: rDevelop, budget: rBudgetPhase, schedule: rSchedule, summer: rSummer, over: rOver}[P];
- if (off) return offBoard() + paperCard() + off();
- if (DASH_PH.includes(P)) return rDashboard();
+ if (off) return pcsaCard() + offBoard() + paperCard() + off();
+ if (DASH_PH.includes(P)) return pcsaCard() + rDashboard();
  const t = T(G.me.tid), out = [];
  out.push(tipBox("home1", "Each week you can play or sim your games, spend recruiting points, and answer what comes up around the program. The lit button at the bottom always moves the calendar forward."));
  if (G.lastEv) { out.push(`<div class="banner ${G.lastEv.ok ? "ok" : "no"}"><span>${esc(G.lastEv.t)}: “${esc(G.lastEv.l)}” ${G.lastEv.ok ? "worked" : "backfired"}. ${esc(cap1(G.lastEv.txt))}.</span></div>`); }
@@ -9810,7 +9973,7 @@ function rDepartures() {
   <section class="card"><h2 class="ttl">Transfer portal risks</h2>${risk || '<p class="small muted">Everyone seems happy.</p>'}</section>${promiseBook()}
   <section class="card"><h2 class="ttl">Out of eligibility</h2><div class="list">${D2.grads.length ? D2.grads.map(id => row(G.P[id], `${yrLbl(G.P[id])}, career done`)).join("") : '<div class="li small muted">No one.</div>'}</div></section>`;
 }
-function nextPayroll() { const me = T(G.me.tid); let s = 0; for (const id of me.ros) { const p = G.P[id]; if (p.leaving) continue; s += (p.pay || 0); const c = G.dep && G.dep.choice[id], dc = G.dep && G.dep.dchoice && G.dep.dchoice[id]; if (c && c.raise && !c.paid) s += c.raise; if (c && c.extOn && !c.paid) s += c.ext || 0; if (dc && dc.raise && !dc.paid && G.phase === "draftdec") s += dc.raise; } if (G.rc) s += sum(G.rc.list.map(id => G.P[id]).filter(p => p && p.cm === G.me.tid).map(p => p.off || 0)); if (G.portal) s += sum(Object.keys(G.portal.offers).map(portalCost)); return s; }
+function nextPayroll() { const me = T(G.me.tid); let s = 0, ret = 0; for (const id of me.ros) { const p = G.P[id]; if (p.leaving) continue; s += (p.pay || 0); if (!(p.gpa !== undefined && p.gpa < 2.0)) ret += p.pay || 0; const c = G.dep && G.dep.choice[id], dc = G.dep && G.dep.dchoice && G.dep.dchoice[id]; if (c && c.raise && !c.paid) s += c.raise; if (c && c.extOn && !c.paid) s += c.ext || 0; if (dc && dc.raise && !dc.paid && G.phase === "draftdec") s += dc.raise; } if (G.rc) s += sum(G.rc.list.map(id => G.P[id]).filter(p => p && p.cm === G.me.tid).map(p => p.off || 0)); if (G.portal) s += sum(Object.keys(G.portal.offers).map(portalCost)); return s - retNext(me, ret); }
 function posTag(p) { return `<span class="pill c pos">${POS[p.pos]}</span>`; }
 function rPortal() {
  const P = G.portal, me = T(G.me.tid), need = teamNeed(me), poolLeft = me.pool - payroll(me) - sum(Object.keys(P.offers).map(portalCost)) - (G.rc ? sum(G.rc.list.map(id => G.P[id]).filter(p => p && p.cm === me.id).map(p => p.off || 0)) : 0);
@@ -9845,7 +10008,7 @@ function portalRow(p, need, poolLeft) {
  const ask = p.ask, opts = [0.85, 1, 1.25].map(f => Math.round(ask * f / 1000) * 1000);
  return `<div class="li wrap"><div class="rowx grow nowrap">${face(p, 36)}${posTag(p)}<div class="grow"><b class="click" data-act="player" data-k="${p.id}">${esc(pName(p))}</b><small>${(P.res || []).some(r => r.id === p.id && r.out === "waiting") ? '<span class="pill">Passed on your last offer</span> ' : ""}${pbTag(p)}${pbFits(p) ? " " : ""}${yrLbl(p)}, ${htStr(p.ht)}, from ${esc(p.pro ? p.pro.src : T(p.prev) ? T(p.prev).n : "?")}${p.pro ? `<br><span class="pill l">Former pro</span> NCAA review this summer: a ${pct(p.pro.risk)} chance he's ruled ineligible` : ""}${buyoutOf(p) ? `<br><span class="pill a">Buyout ${money(buyoutOf(p))}</span> owed to ${esc(T(p.prev) ? T(p.prev).n : "his school")} if you sign him; it counts against your pool` : ""}${lc ? `, ${lc[3]} pts, ${lc[4]} reb, ${lc[5]} ast` : ""}</small>${p.goal || tr(p).length ? `<details class="more"><summary class="small link">Goal and make-up</summary><small>${p.goal ? `Goal: ${esc(goalNote(p))}${p.ex && EXPECT[p.ex.k] ? `. Expects ${esc(EXPECT[p.ex.k].l.replace(" as a freshman", "").toLowerCase())}` : ""}` : ""}${tr(p).length ? " " + traitPills(p, 2) : ""}</small></details>` : ""}</div>
    <div class="r">${rt(ovr(p))}<small class="muted blk">POT ${potLabel(p, sc)}</small></div></div>
-  <div class="seg full">${opts.map(a => { const od = portalAcceptOdds(p, a), on = off === a; return btn("poffer", `${money(a)} (${pct(od)})${cscRisk(p, a) ? `, CSC ${pct(cscRisk(p, a))}` : ""}`, {k: p.id, k2: a, c: "sm", pressed: on, dis: !on && (need - Object.keys(P.offers).length <= 0 || a + (off ? 0 : buyoutOf(p)) > poolLeft + (off || 0))}); }).join("")}
+  <div class="seg full">${opts.map(a => { const od = portalAcceptOdds(p, a), on = off === a; return btn("poffer", `${money(a)} (${pct(od)})${cscRisk(p, a) ? `, CSC ${pct(cscRisk(p, a))}` : ""}`, {k: p.id, k2: a, c: "sm", pressed: on, dis: !on && (need - Object.keys(P.offers).length <= 0 || a + (off ? 0 : buyoutOf(p)) > poolLeft + (off || 0) || pcsaIntlBlock(p))}); }).join("")}
    ${off && dealsOn() ? btn("pterm", "One year", {k: p.id, k2: 1, c: "sm", pressed: portalTerm(p.id) === 1}) + btn("pterm", `Two years, ${money(Math.round(off * 0.5 / 1000) * 1000)} buyout`, {k: p.id, k2: 2, c: "sm", pressed: portalTerm(p.id) === 2}) : ""}${off ? btn("pprom", G.portal.prom && G.portal.prom[p.id] ? "Starter promised" : "Promise a starting job", {k: p.id, c: "sm", pressed: !!(G.portal.prom && G.portal.prom[p.id])}) + btn("poffer", "Withdraw", {k: p.id, k2: 0, c: "sm ghost"}) : `<span class="small muted mid">asks ${money(ask)}</span>`}</div>${off && !(G.portal.prom && G.portal.prom[p.id]) ? issueHtml(promiseCheck("next", p, 2), 1) : ""}</div>`;
 }
 function rSigning() {
@@ -10159,7 +10322,7 @@ function pjReview() {
 function myPlayers() { return T(G.me.tid).ros.map(id => G.P[id]); }
 function statLine(p) { const s = p.s; if (!s || !s[0]) return "-"; const g = s[0]; return `${f1(s[3] / g)} / ${f1((s[10] + s[11]) / g)} / ${f1(s[12] / g)}`; }
 function moraleIcon(m) { return m >= 75 ? '<span class="good small">Happy</span>' : m >= 50 ? '<span class="muted small">Okay</span>' : '<span class="bad small">Unhappy</span>'; }
-function statusTag(p) { return finalTag(p) + (p.rsh ? '<span class="pill">Redshirt</span>' : p.inj > 0 ? `<span class="pill l" title="${esc(p.injn || "")}">${p.inj >= 30 ? "Out for year" : "Out " + p.inj + "w"}</span>` : p.dtd ? `<span class="pill a" title="${esc(p.injn || "")}">Questionable</span>` : p.sus > 0 ? `<span class="pill l">Susp. ${p.sus}</span>` : p.prm ? `<span class="pill c">${PROM[p.prm] ? PROM[p.prm].short : "Promised role"}</span>` : ""); }
+function statusTag(p) { return finalTag(p) + pcsaStatus(p) + (p.rsh ? '<span class="pill">Redshirt</span>' : p.inj > 0 ? `<span class="pill l" title="${esc(p.injn || "")}">${p.inj >= 30 ? "Out for year" : "Out " + p.inj + "w"}</span>` : p.dtd ? `<span class="pill a" title="${esc(p.injn || "")}">Questionable</span>` : p.sus > 0 ? `<span class="pill l">Susp. ${p.sus}</span>` : p.prm ? `<span class="pill c">${PROM[p.prm] ? PROM[p.prm].short : "Promised role"}</span>` : ""); }
 // who is in his last season (his scholarship opens next year) and who has chosen a fifth year
 function finalTag(p) { if (p.tid !== G.me.tid || OFF_PH.includes(G.phase) && G.phase !== "summer") return ""; return p.el <= 1 && !p.rsh ? '<span class="pill">Final season</span>' : p.fifth === 1 && p.yr === 4 ? '<span class="pill">Fifth year next</span>' : ""; }
 const OFF_PH = ["review", "jobs", "draft", "realign", "draftdec", "departures", "portal", "signing", "develop", "budget", "schedule", "summer", "over"];
@@ -10331,7 +10494,7 @@ function mPlayer(m) {
   ${mine ? gameLog(p) : ""}
   ${p.tid >= 0 && (p.car.length || mine) ? `<section class="card flat"><h2 class="ttl">Development</h2>${devChart(p, sc)}</section>` : ""}
   ${rows ? `<section class="card flat"><h2 class="ttl">Career</h2><div class="tw"><table class="tbl"><thead><tr><th>Season</th><th>Team</th><th class="r">G</th><th class="r">Min</th><th class="r">Pts</th><th class="r">Reb</th><th class="r">Ast</th><th class="r">OVR</th></tr></thead><tbody>${rows}</tbody></table></div></section>` : ""}
-  ${mine && G.phase === "signing" && G.signedLog && T(G.me.tid).ros.length > rosterLimit(G.year + 1) ? btn("release", "Release from roster", {k: p.id}) : ""}`;
+  ${mine && G.phase === "signing" && G.signedLog && T(G.me.tid).ros.length > rosterLimit(G.year + 1) ? btn("release", "Release from roster", {k: p.id}) + (pcsaOn() ? `<p class="tiny muted">Under the Protect College Sports Act he keeps his scholarship: ${money(COA[confTier(T(G.me.tid).conf)])} next season from your operating budget.</p>` : "") : ""}`;
 }
 
 // ---------- team stats: you against your opponents, your players, and every team ----------
@@ -10586,7 +10749,7 @@ function rHallTab() {
 function openSpots() { return rosterLimit(G.year + 1) + OVERSIGN - nextYearRoster(); } // room to sign, counting the three allowed over the limit
 function overNote() { const over = nextYearRoster() - rosterLimit(G.year + 1); return over > 0 ? `<div class="banner info small">You're ${over} over next season's limit of ${rosterLimit(G.year + 1)}. Draft and transfer exits usually open the room; if they don't, you'll release players after signing day.</div>` : ""; }
 function myNilLeft() { const t = T(G.me.tid); return t.pool - nextPayrollRec(); }
-function nextPayrollRec() { let s = sum(returningNext().map(p => p.pay || 0)); if (G.rc) s += sum(G.rc.list.map(id => G.P[id]).filter(p => p && p.cm === G.me.tid).map(p => p.off || 0)); return s; }
+function nextPayrollRec() { const R0 = returningNext(); let s = sum(R0.map(p => p.pay || 0)) - retNext(T(G.me.tid), sum(R0.filter(p => !(p.gpa !== undefined && p.gpa < 2.0)).map(p => p.pay || 0))); if (G.rc) s += sum(G.rc.list.map(id => G.P[id]).filter(p => p && p.cm === G.me.tid).map(p => p.off || 0)); return s; }
 function shownOvr(p) { return p.sc >= 2 || arch().scout ? String(ovr(p)) : "~" + (Math.round(ovr(p) / 3) * 3); }
 function topPrefs(p) { return Object.entries(p.pref).filter(([k]) => PREF_LBL[k]).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => PREF_LBL[k]); }
 function prospectRank(p) { return p.rk ? -p.rk : p.stars * 100 + ovr(p) + (p.pot - ovr(p)) * 0.5; }
@@ -10675,8 +10838,8 @@ function budgetView(edit) {
  const lvl = (key, labels, cost) => `<div class="li wrap"><div class="grow"><b>${cost.l}</b><small>${cost.d}</small></div><div class="seg">${labels.map((l, i) => btn("fin", l, {k: key, k2: i, c: "sm", pressed: (f[key] === undefined && key === "tut" ? 1 : f[key]) === i, dis: !edit})).join("")}</div><b class="num amt">${money(cost.v)}</b></div>`;
  return `${!edit ? '<div class="banner info">You set the budget each summer. These are this season\'s numbers.</div>' : ""}
   <section class="card"><h2 class="ttl">Player compensation (revenue share + NIL collective)</h2>
-   <div class="kpis">${kpi(money(t.pool), "NIL pool")}${kpi(money(payroll(t)), "This roster")}${kpi(money(t.pool - payroll(t)), "Room")}${kpi(money(21.3e6), "School cap (all sports)")}</div>
-   ${(() => { const S = poolSplit(t); return `<div class="list"><div class="li"><div class="grow"><b>Revenue share</b><small>Paid by the school, part of the $21.3M it may share across all sports in 2026-27.</small></div><b class="num amt">${money(S.rs)}</b></div><div class="li"><div class="grow"><b>Outside NIL</b><small>The collective and brand deals. Each deal goes through the College Sports Commission's NIL Go review; pay far above a player's market value and it can be rejected.</small></div><b class="num amt">${money(S.nil)}</b></div></div>`; })()}
+   <div class="kpis">${kpi(money(t.pool), "NIL pool")}${kpi(money(payroll(t)), retCredit(t) ? "This roster, after the retention fund" : "This roster")}${kpi(money(t.pool - payroll(t)), "Room")}${kpi(money(capAll()), "School cap (all sports)")}</div>
+   ${(() => { const S = poolSplit(t); return `<div class="list"><div class="li"><div class="grow"><b>Revenue share</b><small>Paid by the school, part of the ${money(capAll())} it may share across all sports in ${seasonLbl(G.year)}.</small></div><b class="num amt">${money(S.rs)}</b></div><div class="li"><div class="grow"><b>Outside NIL</b><small>The collective and brand deals. Each deal goes through the College Sports Commission's NIL Go review; pay far above a player's market value and it can be rejected.</small></div><b class="num amt">${money(S.nil)}</b></div>${pcsaPayRow(t)}</div>`; })()}
    ${edit ? `<div class="rowx">${btn("askpool", `Ask the AD for more (${pct(poolAskOdds())})`, {c: "sm", dis: !!f.asked && f.askedY === G.year})}<span class="small muted">${f.asked && f.askedY === G.year ? esc(f.asked) : "Success adds about 15%. A turn-down costs a little trust."}</span></div>` : ""}
    ${tfeeOn() ? `<div class="list">${tfeeRow(edit)}</div>` : ""}</section>
   <section class="card"><div class="between"><h2 class="ttl">Operating budget</h2><span class="pill ${over > 0 ? "l" : "w"}">${over > 0 ? money(over) + " over" : money(-over) + " under"}</span></div>
@@ -11642,6 +11805,7 @@ function migrate() { // lazy migrations for older saves
  if (G.me && G.me.stops === undefined) G.me.stops = 1; if (!G.units) seedUnits();
  if (G.me && !G.lead) initLeadership(); if (G.me && G.me.trust === undefined) G.me.trust = 70; if (G.portal && !G.portal.res) G.portal.res = [];
  if (G.me) repairWorld();
+ if (G.me && !G.pcsa) pcsaInit(true); // the Protect College Sports Act arrives in careers already under way
  if (G.teams) for (const t of G.teams) for (const k of ["pool", "ops", "donors"]) if (!Number.isFinite(t[k])) { const keep = {cap: t.cap, price: t.price, pool: t.pool, ops: t.ops, donors: t.donors}; programMoney(t); for (const j in keep) if (j !== k && Number.isFinite(keep[j])) t[j] = keep[j]; }
  if (G.fin && /NaN/.test(G.fin.asked || "")) { G.fin.asked = ""; G.fin.askedY = 0; }
  // (older saves with the NBA decisions still pending in "departures" now carry them past the portal)
@@ -11785,7 +11949,7 @@ function mHow() { // six topics, folded: open the one you need
  <p><b>Where the numbers come from.</b> Each team starts from its real Barttorvik T-Rank line: adjusted offensive and defensive efficiency (points per 100 possessions against an average D-I team), the four factors (effective FG%, turnover rate, offensive rebounding, free-throw rate) on both ends, 2- and 3-point percentages and tempo. In the source data those four factors explain about 83% of a team's adjusted offense. Seasons 2013 to 2025 come from a T-Rank data file; 2025-26 comes from Barttorvik's 2025-26 team export, with the real 2026 NCAA tournament (seeds and how far each team went) added from public results and checked against T-Rank's own wins-above-seed column. 2025-26 also uses the real three-point attempt rates; earlier seasons estimate them from shooting splits. For 2026-27 the game projects each team one season past the data using the relationship in the data (about 0.51 × last season plus 0.40 × the program's long-run level), then blends in the October 19, 2026 AP preseason poll. Wins above bubble for 2025-26 are estimated from record and strength.</p>
  <p><b>Calibration.</b> In the source data a team's adjusted margin carries over from one season to the next with a correlation of about 0.83. Player development, the transfer portal and a yearly fit-and-coaching shock keep the game near that, so programs rise and fall at a realistic pace.</p>
  </div></details>
-</div> <p class="tiny muted">A fictional simulation. Team names and statistics come from public data; players, coaches and events are invented and are not claims about real people or programs. No logos or mascots are used: team badges are initials in school colors.</p>`;
+${pcsaHelp()}</div> <p class="tiny muted">A fictional simulation. Team names and statistics come from public data; players, coaches and events are invented and are not claims about real people or programs. No logos or mascots are used: team badges are initials in school colors.</p>`;
 }
 
 // ---------- actions ----------
@@ -11794,7 +11958,7 @@ const PH_ACT = {toJobs: "review", stay: "jobs", realignDone: "realign", draftDec
 function act(a, k, k2, el) {
  if (G && G.me && PH_ACT[a] && G.phase !== PH_ACT[a]) return; // a stage button from a screen that has moved on
  const P = () => G.P[+k];
- if (officeAct(a, k, k2) || ssAct(a) || scoutAct(a, k, k2) || legacyAct(a, k) || qAct(a, k, k2)) return;
+ if (officeAct(a, k, k2) || ssAct(a) || scoutAct(a, k, k2) || legacyAct(a, k) || qAct(a, k, k2) || pcsaAct(a)) return;
  if (a === "tab") { UI.sub = null; go(k); return; }
  if (a === "dashgo") { UI.sub = k2 || null; go(k); return; }
  if (a === "calnav") { UI.calOff = +k === 0 ? 0 : (UI.calOff || 0) + +k; render(); return; }
@@ -11976,11 +12140,11 @@ function act(a, k, k2, el) {
  if (a === "depDone") { resolveDepartures(); offAdvance(); save(); render(); scrollTo({top: 0}); return; }
  if (a === "pf") { UI.pf = UI.pf === +k && +k === 8 ? -1 : +k; render(); return; }
  if (a === "coordtog") { UI.coordOpen = UI.coordOpen === 0 ? 1 : 0; render(); return; }
- if (a === "poffer") { if (+k2 > 0) G.portal.offers[+k] = +k2; else delete G.portal.offers[+k]; save(); render(); return; }
+ if (a === "poffer") { if (+k2 > 0 && !G.portal.offers[+k] && pcsaIntlBlock(G.P[+k])) { toast("International players are capped at 20% of the roster"); return; } if (+k2 > 0) G.portal.offers[+k] = +k2; else delete G.portal.offers[+k]; save(); render(); return; }
  if (a === "pprom") { G.portal.prom = G.portal.prom || {}; G.portal.prom[+k] = G.portal.prom[+k] ? 0 : 1; save(); render(); return; }
  if (a === "portalRound") { const done = portalResolve(); if (done) afterPortal(); offAdvance(); save(); render(); scrollTo({top: 0}); return; }
  if (a === "signing") { doSigning(); offAdvance(); save(); render(); scrollTo({top: 0}); return; }
- if (a === "release") { const p = P(), t = T(G.me.tid); removeFromTeam(p, t); delete G.P[p.id]; closeModal(); if (G.phase === "signing" && t.ros.length <= rosterLimit(G.year + 1)) offAdvance(); save(); render(); toast(`${pName(p)} released`); return; }
+ if (a === "release") { const p = P(), t = T(G.me.tid); const kept = pcsaRelease(p); if (kept) toast(`His scholarship stays with him: ${money(kept)} next season`); removeFromTeam(p, t); delete G.P[p.id]; closeModal(); if (G.phase === "signing" && t.ros.length <= rosterLimit(G.year + 1)) offAdvance(); save(); render(); toast(`${pName(p)} released`); return; }
  if (a === "toDevelop") { if (T(G.me.tid).ros.length > rosterLimit(G.year + 1)) { toast(`Release players first: the limit is ${rosterLimit(G.year + 1)}.`); return; } runDraft(); G.phase = "draft"; save(); render(); scrollTo({top: 0}); return; }
  if (a === "develop") { develop(); newAcademicYear(); offAdvance(); save(); render(); scrollTo({top: 0}); return; }
  if (a === "toBudget") { toBudget(); offAdvance(); save(); render(); scrollTo({top: 0}); return; }
